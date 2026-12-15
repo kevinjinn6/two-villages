@@ -1,0 +1,1580 @@
+# TEST PAGE for Shek Tsai Leng's BAKED LIGHTING (made by the overnight PM check, 2026-11-17, from the first Shek Tsai Leng
+# bake: tools/blender/prompt_f_bake_stl.py via work/stl_bake/run_stl_present.sh). Modelled on sc-lhtwc-present-lit.yaml.
+# Open with game/test/?scene=sc-stl-present-lit   (needs game/assets/scenes/sc-stl-present/, local, gitignored).
+# The cast, reads, tasks, the emptying and the exits: wired 2026-11-25 (overnight; below); the spot sounds too (sound:). The atmosphere
+# is the present's (no fog, no haze) until STL_ATMO's light haze and the faded grade are wired (an author decision).
+
+scene:
+  id: sc-stl-present-lit
+  title: Shek Tsai Leng, the present
+  epoch: present
+  dialogue_folder: ../../story/dialogue/
+  environment: game/assets/scenes/sc-stl-present/sc-stl-present.glb   # local only (gitignored); scene_light.json, lm/, sky beside it
+  start_marker: spot_player_start
+  start_title: Shek Tsai Leng, the present
+  start_note: "Present-day scenes set c. 2024, built from 2026 fieldwork. First bake, 17 Nov 2026."
+
+notebook_on_entry: true   # (2026-12-04, the author's Quest test: entered from the homepage's VR link there was no notebook, Y gave only
+                          # the Controls menu) the notebook's ACCESS on entering this page when it is missing, nothing else: no page, no
+                          # objective, no talk or transition done (test_scene.js nbGranted). 1982 keeps the nurse's handover. note_by: claude
+
+xr_atlas:                 # (r31, 2026-12-08; note_by: claude) the headset's people: opaque parts with only a small colour picture (or none) joined over one atlas (src/xratlas.js); ?xratlas=0 off, =all every person
+  people: '*'              # (r35, 2026-12-09; note_by: claude) every person, not only these three: [ch-stl-y1-worker, ch-stl-resident, ch-stl-neighbours-mover] (r31, the path the Quest r34 run passed); by the lane 896 -> 876 draws, emulated
+  max_px: 512
+  copies: true             # (r32 trial) the runtime copies too: one atlas per shared glb parse, each copy's tints per vertex; ?xratlascopies=0 leaves them out
+xr_array:                 # (r32 candidate, 2026-12-09; note_by: claude) the headset's plant and tree cards and plain baked buildings, whose materials differ only by their picture, joined over GPU texture arrays (src/xrarray.js); ?xrarray=0 off
+  meshes: [pf_impostors_*, bk_stl_buildings, bk_stl_buildings_far, bk_stl_facades, bk_stl_facades_v2, bk_stl_lane, bk_stl_clutter, bk_stl_ground_hard,
+           bk_stl_weeds, bk_stl_vats, bk_stl_vehicles]   # (xr_merge.meshes' static surfaces, and the cards)
+  owned_meshes: [veh_taxi, veh_van, bk_stl_state_a_only, bk_stl_state_b, bk_stl_softprops_a, bk_stl_facades_v2_b, bk_stl_vats_y1, bk_stl_vats_y1_gone_b,
+                 bk_stl_y1_late, kit_soycrate_000, stl_y1_wall_gate, 'es_*']   # (xr_merge.owned_meshes: joined under each owner; ?xrarrayowned=0 leaves these out)
+  max_mb: 64               # the largest array (with mips); a larger group is split
+xr_merge:                 # THE HEADSET'S STATIC SURFACES IN FEWER DRAWS (2026-12-04, the author's Quest 2 test: 24-28 fps by the taxi; note_by:
+                          # claude; xr.js xrMerge, as sc-lhtwc-1982-lit). The headset's frame is CPU-bound on draw submission (render 16.75
+                          # of 20.9 ms median work on the Quest) and the bake's buildings are half its draws. Only these nodes' primitives
+                          # whose headset materials draw alike, within 12 m cells (each cell still culled by view). Never a node a state
+                          # shows or hides (scene_light.json states, states: below: bk_stl_state_*, _facades_v2_b, _vats_y1*, _y1_late,
+                          # _clutter_moving_out_*, es_y1_west_line_*), the soft props, the vehicles that move, the people, the trees or
+                          # cards. Emulated Quest 2: 914 -> 800 draws by the taxi, 1452 -> 1279 in the lane by the resident; the same
+                          # picture. Headset ms not measured. ?xrmerge=0 to compare (tools/xr_stl_perf_check.py)
+  meshes: [bk_stl_buildings, bk_stl_buildings_far, bk_stl_facades, bk_stl_facades_v2, bk_stl_lane, bk_stl_clutter, bk_stl_ground_hard,
+           bk_stl_weeds, bk_stl_vats, bk_stl_vehicles]
+  cell_m: 48               # (r35; note_by: claude) was 12: pieces of one headset material 12-48 m apart now join too; by the lane 956 -> 896 draws, triangles drawn ~ the same (4.46 -> 4.45 M), emulated; ?xrcell=12 as r34
+  plants: { meshes: ['pf_herotree_*', 'pf_impostors_*'], cell_m: 48 }   # (r35) hero plants and impostor cards joined across plants by material (xrMerge pattern_key; never a plant this file names, e.g. a state's hide, nor what a state's cut box reaches, nor anything transparent)
+  owned_meshes: [veh_taxi, veh_van,   # opaque equivalent materials only; batches follow each vehicle owner
+                 # (r30, 2026-12-08; note_by: claude) the bake groups a state shows or hides, and the baked edge stops (es_*, one
+                 # node per cluster): each joined only within itself, its batches its own children, so the state's show / hide
+                 # (scene_light.json states, states: below) and edgestops' runtime_groups hide still take the whole node; 12 m
+                 # cells as above; a batch of pieces all under 0.75 m keeps the small pieces' distance cull (XRCull.props)
+                 bk_stl_state_a_only, bk_stl_state_b, bk_stl_softprops_a, bk_stl_facades_v2_b, bk_stl_vats_y1, bk_stl_vats_y1_gone_b,
+                 bk_stl_y1_late, kit_soycrate_000, stl_y1_wall_gate, 'es_*']
+
+# ---- the people (wired 2026-11-25, overnight; docs/stl_scene_brief.md s. 15, the drafts' wiring notes). Dialogue: drafts for
+# the author (note_by: claude). Every person here is a STAND-IN until their model exists (stand_ins: below)
+cast:
+  - ch-stl-resident        # at her door on the lane (spot_stl_resident); tasks 1 and 2 (story/dialogue/ch-stl-resident.yaml)
+  - ch-stl-neighbours      # stool neighbour A (spot_stl_stool_1), Talk; its figures: stool neighbour B (spot_stl_stool_2, named, so
+                           # his lines' name tab works), the mover (routes movers; the tailgate is path_movers_016) and the passer-by (spot_stl_neighbour)
+  - ch-stl-y1-worker       # the Y1 sauce worker in the yard's opening (spot_stl_y1_gate, markers_add below): the errand (2026-11-25, the y1 agent;
+                           # story/dialogue/ch-stl-y1-worker.yaml, its header tells the whole errand)
+
+# STAND-INS (2026-11-25): no model of their own yet, so each is drawn as the game's neutral grey placeholder figure (a capsule
+# body and head, test_scene.js Figure; never another character's model). Delete a line when that person's model arrives.
+# pose: sit seats one on a marker that has no pose of its own (the stools)
+# rig: the grey mannequin's rig (stand_in_rigs below; game/src/mannequin.js, 2026-11-25): capsules on bones and clips cut
+# from the game's character glbs by tools/make_standin_rigs.py (no mesh, no material: nobody's look); seated rigs sit on a
+# 0.45 m seat, seat_dy lifts or lowers them onto the stool
+stand_ins:
+  # ch-stl-resident: her own model since 2026-11-25 (story/dialogue/ch-stl-resident.yaml model:; was { rig: elder })
+  # ch-stl-neighbours: his own model since 2026-11-30 (story/dialogue/ch-stl-neighbours.yaml model:; was { pose: sit, rig: seated_c })
+  # ch-stl-neighbours-b: her own model since 2026-12-01 (story/dialogue/ch-stl-neighbours.yaml figures: model:; was { pose: sit, rig: seated })
+  # ch-stl-neighbours-mover: his own model since 2026-11-30 (story/dialogue/ch-stl-neighbours.yaml figures: model:; v6; was { rig: adult })
+  # ch-stl-neighbours-passer: her own model since 2026-12-01 (story/dialogue/ch-stl-neighbours.yaml figures: model:; v8; was { rig: elder })
+  # ch-stl-y1-worker: his own model since 2026-12-01 (story/dialogue/ch-stl-y1-worker.yaml model:; v8; was { rig: adult })
+stand_in_rigs:
+  adult: game/assets/characters/standin/rig_adult.glb        # idle, talk, walk, nod (the ecologist's bones)
+  elder: game/assets/characters/standin/rig_elder.glb        # idle, talk, a slower walk, nod (the grandmother's bones)
+  seated: game/assets/characters/standin/rig_seated_b.glb    # a seated idle (1982 crowd B's bones)
+  seated_c: game/assets/characters/standin/rig_seated_c.glb  # another seated idle (1982 crowd C's bones)
+
+# ---- the village "busy with leaving" (2026-11-25, overnight; game/src/routes.js; docs/stl_cast_plan_draft.md, brief s. 17.5,
+# the life review's table): background people on the export's path_<who>_* routes. Each route's own extras (path_<who>_000:
+# mode, speed_mps, pause_s, phase, trigger, cycle_s, offset_s, beat_once) are used unless overridden here. figures: cast
+# bodies by id, or new grey stand-ins (rig, carry: out = a box on the way to the van, bags, bike). All are state-a people
+# (state b: people off). Not driven here: path_dog_* (her dog's agent, game/src/dog.js), path_truck_* (the truck stays
+# parked, D9). 2026-11-25: the markers come from the scene file through the runtime sidecar (sidecar: below; the 91 markers of
+# the pre-bake pass, work/stl_prebake_2026-11-25/markers_changed.md), so the re-planned routes, the Y1 workers and the hawker
+# are placed. Tier: dramatised movement, analogue bodies
+routes:
+  movers:      # her door, down the lane, the passage and the junction <-> the van's tailgate (path_movers_000-016, pingpong, 1.0 m/s,
+               # 5 s at each end, phases 0 / 0.5; re-planned 2026-11-25, fe79def); the tailgate is path_movers_016
+    chat: 0.3  # movers between loads chat now and then, not at every meeting
+    speed_mps: 1.2   # brisker than the export's 1.0 (2026-12-09, the author: "they should speed up when running for movers/workers in
+                     # stl busy"; note_by: claude): a busy move-out pace; their legs keep pace (routes.js clip: cadence = speed / stride)
+    collide: true    # ON THE COLLISION since 2026-12-04 (note_by: claude; was collide: false, on rails, since 2026-11-25): the 1 Dec
+                     # export's lines met solids at the lane's pinch by the east house (001) and through the shed and water tank at
+                     # the passage's west end (007); tools/blender/stl_fix_routes_2026_12_04.py moved the markers in the scene file,
+                     # and the 5 Dec bake's export has them there (runtime patch stl-routes-on-rails retired 2026-12-05)
+    figures:
+      - { id: ch-stl-neighbours-mover, carry: out, hold_if: { if: [game.has_stl_box, not game.stl_task_box], at: path_movers_016, snap_m: 15, set: game.stl_mover_at_van, hurry: 1.3 } }   # waits at the tailgate for her crate (task 2)
+      - { id: stl-mover-2, model: game/assets/characters/ch-stl-mover-2.glb, carry: out, name: { en: Mover, zh: 搬屋師傅 },
+          hold_if: { if: [game.has_stl_box, not game.stl_task_box], at: path_movers_015, snap_m: 15, hurry: 1.3 } }   # 2026-12-08 (note_by: claude): while the first mover waits at the tailgate (016) for her crate, this one waits a marker short of it: he walked into 016's wall, the tailgate taken (the author: "the man in red walks into walls")   # his own model since 2026-12-01 (ch-stl-mover-2 v4: a lean man of about 32; was a runtime variant of the mover)
+  y1_worker_1: # (speed_mps 0.8, 2026-12-09, as the movers' line above: at the export's 0.45 m/s his walk played at under half speed)
+               # inside Y1's wall, lifting and replacing the first column's lids (path_y1_worker_1_000-002, pingpong 0.45 m/s, 7 s at
+               # each stop); seen across the open opening only, never reached (2026-11-25: the gate is gone, a worker keeps the player out) (CLAUDE.md s. 1: "the loss"). No lid clip yet: it stands
+    chat: 0
+    speed_mps: 0.8
+    # (all three points since 2026-12-05: path_y1_worker_1_000 is out of the store, 1.2 m south of 001 on the open verge, in the
+    # 5 Dec bake's export; the points: [1, 2] of 2026-11-25 retired, runtime patch stl-y1-worker-points)
+    figures:
+      - { id: stl-y1-worker-1, model: game/assets/characters/ch-stl-y1-worker.glb, name: { en: Sauce worker, zh: 醬園工人 },   # a runtime variant of the Y1 worker: a grey-green shirt, no towel
+          variant: { scale: 0.97, tint: { y1_shirt: { flat: '#8c9a86' } }, hide: [towel] } }
+  neighbour:   # the neighbour with shopping, up the lane into a door at the lane head and back (pingpong, 0.8 m/s, 20 s at each end)
+    collide: true    # on the collision since 2026-12-04, as the movers (note_by: claude; was collide: false): her old line ran through
+                     # the long house's south-east corner and along inside its east wall (002-006); re-laid down the lane's middle in
+                     # the scene file (in the 5 Dec bake's export; stl-routes-on-rails retired 2026-12-05)
+    figures:
+      - { id: ch-stl-neighbours-passer, bags: true }
+  walker:      # two people on the road, up to the junction and into the square (pingpong, phases 0 / 0.5, 25 s at each end)
+    speed_mps: 1.15   # the author's Hang Tau walker, MVI_4850: 1.1-1.3 m/s (work/stl_ref/people/README.md "Motion"); the export says 1.0
+    figures:
+      - { id: stl-walker-1, model: game/assets/characters/ch-stl-neighbours-mover.glb, name: { en: Passer-by, zh: 路人 },   # runtime variants of the mover (src/variants.js): a green tee, no towel, gloves or phone
+          variant: { scale: 0.96, tint: { tee_cloth: { flat: '#6f8a5f' }, shorts: { flat: '#55504a' } }, hide: [towel, phone, spare] } }
+      - { id: stl-walker-2, model: game/assets/characters/ch-stl-y1-worker.glb, name: { en: Passer-by, zh: 路人 },   # a runtime variant of the Y1 worker: a white shirt, no hat or towel
+          variant: { scale: 1.02, tint: { y1_shirt: { flat: '#d8d4c8' }, y1_shorts: { flat: '#6b6258' } }, hide: [towel, hat] } }
+  cyclist:     # DISMOUNTED (the riding is deferred): walks the bike up the road and back in the 150 s road cycle, from 85 s; the
+               # Hang Tau beat once (beat_once: after zone_junction, a 6 s stop at path_cyclist_004 looking at the player)
+    speed_mps: 1.1    # walking a bike (the export's 3.5 m/s is the ride)
+    figures:
+      - { id: stl-cyclist, model: game/assets/characters/ch-stl-neighbours-mover.glb, bike: true, name: { en: Cyclist, zh: 踩單車嘅人 },   # a runtime variant of the mover: a dark tee, no towel or gloves
+          variant: { scale: 0.98, tint: { tee_cloth: { flat: '#3f4f6a' }, shorts: { flat: '#2f3438' } }, hide: [towel, phone, spare] } }
+
+# people on a spot of their own, no route and no Talk (test_scene.js spot_people, 2026-11-25): grey stand-ins at a marker of the
+# scene file (through the sidecar), facing its way; state-a people (gone in state b). Each a body only, until its own model
+# and clip exist. Tier: dramatised (staged), analogue bodies
+spot_people:
+  stl-y1-worker-2: { spot: spot_stl_y1_worker_2, model: game/assets/characters/ch-stl-y1-worker.glb, clip: stir, name: { en: Sauce worker, zh: 醬園工人 },   # a runtime variant of the Y1 worker, stirring a jar (his stir clip)
+                   variant: { scale: 1.03, tint: { y1_shirt: { flat: '#b4a07c' } }, hide: [towel] } }   # checking a vat with a paddle
+                   # (the marker's clip paddle_vat, a fixed loop: no such clip yet, it idles); behind the Y1 gate, never reached
+  stl-hawker: { spot: spot_stl_hawker, model: game/assets/characters/ch-stl-neighbours-mover.glb, name: { en: Hawker, zh: 小販 }, while_node: veh_truck,   # a runtime variant of the mover: a grey tee, the towel kept
+              variant: { scale: 1.0, tint: { tee_cloth: { flat: '#8d8f90' }, shorts: { flat: '#4a4238' } }, hide: [phone, spare] } }   # at the truck's open back,
+                   # while the truck is shown (it stays parked at path_truck_004, D9; the marker's show_while: at its stop)
+
+# people who stay put but look about (routes.js addLooker): at their partner mostly, at the player or a passer-by now and then
+lookers:
+  ch-stl-neighbours: { partner: ch-stl-neighbours-b }
+  ch-stl-neighbours-b: { partner: ch-stl-neighbours }
+  ch-stl-resident: {}
+
+# things handed over (cue event give_item: <key>), as sc-lhtwc-1982's crate: the flag, its name, its own words as it comes into
+# the player's hands (got:). Task 2 (docs/stl_scene_brief.md s. 15.1): the resident hands over her crate (her box "box"), the
+# player carries it down the lane to the van, and the mover takes it (overheard box_taken: game.stl_task_box). The crate is the
+# 1982 garage's kind (brief s. 15.1a), the kit's soy crate by her door (kit_soycrate_000, a node of its own in the export):
+# hidden while carried and after (its baked contact shadow goes with it); shown again in the emptied state (left_if): one
+# such crate left at her sealed door. Unlike 1982's it isn't picked up by hand: she gives it in her talk (no lying bottle
+# to put back, so crateact.js has nothing to do). Dramatised; the got: wording Claude's (the resident's file's wiring note)
+items:
+  stl_box:
+    epoch: present
+    flag: game.has_stl_box
+    name: { en: her crate, zh: 佢個箱 }
+    node: kit_soycrate_000
+    flash: { size_m: 0.3 }   # the item lifts up on screen for a moment as it is given (2026-11-26)
+    left_if: game.stl_emptied_seen
+    got: { id: dlg-stl-present-122, title: { en: Old crate, zh: 舊木箱 },
+           en: "You got her crate! Pots and pans knock inside. Take it down to the van in the square.",
+           zh: "你攞到佢個箱！入面啲煲煲罉罉撞嚟撞去。拎落空地架貨車度啦。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+  # the Y1 ERRAND's lid (2026-11-25, the y1 agent; story/dialogue/ch-stl-y1-worker.yaml): one of the lids lying by the old vats
+  # at the square's far end, picked up by reading hs_006 (its line's cue give_item) once the worker has asked. Its model is
+  # made at load (model:, test_scene.js / stateprops.js placeItemModel): a copy of a lid of the sidecar's Y1 stacks, on
+  # spot_stl_y1_lid. Brought back, it is set down at the worker's feet (returned: spot_stl_y1_lid_left) and stays there,
+  # in the emptied state too. Tier: the lid's form analogue (the shared vat model's), the errand dramatised
+  stl_y1_lid:
+    epoch: present
+    flag: game.has_stl_y1_lid
+    name: { en: a vat lid, zh: 缸蓋 }
+    node: stl_y1_lid_item
+    flash: { size_m: 0.26 }
+    model: { sidecar: stl_b_y1_lids_2_0, at: spot_stl_y1_lid, yaw_deg: 25 }
+    returned: { if: game.stl_y1_done, marker: spot_stl_y1_lid_left }
+    got: { id: dlg-stl-present-158, title: { en: Vat lid, zh: 缸蓋 },
+           en: "You got a vat lid! It's lighter than it looks. Take it back to the worker at the sauce yard.",
+           zh: "你攞到一個缸蓋！比睇落輕。拎返去醬園門口畀個工人。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+
+  # THE BAMBOO LID (2026-11-30, the author: "behind here in front of the bamboo, if you did the soy sauce crate quest in the 1982
+  # scene a soy sauce vat lid should appear, which can be given to the man to trigger the move right away"; note_by: claude): a
+  # second lid, a copy of the same sidecar lid, standing at hs_007 (markers_add below: 3 m east of the bamboo clump srp_edge_bamboo_05,
+  # inside the walk area) only for a player who carried the crate to the 1982 soy sauce worker (game.returned_crate, kept in the
+  # tab's session between pages). Given to the Y1 worker (his box lid_gift) it sets game.stl_bamboo_lid_given and game.stl_y1_done,
+  # and the village empties at once (states.b.when: that flag stands in for the three tasks). Dramatised; a callback, not a record
+  stl_bamboo_lid:
+    epoch: present
+    flag: game.has_stl_bamboo_lid
+    name: { en: a vat lid, zh: 缸蓋 }
+    node: stl_bamboo_lid_item
+    shown_if: game.returned_crate
+    flash: { size_m: 0.26 }
+    model: { sidecar: stl_b_y1_lids_2_0, at: hs_007, yaw_deg: 70 }
+    got: { id: dlg-stl-present-177, title: { en: Vat lid, zh: 缸蓋 },
+           en: "You got a vat lid! It still smells faintly of sauce. Take it to the worker at the sauce yard.",
+           zh: "你攞到一個缸蓋！仲有陣淡淡嘅豉油味。拎去醬園門口畀個工人。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+
+# "where next" on the Map tab after a minute without progress (game/test/test_scene.js goalTick; needs the notebook): the
+# first not done. The three tasks in the brief's order (any order is fine: this is only a hint), then, once the scene has
+# emptied, her goodbye and the way out. Wording: Claude's; a game aid, not evidence
+goals:
+  stuck_s: 30   # (the author, 2026-11-25: "where next" after 30 s, not 60; was 60)
+  # (2026-11-25 16:40, the play agent; the author after playing: "i still cant finish the game because i dont know what to do"):
+  notebook: false     # shown without the notebook too (a player who opens this page directly never got one: no hint at all)
+  pick: nearest       # the nearest open goal, not the first in the list (the tasks are in any order; if: keeps the order where it matters)
+  edge_marker: true   # the key map's rim pointer to the goal and its distance (an existing piece, ?edge=1, shown to the author 2026-11-17)
+  # via: [markers] on a goal, the way there in order: the pin stands at the one the player is heading for, then the next (the
+  # passage's two ends, the junction, the square's mouth: the house between the junction and the bend is gone round, not through): the key map's pointer follows the way round the houses, not the straight line
+  now_on: { game.stl_task_talk: 2.5, game.stl_task_box: 2.5, game.stl_task_trace: 2.5, game.stl_emptied_seen: 6, ch-stl-resident.heard_farewell: 1.5 }
+                      # "where next" at once after each task (and after the emptying's card, and after her goodbye), with a toast
+  list:
+    # the Y1 errand, only while it is open (asked, not yet brought back, the village not yet emptied): optional, never a task
+    # (2026-11-26, the layout agent; the author: "from the vat to the other side still seems difficult to navigate"): the errand's
+    # two legs as two goals, each with its way round the houses (via), so the pin and the rim pointer follow the lane, the
+    # junction and the walkway, not the crow's line through the houses and the tree belt
+    # GUIDE (missions, 2026-11-27): each goal names its mission in story/missions.yaml. The errand's two legs keep their own
+    # words and rules here (one mission, two places); the others keep only their PLACE (at, via): their words and done
+    # rule are the mission's. The open goal nearest the player is shown at once, on the key map and as the line "Next: ..."
+    # (T hides both; then the pin comes after stuck_s, and now_on's toasts, as before)
+    - { epoch: present, mission: ms-stl-errand, if: game.stl_y1_asked, done: { any: [game.has_stl_y1_lid, game.stl_y1_done, game.stl_emptied_seen] }, en: a vat lid,
+        sub: "for the worker at the sauce yard: by the old vats at the square's far end",
+        via: [path_movers_005, path_movers_007, path_movers_008, zone_junction, path_movers_011, zone_square_mouth], at: [hs_006] }
+    - { epoch: present, mission: ms-stl-errand, if: game.has_stl_y1_lid, done: { any: [game.stl_y1_done, game.stl_emptied_seen] }, en: "the lid, back to the worker",
+        sub: "at the sauce yard's opening, up the lane past the junction",
+        via: [zone_square_mouth, path_movers_011, zone_junction, path_movers_008, path_movers_007, path_movers_005], at: [ch-stl-y1-worker] }
+    # (merged 2026-12-01 from gfx-pass 4f9ca6d: the bamboo lid shortcut, as a leg of the errand's mission) the 1982 crate's lid, found by the bamboo, to the worker
+    - { epoch: present, mission: ms-stl-errand, if: game.has_stl_bamboo_lid, done: { any: [game.stl_bamboo_lid_given, game.stl_emptied_seen] }, en: "the lid, to the worker",
+        sub: "at the sauce yard's opening, down the lane", at: [ch-stl-y1-worker] }
+    - { epoch: present, mission: ms-stl-resident, at: [ch-stl-resident] }
+    - { epoch: present, mission: ms-stl-crate, via: [path_movers_005, path_movers_007, path_movers_008, zone_junction, path_movers_011, zone_square_mouth],
+        at: [{ at: ch-stl-resident, unless: game.has_stl_box }, { at: ch-stl-neighbours-mover, unless: not game.has_stl_box }] }   # the pin over the mover who takes it (gfx-pass 5560ed2; the author, 2026-11-30)
+    - { epoch: present, mission: ms-stl-walls, at: [hs_002, hs_003] }
+    - { epoch: present, mission: ms-stl-yard, via: [zone_square_mouth, path_movers_011, zone_junction, path_movers_008, path_movers_007, path_movers_005], at: [ch-stl-y1-worker] }   # (2026-12-03: the last talk before the emptying; the mission's needs: the three tasks)
+    - { epoch: present, mission: ms-stl-goodbye, via: [zone_square_mouth, path_movers_011, zone_junction, path_movers_008, path_movers_007], at: [ch-stl-resident] }   # (the mission's needs: once the village has emptied)
+    - { epoch: present, mission: ms-stl-leave, via: [path_movers_005, path_movers_007, path_movers_008, zone_junction, path_movers_011, zone_square_mouth], at: [door_exit] }   # (needs: emptied, and her goodbye heard)
+
+# THE THREE TASKS, said as each is done (test_scene.js tasks; 2026-11-25, the play agent; the author: "i delivered the box but
+# there should be a sound indication i did the correct thing"): the game's discovery jingle and a toast "<en> · n of 3".
+# Wording: Claude's (note_by: claude), a game aid, not evidence
+# GUIDE (missions, 2026-11-27): with story/missions.yaml loaded, every step done in every scene is said by the mission list
+# (its done_en, "n of N", the same jingle), and this list is only the fallback for a page without it (?guide=0)
+tasks:
+  sound: discovery
+  list:
+    - { flag: game.stl_task_talk, en: "Talked with the old resident" }
+    - { flag: game.stl_task_box, en: "Her crate delivered" }
+    - { flag: game.stl_task_trace, en: "Read what the walls say" }   # (the notice or the painted number: either does it)
+
+# THE EMPTYING (docs/stl_scene_brief.md s. 15.1, 12, 14; CLAUDE.md s. 1; test_scene.js states:). State a is the scene as
+# built ("busy with leaving", 1 Aug 2024); state b, emptied, comes on when all three tasks are done, a beat after the last
+# line: a fade, the swap under it, the player at her sealed door, and the card "September 2024" (month only: the departure
+# deadline, SL-STL-056), under the same 17:15 sun (brief D11). Its flag, game.stl_emptied_seen, opens the way out (zones:).
+#   hide: the bake's own list (scene_light.json states.b.hide: bk_stl_vats_y1_gone_b, the half of Y1's vats nearest the gate,
+#     tier inferred) is added by the code; here the vehicles of state a: the movers' van (spot_stl_van is a state-a marker)
+#     and, the road quiet (brief s. 15.2: "in state b the road is empty"), the truck and the taxi. Their baked contact
+#     shadows go with them (scene_light.json shadow_masks)
+#   people off; she stays, walking out with her dog at spot_stl_resident_2 (a state-b marker; sound plan beat 11), so her
+#     farewell (all three tasks: her start rule) can be heard there
+# 2026-11-25: the doors sealed, the pale rings and the lids come from the sidecar (show: below), lit live; the laundry goes
+# with the soft props; the dogs go (dogs: off). NOT YET (needs the bake): the moving-out layer baked into bk_stl_clutter
+states:
+  b:
+    # not while the player carries the Y1 lid back (the author, 2026-11-30: "after picking up the vat lid, it immediately jumps ...
+    # we miss out the vital emptying that happens when we talk to the man and he tells you its closed"): the errand's own ending
+    # (layer y1_late, his box too_late, which sets game.stl_y1_done) comes first, then the village empties
+    # the bamboo lid given to the worker (game.stl_bamboo_lid_given, 2026-11-30) empties the village at once, the tasks done or not
+    # and not before the last talk with the sauce worker (the author, 2026-12-03: "the trigger scene should play after we talk to the
+    # vat yard man ... the trigger to empty should only appear once we talk to the vat man again"): game.stl_y1_closed, set by
+    # talk_sets (below) when a talk with him ends with the three tasks done (mission ms-stl-yard). note_by: claude
+    when: [{ any: [{ all: [game.stl_task_talk, game.stl_task_box, game.stl_task_trace, game.stl_y1_closed] }, game.stl_bamboo_lid_given] }, { not: [game.has_stl_y1_lid, not game.stl_y1_done] }]
+    flag: game.stl_emptied_seen
+    after_s: 2.5
+    # + the van's load, the four carts and the cardboard boxes (2026-12-13, the author on the page's September stills: "floating boxes
+    # and the cart with boxes ... they should be removed", then "put the box and cart empty stl fix patch into the game as well"):
+    # with veh_van hidden its baked load (bk_stl_van) hung in the air; prop_cart_0..3 and the three box piles still drawn in state b
+    # (bk_stl_lane_3 on cart 2, bk_stl_clutter_27 by cart 0, bk_stl_clutter_34 in the lane) stood in the emptied village. The three
+    # bk_stl_*_<n> names are this bake's material pieces (8 Dec): runtime patch stl-b-boxes-carts; the scene-file fix is
+    # tools/blender/stl_fix_b_boxes_carts_2026_12_13.py (state_only a), for the next STL bake. note_by: claude
+    # + the ten potted hero plants (2026-12-08, fix 11: the emptied state bare; runtime patch stl-b-bare, until the bake routes them). note_by: claude
+    hide: [veh_van, pf_herotree_kit_plant_122_bq, pf_herotree_kit_plant_188_bq, pf_herotree_kit_plant_194_bq, pf_herotree_kit_plant_210_bq, pf_herotree_kit_plant_215_bq, pf_herotree_kit_plant_272_bq, pf_herotree_kit_plant_325_bq, pf_herotree_srp_potplant_1_038, pf_herotree_srp_potplant_2_056, pf_herotree_srp_potplant_8_117,
+           bk_stl_van, prop_cart_0, prop_cart_1, prop_cart_2, prop_cart_3, bk_stl_lane_3, bk_stl_clutter_27, bk_stl_clutter_34]   # (the two baked seal groups were hidden here 2026-11-26 to 2026-12-05: see sidecar: below). The truck and the taxi STAY (the author,
+                             # 2026-11-30: "empty scene is missing textures and the taxi ... vegetable truck missing texture": with veh_truck hidden
+                             # its cab went and the baked cargo body, bk_stl_vehicles, stood alone, flat green; "we should still be able to jump to
+                             # Ho Sheung Heung in the empty scene": the taxi is that way, zones taxi_after). Was [veh_van, veh_truck, veh_taxi, ...]:
+                             # the brief's quiet road (s. 15.2) gives way to the author's word
+    show: [bk_stl_state_b, bk_stl_y1_late, stl_y1_wall_gate]   # the emptied state's models: the sealed doors and boarded windows (bk_stl_state_b),
+                             # Y1's pale rings, the lid stacks, the vat on its side (bk_stl_y1_late), and Y1's west wall and gate standing
+                             # again: the yard shut after the clearance (open in state a, the author 2026-11-25). The last two are the
+                             # bake's own nodes since the 26 Nov bake (stl_y1_wall_gate: state_show b; scene_light.json states.a.hide
+                             # and states.b.show list it too); hidden at load until their state. The seals: the bake's own again since
+                             # the 5 Dec bake (bk_stl_state_b lit, p50 0.050 p99 1.32, was p99 0.005; bk_stl_facades_v2_b, the facades'
+                             # covered September shutters, by the bake's own show list); 2026-11-26 to 2026-12-05 the sidecar's, lit live
+    # the later light as y1_late's (above), at once here under the fade, and the PAST'S LOOK (the author, 2026-11-29: "take away
+    # the rule of no dust specs fog ect for the left scene, and add that in based on what we have from 1982 to give it a past
+    # nostalgic look"; note_by: claude): from sc-lhtwc-1982-lit's own settings: its motes (dust: 1982's size 0.035), its sun rays
+    # (0.45 there; 0.3 here, warmer for the low west sun), its grain (0.035), a little more vignette and bloom; fog lighter than
+    # 1982's morning mist (5-150 m) so the Lot 279 towers stay readable at ~380 m (40-700 m). Analogue (a drawing choice).
+    # 2026-11-30 (the author: "more dust motes, hardly noticable"): dust 1 -> 2.2 (brighter), size 0.035 -> 0.05, and 900 motes (atmosphere dust.outdoor)
+    light: { ease_s: 40, warmth: 0.03, gain: 0.86, saturation: 1.05, sun: 0.75, sun_rgb: [1.0, 0.76, 0.55], haze: 0.04,
+             fog: [40, 700], rays: { strength: 0.3, tint: [1.0, 0.82, 0.55] }, dust: 2.2, dust_size: 0.05, grain: 0.035, vignette: 0.04, bloom: 0.1 }
+    people: off
+    dogs: her   # dog B gone with the people; HER dog stays beside her (the author, 2026-11-25: "keep her dog beside her in the emptied
+                # state? yes"; test_scene.js dogsShown, dog.js stay): sitting at her side at spot_stl_resident_2
+    keep: { ch-stl-resident: spot_stl_resident_2 }
+    player_to: spot_player_after_fade
+    in_place: true   # the player stays where they stand (the author, 2026-11-30: "load in place rather than the abrupt jump"); moved to player_to only if boxed in
+    # (r38, 2026-12-10; note_by: claude; the author's Quest recording: the lid given behind the worker, inside the Y1 yard, the village
+    # emptied and its gate stood again with the player shut in: "we need to always spawn outside the gate. otherwise progress is
+    # stuck") ALSO MOVED TO player_to (outside the gate, on the lane) when standing in the Y1 yard (move_from: the yard east of its
+    # west wall and gate, stl_y1_wall_gate at E 828667.9, the yard's vats to E 828698.7, N 840624-840665; with a margin) or more
+    # than 0.6 m outside the walk area (a headset player can step out of it in the room)
+    move_from:
+      - [[828667.6, 840620.0], [828705.0, 840620.0], [828705.0, 840675.0], [828667.6, 840675.0]]
+    move_if_outside_m: 0.6
+    # the jump into it (the author, 2026-12-04: "there should be a transition, similar to 1982 to present lhtc, with sound as
+    # well"; "right call that it shouldn't be as dramatic. yes keep facing. shorter is probably better"; note_by: claude): the
+    # time jump's step-print (ui_style time_skip), shorter and milder, over the scene's own look, the swap at its flash, the view
+    # facing on with a small hand-held sway; the swell on Esus4 (sound.js swell_sus) under the bell's last note. In a headset:
+    # the swell and the headset's own fade to dark and back (the page's fade is not drawn there). ?emptyfx=0: the old plain fade
+    transition:
+      fx: { duration_s: 3.0, peak_s: 1.5, hold_fps: 10, smear: 0.6, grade: 0.35, saturation: 1.1, flash: 0.55, grain: 0.05, drift_deg: 4,
+            grade_from: { shadow: "#163f4a", high: "#ffe2b8" }, grade_to: { shadow: "#3a3426", high: "#ffd2a0" } }
+      sound: swell_sus
+      xr: { out_s: 1.2, in_s: 1.0 }
+    card: { en: Shek Tsai Leng, zh: 石仔嶺, sub_en: September 2024, sub_zh: 二〇二四年九月, hold_s: 5, on_start: true }   # month only (SL-STL-056); on_start: the start card on a reload in state b
+    sound: { music: leave_on_last_note, bed: stl_floor_b, emitters: stop }   # plan beat 10 (music.js onSceneEvent, scenesound.js)
+    # the author's reflection, given here, once the village has emptied in front of the player (the author, 2026-11-27, narrative
+    # review decision 2: "ok"; it was given at the ecologist's first box, before the player had met anyone living here). Its words
+    # are the author's, unchanged. NOT YET: a player who leaves early by the taxi never sees the emptying, so the ending (or the
+    # Ho Sheung Heung page of the brief, s. 15.3) has to give it to them; neither is built
+    # 2026-11-28: the claim-check could trace only the first sentence to the author's own typing (the second is Claude's re-edit of a
+    # line of theirs, commit b5a51a8). Asked whether it stands as theirs, as it is signed in the ending film too: "good" (the author)
+    notebook: { id: nb-what-remains, title: What remains, voice: author, tier: inferred, sl: [],
+                summary: "The environment has changed, and so has Kwu Tung North. What was here before is lost; only people who lived here remember it." }
+  # TOO LATE (the Y1 errand, 2026-11-25, the y1 agent; the author: "when we do get it and go its too late"): a LAYER (test_scene.js
+  # applyLayer): no fade, no card. Once the player has the lid AND stands over 30 m from the yard (hs_001; the lid lies ~100 m
+  # away, round the bend in the square, so the yard is out of sight), the yard changes unseen: the half of its vats nearest the
+  # lane go (the bake's own state-b list, the same half), the two workers go, the pale rings, lid stacks and the fallen vat come.
+  # The worker in the opening stays, to say it (his box too_late). State b later applies on top as before. Tier: dramatised
+  # (STL-Y1 still had its vats in 2025, SL-SOY-049; half gone is an in-between, as state b's)
+  y1_late:
+    layer: true
+    when: game.has_stl_y1_lid
+    away: { marker: hs_001, m: 30 }
+    flag: game.stl_y1_late
+    hide: [bk_stl_vats_y1_gone_b]
+    show: [bk_stl_y1_late]
+    people_off: [stl-y1-worker-1, stl-y1-worker-2]
+    # the light a little later (the author, 2026-11-29: "change the sun in the trigger after the soy factory is closed? just
+    # slightly, to say 17:45 ... lets try option 2"; note_by: claude): at runtime only, eased in over ease_s while the player is
+    # away (atmosphere.js setMood). 17:45 against the bake's 17:15 on 1 Aug: the sun 16.8 deg up (23.5), shadows 3.3x a
+    # height (2.3x), its direct light on the ground ~0.7x and redder through more air: the grade warmer (+warmth), a little
+    # darker (gain) and richer (saturation), the people's sun dimmer and warmer, the far haze up. The bake's shadows stay
+    # 17:15 (their length does not change); the people's shadows keep the bake's sun direction, so the two agree. Analogue
+    light: { ease_s: 40, warmth: 0.03, gain: 0.86, saturation: 1.05, sun: 0.75, sun_rgb: [1.0, 0.76, 0.55], haze: 0.04 }
+
+# TALK SETS (test_scene.js, 2026-12-03; note_by: claude): a talk with a person that ENDS while `if` holds sets the flags, whichever
+# of their boxes was said. The sauce worker's last talk once the three tasks are done (the author, 2026-12-03: the emptying "should
+# play after we talk to the vat yard man"): his after / too_late / closing box, then game.stl_y1_closed, then states.b
+talk_sets:
+  - { character: ch-stl-y1-worker, if: [game.stl_task_talk, game.stl_task_box, game.stl_task_trace], set: [game.stl_y1_closed] }
+
+# door_exit here is a place in the square (facing the Lot 279 towers), not a doorway: no shut-door line across it (it stood
+# as an invisible wall 2.8 m wide at the square's south-east corner until 2026-11-25). The way out from it: zones: below
+doors:
+  door_exit: { line: false }
+
+# THE WAYS OUT (test_scene.js zones:; brief s. 15.2-15.4). Every zone_* marker is a zone (its enter/exit is a scene event,
+# for the routes and the sound to start on); these two do something:
+# - the EARLY EXIT, at any time before the emptying: beside the green taxi (zone_taxi_ride; the author, 2026-11-17: "do
+#   taxi as move out exit for now", in place of the truck ride of the brief). The prompt, then the brief's confirm card;
+#   game.stl_left_early (the notebook page at Ho Sheung Heung, brief s. 15.3, needs it)
+# - after the emptying, door_exit, in the square facing the towers (game.stl_emptied_seen)
+# Both lead to the ENDING FILM and the end card (2026-11-27: leave: film + cards: end_card, below; before that a STAND-IN
+# card, hsh_stand_in). Once Ho Sheung Heung's scene and the map jump cs-map-jump-stl-hsh exist, they go there first:
+# leave: { to: sc-hsh-present, page: <its page>, jump: stl-hsh } as the gardens' way out here, and the film moves to
+# that scene's own way out. game.stl_left
+# marks that the player went, either way (the goals). Wording: Claude's (the confirm line, the prompts, the card's note)
+zones:
+  zone_taxi_ride:
+    if: not game.stl_emptied_seen
+    prompt: Ride to Ho Sheung Heung
+    confirm: { id: dlg-stl-present-123, title: { en: Green taxi, zh: 綠色的士 },
+               # (2026-12-04, the author's Quest test: the ride led to the ending film unannounced) it says where it leads while Ho Sheung Heung is not built
+               en: "Leave Shek Tsai Leng now? Its people are still packing. Ho Sheung Heung isn't built yet, so this plays the ending film.",
+               zh: "而家就離開石仔嶺？啲街坊仲執緊嘢。河上鄉仲未整好，所以會播結尾片。",
+               yes: { en: Leave now, zh: 而家走 }, no: { en: Not yet, zh: 等陣先 },
+               sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+    set: [game.stl_left_early, game.stl_left]
+    leave: { to: sc-hsh-present, film: cs-ending, card: end_card }   # the ending film, then the end card (2026-11-27; was card: hsh_stand_in)
+    sound: { music: fade_unresolved, engine: rev }   # plan beat 7: the music out over 4 s unresolved; the taxi's engine revs (sound.rev)
+  # the taxi after the emptying (the author, 2026-11-30: "we should still be able to jump to Ho Sheung Heung in the empty scene"):
+  # the same place as the early ride, no confirm (nothing is left to miss), with door_exit still the other way out
+  taxi_after:
+    marker: zone_taxi_ride
+    if: game.stl_emptied_seen
+    prompt: Ride to Ho Sheung Heung
+    set: [game.stl_left]
+    # the taxi's departure film first, played here (the author, 2026-12-04: "Ride to Ho Sheung Heung -> play the existing approved
+    # cs-map-jump-stl-hsh_part1 -> show the repaired hsh_stand_in card -> Back returns to playable STL"; test_scene.js travelFilm).
+    # Part 1 only, the render (not the AI variant), silent as approved; no flag, no notebook page, not the ending. When Ho Sheung
+    # Heung's page and Part 2 exist this becomes leave: { to, page, jump: stl-hsh }, the jump played on arrival there
+    leave: { to: sc-hsh-present, travel: cs-map-jump-stl-hsh_part1, card: hsh_stand_in }
+    sound: { bed: out_2s, engine: rev }
+  door_exit:
+    marker: door_exit
+    radius_m: 3
+    if: game.stl_emptied_seen
+    prompt: Go on to Ho Sheung Heung
+    set: [game.stl_left]
+    leave: { to: sc-hsh-present, film: cs-ending, card: end_card }   # the ending film, then the end card (2026-11-27; was card: hsh_stand_in)
+    sound: { bed: out_2s }                           # plan beat 12
+  # the Y1 yard's OPENING (2026-11-25, the y1 agent): walking in, the worker standing there talks (his start rules: the errand
+  # first, then "the lids are in the square", then too late). The walk area ends at the opening (bounds:, the walk owner's), so
+  # this is the reason given for it, never an invisible wall with no word. Again each time the player walks back in; not once
+  # the village has emptied (he has gone, the gate stands again)
+  zone_y1_opening:
+    radius_m: 4.0   # was 1.5 (2026-11-26, the author: the man should speak before you reach the walk area's edge, even off to his left or right)
+    if: not game.stl_emptied_seen
+    once: false
+    talk: ch-stl-y1-worker
+
+cards:
+  # (kept for the day Ho Sheung Heung is built and the ways out go there first. Used by taxi_after since 2026-11-30, the only way
+  # out that shows it; in a headset it is the panel's card with one row, its way back: B, the trigger or a pinch, 2026-12-04)
+  hsh_stand_in: { en: Ho Sheung Heung, zh: 河上鄉, sub_en: Present, sub_zh: 現在,
+                  note: "A stand-in: this scene is not built yet. Your progress is kept for it." }
+  # THE END CARD (the author, 2026-11-27: "for the final, have an end video for a conclusion of the game ... like ending
+  # cutscene"): both ways out now play the ending film (media manifest cs-ending; leave: film) and then show this card
+  # (test_scene.js, the ENDING block): the film's title, the credits line, "Start a new game", and an empty
+  # <div class="end-missions"> for the mission summary. game.ending_seen is set when the film has played or been skipped.
+  # A player who left early by the taxi is told the clearance by the film (its shot s08) and is given the author's page
+  # "What remains" (states b notebook:) there. Until Ho Sheung Heung is built the film follows Shek Tsai Leng directly;
+  # the progress is still kept for sc-hsh-present (leave: to). Wording: Claude's (note_by: claude, zh_by: claude), except
+  # the title, which is the author's plate's ("One line, two villages", archive plate/README.md). Credits corrected 2026-11-28
+  # after the claim check (work/guide_pass/claim_check_2026-11-28.md rows 27, 28): the welfare centre's Heritage Impact
+  # Assessment (Spence Robinson 2017, reference-only: facts with a citation, the SL-LHTWC rows) is named, and the people's
+  # sentence keeps the ecologist's paraphrased lines (told, SL-ECO rows) apart from the dramatised composites
+  end_card: { en: "One line, two villages", zh: 一線兩村,
+              sub_en: "Kwu Tung North and Ho Sheung Heung, 1982 to 2024", sub_zh: 古洞北與河上鄉　一九八二至二〇二四,
+              credits: "December 1982 from the Lands Department's aerial photograph and 1:1000 survey sheets, editions nearest 1982, and the 2017 Heritage Impact Assessment of the welfare centre. Present-day scenes set c. 2024, built from 2026 fieldwork. The people are dramatised composites, except the ecologist, whose lines are paraphrased from the author's interview. The sources are in the notebook and the evidence lens.",
+              credits_zh: "一九八二年十二月的場景，據地政總署航空照片、最接近一九八二年版的一比一千測量圖，以及二〇一七年醫局的文物影響評估重構。現今場景設定於約二〇二四年，根據二〇二六年實地考察重構。人物為戲劇化的綜合角色；生態學家除外，其對白據作者訪談轉述。資料來源見筆記簿及證據鏡。",
+              new_game: { en: Start a new game, zh: 重新開始 }, again: { en: Watch the film again, zh: 再看一次 },
+              back: { en: Return to Shek Tsai Leng, zh: 返回石仔嶺 },   # (2026-12-04, the author's Quest test: the card had no way back; also B / Esc)
+              note_by: claude, zh_by: claude }
+
+# heard on coming near (story/dialogue/ch-stl-neighbours.yaml, wiring notes)
+overheard:
+  - { id: stools, character: ch-stl-neighbours, box: stools_overheard, near: spot_stl_stool_1, radius_m: 4, once: true }   # A and B, the disagreement in two lines
+  # (box_taken is now the read hand_crate below: the player hands the crate over with E, 2026-11-26, the author: "i should be able to perform an action to hand him the box")
+
+# the crowd bodies' own lines over their heads, when near and looking at them; then each rests
+crowd:
+  character: ch-stl-neighbours
+  boxes: [mover_1, passer_1]
+  radius_m: 3.5
+  every_s: [40, 70]
+
+arrival_title: { en: Shek Tsai Leng, zh: 石仔嶺, sub_en: Present, sub_zh: 現在, on_start: true }
+
+# the map jump into this page (?jump=gardens-stl, from the gardens' way out; game/src/mapjump.js, 2026-11-17, a draft):
+# its score (media manifest id) and the stop it lands at on the key map (2 = Shek Tsai Leng); it ends at the start marker
+jumps:
+  gardens-stl: { id: cs-map-jump-gardens-stl, score: cs_map_jump_gardens_stl, from_stop: 1, to_stop: 2 }
+
+# the scene's own sound (docs/stl_sound_plan.md, decided 2026-11-16/17; ported 2026-11-18, the author: "doesnt shek tsai
+# leng have a different sound?"): the "stuck" voice as the bed, no birds. game/src/music.js voice 'stuck'; files rendered by
+# tools/audition_stl_sound.py --new game (manifest stl_stuck_loop, stl_floor_a, stl_bell_theme) and tools/make_stl_sound.py
+# (stl_bell_last, stl_floor_b). 2026-11-25 (overnight): the duck under talk and reads, the emptying (the music leaving on its
+# last note, the hush, floor b), the bell's repeat, the early exit's unresolved fade (music.js onSceneEvent)
+music:
+  voice: stuck
+  loop: stl_stuck_loop          # pads, bass, the 1982 electric piano; 46 bpm, 35 cents flat, under water
+  bed: stl_floor_a              # air + far August cicadas (birds bus: volumes.birds)
+  enter_delay_s: 2              # beat 1: the floor first, the music rising from under water from 2 s ...
+  enter_s: 8                    #   ... over 8 s (after the map jump it enters at the handover instead)
+  bed_in_s: 2.5
+  indoor: never                 # the square's canopy and the LandsD overhangs don't silence it (plan item 3)
+  bell: stl_bell_theme          # beat 5: the theme once on the bell, the first look at the Y1 vats
+  bell_at: { marker: hs_001, radius_m: 5, repeat_s: 240 }   # beat 5; afterwards at most once every ~4 min, at the gate only
+  bell_gain: 1.0
+  gain: 1.41                    # the music +3 dB, and the floors (bed_gain): measured 2026-11-25 in the game's output, the lane
+  bed_gain: 1.41                #   head was 4.7 dB under the gardens' (-46.4 against -41.7 dBFS RMS); now ~1.7 dB under them
+  duck_talk_db: -8              # beats 2-3: under her lines and under reads (body.talking), 0.8 s down, 1.5 s back
+  duck_down_s: 0.8
+  duck_up_s: 1.5
+  bell_last: stl_bell_last      # beat 10: the theme's last note (B) on the bell, caught in the echo, as the music leaves
+  bell_last_at_s: 0.5
+  leave_s: 5                    #   the pads fall away over 5 s
+  bed_out_s: 3                  #   floor a out over 3 s
+  hush_s: 4                     #   ~4 s of near silence under the September card ...
+  bed_b: stl_floor_b            # beat 11: ... then floor b, thinner air and one far cicada, -3 dB under floor a
+  bed_b_in_s: 3
+
+# the scene's spot sounds (game/src/scenesound.js; docs/stl_sound_plan.md beats 2-11, section 4 items 5, 7, 8, 9; wired
+# 2026-11-25, overnight, note_by: claude). Each on its event or its place, none a constant layer but the trickle by her door
+# and the truck's idle in spells. Levels: gain is the source's level at ref_m; set against the music's settled level in the
+# game (stl_stuck_loop at volumes.music 0.35: about -41.6 dBFS RMS before the master and music.gain). Field cuts are at the music file's RMS,
+# so gain 0.25 = 12 dB under it at the source; generated one-shots peak at -6 dBFS, so 0.04 = a peak ~8 dB over the music.
+# Sources (manifest): stl_water_trickle and stl_hose from the author's MVI_5412 (Kwu Tung Road, 1 Aug 2026, water down a wall
+# into a channel), stl_truck_idle from MVI_5610 (a minibus idling at Ho Sheung Heung); the rest generated (placeholders)
+sound:
+  gain: 1.41                    # every spot in step with the music's +3 dB (music.gain above)
+  item_jingle: discovery   # picking a thing up plays the game's own planting jingle (2026-11-26, the author: "make the same sound effect as planting tree when you pick up vat lid"), not the muted bell
+  item_cue: true           # a thing handed over or picked up plays the scene's "given" cue (cues.item_get, the bells an octave down), not item_jingle (the author, 2026-11-28: "go with C as recommended for sound with the notes an octave lower"); ?stlgive=plain to compare
+  item_duck: [2.3, -6]     # and the music and floor step back 6 dB under it, as under the bell cue (2026-11-28, note_by: claude: the author found it less obvious over the bed than dry)
+  # the scene's cues (the author, 2026-11-28, after hearing four tests: "go with C, but for something given make it go lower
+  # octave rather than higher octave, like the original"): the plain jingle's shape on the scene's bells, the music and floor
+  # stepping back 6 dB under it (sound.js bellcue_c_*). Was (2026-11-16): one muted bell note, stl_task_bell, for both, which
+  # the author found not obvious over the bed. A thing given or picked up still plays item_jingle; ?stlgive=bell to compare
+  cues: { discovery: bellcue_c_done, item_get: bellcue_c_item }
+  emitters:
+    trickle:      # the thin trickle into the drain by her door (spot_stl_trickle; the author, 2026-11-17: "heard within ~4 m")
+      kind: loop
+      slot: stl_water_trickle
+      at: spot_stl_trickle
+      gain: 0.25           # at 1 m: ~3 dB under the music; at 4 m ~15 dB under
+      ref_m: 1.0
+      max_m: 6
+      in_s: 2
+    tape:         # beat 2: packing tape at her door: first within ~4 s of coming within 12 m, then every 25-45 s; not while she talks
+      kind: every
+      slot: stl_tape
+      at: ch-stl-resident
+      near_m: 12
+      first_s: [1.5, 4]
+      every_s: [25, 45]
+      quiet_talking: true
+      gain: 0.042          # peak ~8 dB over the music at 3 m
+      ref_m: 3
+      max_m: 14
+    y1_gate:      # beat 4: behind the Y1 wall, life heard, never reached: the hose (the author's water) or the lid clinks, every
+                  # 9-20 s within 15 m, never the same twice running; low-passed at 2.2 kHz (the wall); no radio (brief 14)
+      kind: every
+      alternate: [stl_hose, stl_lid_clinks]
+      dur_s: { stl_hose: [3, 7] }   # the hose runs a while, then stops (its loop, faded in 0.8 s and out 1.2 s)
+      at: hs_001
+      near_m: 15
+      first_s: [2, 6]
+      every_s: [9, 20]
+      lp_hz: 2200
+      gain: 0.09           # the hose ~12 dB under the music at 3 m (the clinks' peaks ~ the music's level)
+      ref_m: 3
+      max_m: 18
+    truck:        # beat 6: the parked vegetable truck's engine idling at the junction, in spells (it stays parked, D9), no
+                  # reversing beeper; ~10 dB under the music at 5 m, 1/d beyond
+      kind: spells
+      slot: stl_truck_idle
+      at: veh_truck
+      on_s: [45, 90]
+      off_s: [40, 100]
+      in_s: 1.5
+      out_s: 1.5
+      gain: 0.11
+      ref_m: 5
+      max_m: 45
+    van:          # beat 8: a mover reaches the van's tailgate: a box set down or the sliding door, at most every 25-40 s, not
+                  # every trip (chance 0.6), never the same twice running
+      kind: arrive
+      route: movers
+      at: path_movers_end    # the route's last point, the van's tailgate (path_movers_016 since the re-plan, through the sidecar)
+      within_m: 1.5
+      alternate: [stl_box_down, stl_van_door]
+      cooldown_s: [25, 40]
+      chance: 0.6
+      delay_s: 0.6
+      gain: 0.05
+      ref_m: 3
+      max_m: 28
+    works:        # beat 11, state b: the distant works (SL-STL-054), a block of piling every 30-60 s from the WNW, far and low
+      kind: every
+      state: b
+      slot: stl_works_far
+      bearing_deg: 292     # WNW, ~400 m off wherever the player is (the Lot 279 works)
+      dist_m: 400
+      near_m: 1000
+      first_s: [6, 12]
+      every_s: [30, 60]
+      gain: 0.008
+      ref_m: 400
+      max_m: 4000
+      lp_hz: 900
+      pan_max: 0.5
+    gate_dog:     # beat 6 (the author, 2026-11-25: "yes add the dog barking"): the gate dog behind the mesh at the junction, heard not
+                  # seen: its bark (stl_gate_dog_bark, take b1 from MVI_5702, played at the entry's playback_rate 0.88: a bigger dog
+                  # than hers) once as the player first comes through the junction, then not for 90-120 s; state a only. From behind
+                  # the yard north of the junction (spot_stl_gate_dog, markers_add), off the walk; low-passed (the mesh and the yard)
+      kind: every
+      slot: stl_gate_dog_bark
+      at: spot_stl_gate_dog
+      near_m: 11           # (the junction's middle is 9.0 m off: 11 so the first pass through it always counts)
+      first_s: [0.2, 0.6]
+      every_s: [90, 120]
+      keep_timer: true     # (out of near_m and back within the 90 s: still silent)
+      gain: 0.2            # as her dog's close bark (dog.her_dog.lead.bark 0.2 at 4 m): ~0.13 at the junction's middle, 6 m off
+      ref_m: 4
+      max_m: 40
+      lp_hz: 5000
+    far_dog:      # beat 11, state b (the author, 2026-11-25): one far dog (stl_far_dog, take c1 from MVI_5702) every 40-90 s, beyond the
+                  # envelope to the north-east; -24 dB under the close bark (0.2 -> 0.0126), a little lower or higher each time
+                  # (playbackRate 0.85-0.95), never while a dialogue box is open
+      kind: every
+      state: b
+      slot: stl_far_dog
+      bearing_deg: 50
+      dist_m: 180
+      near_m: 1000
+      first_s: [15, 35]
+      every_s: [40, 90]
+      rate: [0.85, 0.95]
+      quiet_talking: true
+      gain: 0.0126
+      ref_m: 180
+      max_m: 1800
+      lp_hz: 2600
+      pan_max: 0.6
+    # PEOPLE AND VEHICLES (2026-11-28, note_by: claude; the author, after the audition page's part 3: "good for the new sounds. use
+    # generated idle for taxi"). Generated (sound.js), analogue, placeholders; levels: ui_style.yaml sound.volumes (the page's).
+    # Each is tied to a body or a vehicle of state a, so the emptied village (people off, vehicles hidden) has none of them
+    steps:        # other people's footsteps: one step every 0.75 m each walks, placed where they are, heard within 9 m (?steps=0).
+                  # The movers heavier while they carry a box (loaded), the neighbour's bags; the passers-by and the man with
+                  # the bicycle plain. Not the sauce worker inside Y1 (the hose and the lids are his sound; he is never reached)
+      kind: steps
+      slot: walker_step
+      routes: { movers: { heavy: loaded }, neighbour: { bags: true }, walker: {}, cyclist: {} }
+      step_m: 0.75
+      ref_m: 2
+      max_m: 9
+    bike:         # the walked bicycle's freewheel ticking (about nine a second at his 1.1 m/s), the tyres on grit; stops when he stops
+                  # (at path_cyclist_004, looking at the player). Heard within 10 m (?biketick=0)
+      kind: wheel
+      slot: bike_roll
+      routes: { cyclist: {} }
+      chunk_s: 0.25
+      min_mps: 0.2
+      ref_m: 2
+      max_m: 10
+    taxi_idle:    # the green taxi waiting with its engine running, while the early exit is open (state a); full within 3 m of the
+                  # cab, gone by 14 m (?taxiidle=0). It hands over to the rev when the player rides away (rev: idle)
+      kind: hold
+      slot: taxi_idle
+      at: veh_taxi
+      if: not game.stl_left
+      ref_m: 3
+      max_m: 14
+      lp_hz: 1200          # (as on the audition page: the fan's air darkened)
+      in_s: 2
+    wind:         # WIND IN THE EMPTIED VILLAGE (the author, 2026-11-28: "i think the present shek tsai leng cleared maybe should have a
+                  # wind sound if you can get that"): gusts only, one of 4-9 s every 15-40 s, near-silence between (sound.js
+                  # HOLDS.stl_wind; try C of the audition page's round 3, Claude's pick, not yet heard). State b only, from the swap
+                  # under the emptying's fade (its first gust peaks under the September card); never in state a; stopped when
+                  # the player leaves (leave: everything out over 2 s). A bed, everywhere (no at), above floor b's air, not on it.
+                  # Under a conversation (her, at her sealed door) it steps back 8 dB, as the music does. ?stlwind=0
+      kind: hold
+      slot: stl_wind
+      state: b
+      from: swap
+      in_s: 0.3            # (the gusts rise from nothing on their own)
+      duck_talk_db: -8
+  on_flag:
+    # the crate's sounds come AFTER the cue's bells, not under them (2026-11-28; the author: "good for the new sounds"): her crate
+    # handed over = the pots shifting and a lid's rattle 1.3 s after the "given" cue starts (was: stl_box_lift in the same instant,
+    # about 20 dB under the bells); into the van = the box set down at 2.0 s and the tailgate at 3.4 s (was 0 and 1.4 s, under
+    # the task's bells). ?cratepots=0 plays them as they were (was:)
+    - { flag: game.has_stl_box, at: player, gain: 0.05, switch: cratepots,                    # task 2: her crate in the player's hands
+        play: [{ slot: crate_pots, after_s: 1.3, gain: 1 }], was: [stl_box_lift] }
+    - { flag: game.stl_task_box, at: path_movers_end, gain: 0.05, ref_m: 3, max_m: 28, switch: cratepots,   # task 2 done: into the van, the tailgate shut
+        play: [{ slot: stl_box_down, after_s: 2.0 }, { slot: stl_tailgate, after_s: 3.4 }], was: [stl_box_down, { slot: stl_tailgate, after_s: 1.4 }] }
+  rev: { slot: stl_truck_idle, at: veh_taxi, rate: 1.15, up_db: 4, gain: 0.11, ref_m: 5, max_m: 45, in_s: 0.6, hold_s: 3,   # beat 7: the early exit by taxi
+         idle: taxi_idle, idle_out_s: 1.2 }   # the idle fades out under the rev as it comes in (2026-11-28)
+
+player:
+  walk_m_s: 1.6          # a person's pace (2026-11-20, the author: slower, so the audience sees the scenery; was 5.6)
+  run_multiplier: 2.5    # Shift: 4.0 m/s (was x3 of 5.6)
+  eye_m: 1.6
+  radius_m: 0.22
+  step_m: 0.3
+
+# the walk area (the author, 2026-11-18: "an invisible boundary so the player cant go away from the objectives on the path
+# toward the vat yard"). REDRAWN 2026-11-25 (the walk agent; the author after playing: "the gray path blocks me", "there seems
+# to be an invisible boundary where we are supposed to be able to move", "to get to the taxi i have to edge near a building
+# through the trees"): ANYWHERE THAT LOOKS WALKABLE IS WALKABLE. Made by tools/stl_walk_area.py (QGIS python) from the game's
+# own flood of the ground (work/checks/2026-11-25/stl_walk/survey.js, grid: true): the built ground (paving, lane, the yards)
+# a body can reach on the real collision, plus up to 5 m of the near terrain beyond it, less the vegetation (the plants'
+# cards, the trunks; gaps under ~1 m closed). The edge is drawn generously behind walls, vats and vehicles (the collision
+# holds there); it stands on its own only at the plants, the Y1 yard's line (E 828667.5: the yard is seen, the y1 errand's
+# worker keeps the player out), and the scene's far edges: the square's yard edge, the road south of the taxi (N 840615),
+# the lane north of the start and the open terrain north of the bend (each listed in walk_area_report.json; visible stops
+# proposed to the author). EPSG:2326; ~3 680 m2 (was 1 201). Held under the eaves and the canopy too; nothing is said at it.
+# TRIMMED 2026-11-25 16:40 (the play agent; the author after playing: "is this the only way to get between the 2 areas? ... i am
+# stuck here. it is not clear the path"): tools/stl_walk_area.py --canopy 2 --fringe 2 --keep tools/stl_walk_keep.json
+# --exclude tools/stl_walk_exclude.json (grid: work/checks/2026-11-25/play_r3/grid.json): ground under two or more tree crowns
+# is a wood, not a way (left out unless paved), at most 2 m of terrain beyond the built ground, the readable ways always in
+# (the movers' way her door -> the van, the road people's way, the road to the taxi), two dead-end pockets out (the gap
+# between the houses south of the bend, the tree pocket north-west of the start). ~3 305 m2 (was 3 684)
+# OPENED 2026-11-26 (the layout agent; the author after playing, on the Y1 yard's strip north of its vats: "i still think we
+# should be able to walk here. just get blocked off"): the same tool and inputs plus a keep polygon y1_west_pocket that is
+# walkable past the Y1 line (keep polygons named y1_*): ~4.7 m into the yard's NW strip (E 828667.5-828672.2, N 840654.5-
+# 840664.9), the yard's stock across its far side (edgestops y1_west_line). The yard itself stays shut. ~3 350 m2 (was 3 305)
+bounds:
+  present:
+    under_roof: true
+    quiet: true
+    polygon:
+      - [828556.3, 840612.5]
+      - [828556.5, 840613.5]
+      - [828562.6, 840606.3]
+      - [828567.0, 840609.6]
+      - [828567.0, 840610.4]
+      - [828566.0, 840611.7]
+      - [828558.3, 840620.5]
+      - [828559.6, 840620.8]
+      - [828560.5, 840621.7]
+      - [828560.5, 840623.9]
+      - [828559.3, 840625.3]
+      - [828559.3, 840626.2]
+      - [828560.5, 840632.5]
+      - [828562.5, 840635.4]
+      - [828561.5, 840637.5]
+      - [828562.0, 840637.7]
+      - [828563.3, 840637.3]
+      - [828564.0, 840637.9]
+      - [828564.0, 840638.6]
+      - [828563.0, 840639.8]
+      - [828564.0, 840640.9]
+      - [828563.3, 840642.7]
+      - [828564.5, 840644.2]
+      - [828565.4, 840644.3]
+      - [828566.0, 840645.0]
+      - [828567.3, 840644.5]
+      - [828567.8, 840645.0]
+      - [828568.7, 840645.0]
+      - [828569.3, 840646.0]
+      - [828570.9, 840646.0]
+      - [828571.5, 840646.7]
+      - [828571.5, 840647.9]
+      - [828571.0, 840648.5]
+      - [828571.5, 840649.0]
+      - [828573.1, 840647.5]
+      - [828574.7, 840647.5]
+      - [828572.5, 840645.3]
+      - [828572.8, 840644.3]
+      - [828574.2, 840643.0]
+      - [828574.9, 840643.0]
+      - [828578.2, 840645.8]
+      - [828577.5, 840647.7]
+      - [828578.4, 840647.3]
+      - [828579.2, 840647.5]
+      - [828580.3, 840646.1]
+      - [828581.2, 840646.0]
+      - [828581.8, 840644.8]
+      - [828582.9, 840644.0]
+      - [828584.1, 840644.0]
+      - [828585.5, 840644.8]
+      - [828588.6, 840644.3]
+      - [828589.5, 840645.7]
+      - [828590.5, 840645.7]
+      - [828591.0, 840645.2]
+      - [828590.8, 840643.8]
+      - [828592.1, 840643.3]
+      - [828593.2, 840644.6]
+      - [828593.5, 840645.7]
+      - [828595.5, 840644.7]
+      - [828595.5, 840643.6]
+      - [828596.2, 840643.0]
+      - [828597.6, 840643.0]
+      - [828598.2, 840643.6]
+      - [828597.5, 840645.3]
+      - [828597.8, 840647.0]
+      - [828599.5, 840647.0]
+      - [828598.8, 840646.1]
+      - [828598.8, 840644.4]
+      - [828600.0, 840643.0]
+      - [828600.0, 840642.3]
+      - [828600.7, 840641.8]
+      - [828602.0, 840642.5]
+      - [828602.6, 840641.8]
+      - [828603.8, 840641.8]
+      - [828608.1, 840643.0]
+      - [828609.3, 840643.7]
+      - [828613.4, 840644.3]
+      - [828615.3, 840645.5]
+      - [828615.9, 840645.0]
+      - [828617.1, 840645.3]
+      - [828617.8, 840645.9]
+      - [828617.7, 840646.7]
+      - [828616.8, 840647.5]
+      - [828617.3, 840648.2]
+      - [828618.7, 840647.5]
+      - [828619.7, 840647.7]
+      - [828621.4, 840646.3]
+      - [828623.9, 840646.5]
+      - [828624.5, 840647.6]
+      - [828623.5, 840648.3]
+      - [828623.8, 840648.7]
+      - [828626.1, 840648.3]
+      - [828629.0, 840650.0]
+      - [828630.6, 840649.5]
+      - [828631.5, 840650.2]
+      - [828633.4, 840650.3]
+      - [828636.2, 840651.8]
+      - [828637.5, 840653.5]
+      - [828638.9, 840653.3]
+      - [828641.0, 840655.7]
+      - [828644.0, 840655.7]
+      - [828645.7, 840654.8]
+      - [828648.9, 840654.8]
+      - [828649.7, 840655.9]
+      - [828649.8, 840658.0]
+      - [828650.5, 840660.5]
+      - [828653.0, 840664.5]
+      - [828654.2, 840664.2]
+      - [828656.9, 840659.0]
+      - [828662.2, 840661.5]
+      - [828662.7, 840662.1]
+      - [828662.7, 840663.1]
+      - [828656.8, 840675.0]
+      - [828656.8, 840675.7]
+      - [828658.2, 840676.6]
+      - [828658.2, 840677.6]
+      - [828656.8, 840680.5]
+      - [828656.7, 840681.4]
+      - [828655.8, 840682.5]
+      - [828655.0, 840685.4]
+      - [828653.9, 840686.7]
+      - [828652.2, 840686.0]
+      - [828651.5, 840686.3]
+      - [828651.7, 840687.4]
+      - [828650.5, 840688.3]
+      - [828648.0, 840693.9]
+      - [828646.3, 840695.3]
+      - [828646.3, 840698.5]
+      - [828650.4, 840694.0]
+      - [828651.4, 840694.0]
+      - [828655.5, 840697.4]
+      - [828654.0, 840700.0]
+      - [828657.5, 840699.7]
+      - [828659.7, 840698.5]
+      - [828659.5, 840697.0]
+      - [828657.6, 840696.5]
+      - [828656.5, 840695.6]
+      - [828657.5, 840691.5]
+      - [828655.1, 840690.7]
+      - [828654.5, 840690.1]
+      - [828654.5, 840688.6]
+      - [828656.0, 840687.0]
+      - [828655.8, 840685.6]
+      - [828657.4, 840683.3]
+      - [828661.5, 840684.2]
+      - [828661.9, 840683.8]
+      - [828662.7, 840683.7]
+      - [828662.8, 840683.1]
+      - [828663.8, 840682.5]
+      - [828667.2, 840683.5]
+      - [828667.0, 840683.0]
+      - [828659.6, 840680.7]
+      - [828659.0, 840680.1]
+      - [828659.0, 840679.1]
+      - [828660.0, 840676.4]
+      - [828660.9, 840675.5]
+      - [828666.2, 840677.0]
+      - [828667.5, 840675.0]
+      - [828667.2, 840672.3]
+      - [828666.1, 840672.7]
+      - [828664.2, 840672.8]
+      - [828663.5, 840672.1]
+      - [828663.8, 840666.9]
+      - [828664.3, 840665.8]
+      - [828664.9, 840665.3]
+      - [828667.5, 840665.5]
+      - [828667.9, 840665.0]
+      - [828672.2, 840664.7]
+      - [828672.2, 840656.8]
+      - [828670.6, 840656.4]
+      - [828670.0, 840655.9]
+      - [828670.0, 840654.5]
+      - [828668.1, 840654.5]
+      - [828667.5, 840653.8]
+      - [828667.5, 840643.8]
+      - [828667.0, 840643.3]
+      - [828663.2, 840643.5]
+      - [828660.1, 840643.0]
+      - [828659.5, 840642.4]
+      - [828659.5, 840641.3]
+      - [828656.6, 840641.2]
+      - [828656.0, 840640.6]
+      - [828656.0, 840638.5]
+      - [828655.5, 840638.5]
+      - [828655.5, 840640.8]
+      - [828654.9, 840641.5]
+      - [828648.0, 840641.5]
+      - [828647.7, 840643.9]
+      - [828647.2, 840644.5]
+      - [828644.5, 840644.3]
+      - [828645.5, 840645.4]
+      - [828645.5, 840646.1]
+      - [828644.3, 840648.5]
+      - [828644.5, 840649.9]
+      - [828643.8, 840650.5]
+      - [828642.5, 840650.3]
+      - [828642.2, 840651.6]
+      - [828641.4, 840652.5]
+      - [828638.8, 840652.2]
+      - [828637.5, 840650.9]
+      - [828637.7, 840649.8]
+      - [828636.3, 840648.9]
+      - [828636.5, 840647.5]
+      - [828635.3, 840646.7]
+      - [828635.3, 840645.9]
+      - [828636.6, 840643.8]
+      - [828639.0, 840644.5]
+      - [828640.1, 840642.8]
+      - [828643.2, 840643.7]
+      - [828643.5, 840641.0]
+      - [828632.4, 840639.7]
+      - [828631.8, 840639.1]
+      - [828631.7, 840637.0]
+      - [828630.4, 840637.0]
+      - [828629.5, 840636.2]
+      - [828629.0, 840632.9]
+      - [828629.6, 840632.3]
+      - [828630.4, 840632.3]
+      - [828631.2, 840633.1]
+      - [828632.0, 840635.2]
+      - [828632.5, 840626.9]
+      - [828633.3, 840625.8]
+      - [828634.2, 840625.5]
+      - [828634.2, 840624.3]
+      - [828633.2, 840621.8]
+      - [828631.9, 840622.0]
+      - [828631.3, 840621.5]
+      - [828630.6, 840622.2]
+      - [828629.7, 840622.2]
+      - [828628.5, 840621.2]
+      - [828628.5, 840619.5]
+      - [828627.5, 840618.3]
+      - [828628.0, 840616.3]
+      - [828626.5, 840615.0]
+      - [828621.5, 840615.0]
+      - [828622.7, 840620.6]
+      - [828619.8, 840623.0]
+      - [828620.5, 840627.0]
+      - [828622.0, 840627.8]
+      - [828621.8, 840628.7]
+      - [828623.2, 840630.6]
+      - [828623.3, 840631.7]
+      - [828624.2, 840632.7]
+      - [828623.6, 840633.7]
+      - [828622.5, 840633.5]
+      - [828622.0, 840634.0]
+      - [828621.8, 840635.5]
+      - [828622.3, 840636.2]
+      - [828623.4, 840636.0]
+      - [828624.5, 840636.9]
+      - [828623.4, 840638.5]
+      - [828622.5, 840638.3]
+      - [828622.0, 840638.8]
+      - [828622.3, 840639.5]
+      - [828622.9, 840639.5]
+      - [828623.7, 840640.4]
+      - [828622.9, 840641.7]
+      - [828621.9, 840641.7]
+      - [828620.5, 840640.5]
+      - [828619.8, 840641.0]
+      - [828618.5, 840640.3]
+      - [828617.4, 840640.7]
+      - [828617.0, 840640.3]
+      - [828615.4, 840640.2]
+      - [828614.7, 840639.5]
+      - [828613.6, 840639.7]
+      - [828612.7, 840639.0]
+      - [828610.6, 840639.2]
+      - [828606.1, 840635.2]
+      - [828605.5, 840633.8]
+      - [828603.1, 840636.5]
+      - [828601.1, 840635.5]
+      - [828600.0, 840634.4]
+      - [828600.0, 840633.6]
+      - [828604.4, 840628.0]
+      - [828605.7, 840628.3]
+      - [828607.7, 840630.1]
+      - [828607.3, 840631.5]
+      - [828609.5, 840631.5]
+      - [828609.5, 840630.8]
+      - [828605.5, 840627.1]
+      - [828608.2, 840623.7]
+      - [828608.2, 840621.3]
+      - [828607.3, 840621.0]
+      - [828605.8, 840619.3]
+      - [828605.8, 840618.6]
+      - [828608.0, 840616.5]
+      - [828608.0, 840615.8]
+      - [828607.5, 840615.0]
+      - [828604.7, 840615.0]
+      - [828604.0, 840614.3]
+      - [828603.7, 840594.8]
+      - [828602.5, 840594.5]
+      - [828600.4, 840596.0]
+      - [828596.5, 840592.0]
+      - [828572.7, 840591.0]
+      - [828570.0, 840591.5]
+      - [828567.5, 840594.5]
+
+# what the player walks through (game/src/passthrough.js; the author's report, 2026-11-24: "movement seems blocked"; the
+# diagnosis in work/checks/2026-11-24/stl_movement/). Drawn as before, not collided. Still solid on purpose: the drums and
+# vats, the furniture heap by the canopy, crates and planters wider than 0.65 m, anything taller than 0.8 m, the canopy's
+# posts, the van, the cart, the walls
+pass_through:
+  - { mesh: '^bk_stl_clutter', small: { h: 0.8, w: 0.65 },
+      why: "the lane's pots, buckets, bottles, bricks and small boxes (the bucket and pots by hs_002, clutter at the junction)" }
+  - { mesh: '^bk_stl_clutter', small: { h: 0.9, w: 99, thin: 0.03 },
+      why: "laundry, washing lines and sheets: they hang overhead or lie flat (the laundry over the path at E 828625.5, 1.69 m up)" }
+  - { mesh: '^bk_stl_lane', keep_posts: 0.15,
+      en_poly: [[828587.2, 840633.9], [828594.3, 840625.4], [828584.0, 840616.9], [828577.4, 840625.4]],
+      why: "the square's canopy (blockout_inputs canopy, 1 m out, the heap's side 0.3 m): its braces, eaves and hanging tarps; the posts stay solid" }
+  # (kit_box_193's walk-through line retired 2026-12-04, overnight: a later dressing moved the box out of the passage; the 1 Dec export has
+  # nothing in its box (checked in the page: 0 vertices). note_by: claude)
+
+haze:
+  near_m: 35
+  far_m: 160
+
+surfaces:
+  default: paving
+  by_mesh:
+    - { match: "ground_soft|shoulder|weeds|grass|terrain", surface: grass }
+    - { match: "plank|wood|timber", surface: wood }
+
+atmosphere:
+  # the windows' panes (game/src/atmosphere.js glass; the final pass, 2026-12-04, the author: "the emptied village windows are
+  # very reflective, showing the opposite building ... reflective reads open to me"): the facades' clear glass drew 18 % opaque
+  # with the sky picture at 0.3, so it showed the LandsD shell's far wall from inside and the clouds. A lived-in window here is
+  # darker and duller: 55 % opaque, a dim warm room colour, the sky at 0.12. In state b the climbable windows are boarded and the
+  # rest carry a dusty pane (the sidecar's stl_b_win_boards / stl_b_win_dust, tools/blender/stl_fix_final_pass_2026_12_04.py).
+  # A drawing choice (analogue), not a patch of the bake. note_by: claude
+  glass:
+    - { match: '_facades', opacity: 0.55, reflectivity: 0.12, colour: [0.030, 0.026, 0.020] }
+  # small impostor cards (shrubs, saplings under 2.5 m) dissolve from 3.0 m in to 1.2 m, so none turns in front of the eye
+  # (the author, 2026-11-27: the impostors "turn awkwardly ... getting close to many"); trees keep their cards
+  # OFF until the author has seen it (2026-11-27 overnight: the dither reads as a speckled ghost at 1.6 m; ?impfade=1 tries it)
+  # impostor_fade: { near: 1.2, far: 3.0, max_h: 2.5 }
+  # the tree cards graded toward the scene's own Cycles render (game/src/atmosphere.js tree_grade; 2026-11-29, the author: "the
+  # blender trees are much better ... how to get same look?"; note_by: claude, unreviewed). Every tree here is an impostor card
+  # (pf_impostors_bq_Tree_*, pf_impostors_srp_limb_stl_tree_bq_*) rendered from one lone tree in open sun and sky, so it kept
+  # the sky's fill all round and drew 3-9x brighter and yellower than the same crowns in the full render, where they shade
+  # each other. Tuned on two twin views (check_views trees_shade_side, trees_sun_side) against
+  # work/cutscenes/cs-map-jump-stl-hsh/tree_compare/; work/checks/2026-11-29/tree_grade/. Leaves: gain x contrast about pivot
+  # x sat x crown shade (inner: deep in the crown, bottom: its foot); bark and twigs: bark only. Analogue. ?treegrade=0 to compare.
+  # Retire or re-tune when a bake renders the cards in place (prompt_f_bake impostor stage)
+  tree_grade: { gain: [0.20, 0.245, 0.215], contrast: 1.45, pivot: 0.06, sat: 0.9, inner: 0.5, inner_mip: 4, inner_lo: 0.35, bottom: 0.25, bark: 0.55 }
+  # the same grade on the shrubs', saplings', plants', ivy's and grasses' cards, and so on the tree edge's runtime fill (2026-11-29,
+  # the author: "shrub cards need the darken fix as well"; note_by: claude). Matched to the Cycles render at the walkway poses
+  # (work/checks/2026-11-29/shrub_grade/). ?shrubgrade=0 to compare. Retire or re-tune with tree_grade after a bake
+  # 2026-12-03 (the author: "plant textures black ... plants looking black"; note_by: claude): the potted plants' and the ivy's
+  # cards (bq_Plant_*, bq_Ivy-Tree_*) are out of the grade (match below; atmosphere.js's default also takes Plant and Ivy). In
+  # the lane's and the walkway's shade (card light 0.05-0.2) the grade's gain 0.2 and contrast put them at black even at card
+  # light 0.3 (tested: they read green only from about 1.0); without it they read as green plants in shade beside the lit
+  # pots and walls (work/checks/2026-12-03/stl_foliage). The shrubs, saplings and grasses keep it. ?shrubgrade=0: none graded
+  shrub_grade: { match: '^pf_impostors_bq_(Shrub|Sapling|Grass)', gain: [0.20, 0.245, 0.215], contrast: 1.45, pivot: 0.06, sat: 0.9, inner: 0.5, inner_mip: 4, inner_lo: 0.35, bottom: 0.25, bark: 0.55 }
+  # the cards' baked shade (2026-11-29; test_scene.js runs the pass without a ground cover; note_by: claude): every card but the
+  # bq_Tree species' takes the baked shade of the ground under it, sampled off_m toward the sun (its own shadow falls away
+  # from the sun), down to floor: the walkway's crowns sit in their neighbours' shade as in the Cycles render. ?impshade=0
+  # tree: the trees' cards take it per card, the most-lit of a ring of ground points round the crown (ring x card size), so a
+  # lone crown keeps its light; strength mixes it in. floor_plants: the least the other cards keep
+  impostor_shade: { res_m: 0.25, radius_m: 12, off_m: 0.8, floor: 0.2, floor_plants: 0.45, tree: { strength: 0.85, ring: 0.75, floor: 0.2 } }
+  # each card's light from its own place (2026-11-29, the author: "do the fix for the light spot"; note_by: claude): measured by
+  # tools/blender/card_place_light.py on the bake's own -lit file (rays against the scene as the bake saw it, every card's plant
+  # matched; per species the sun's share of its atlas light, per channel), at the leaf transmittance t. A card it lights takes
+  # no impostor_shade (the same shade, guessed from the ground); with_grades: tree_grade / shrub_grade stay on it (their
+  # crown terms: a card cannot show a crown's dark inside seen from under it, nor the renderers' different tone), their gain
+  # x grade_gain. ?cardlight=0 shows the grades alone, as before; ?cardgs= tries another gain.
+  # Analogue. Re-run the tool after each bake (the file is the bake's: game/assets/scenes/sc-stl-present/card_light.json).
+  # t and floor fitted 2026-11-29 against Cycles itself (tools/blender/card_light_check.py: 16 plants, each rendered in place
+  # and alone, linear, 4 sides): the cards were 4.67x too bright on average without it; with t 0 and floor 0.012 the mean
+  # error is 0.085 (true factors 0.012-0.90), the average 1.19x, the worst plant 2.2x (t 0: leaves counted opaque, an
+  # empirical fit: the light bounced between crowns makes up for their gaps; floor: the darkest plant's bounced light)
+  # with_grades, grade_gain 1 (fitted the same day at the twin views trees_shade_side / trees_sun_side, foliage relative to
+  # the sunlit concrete / the wall in each frame, against the Cycles frames): the grades alone 2.91x / 0.84x of Cycles; the
+  # card light alone 15.3x / 1.59x; both, gain 1: 1.15x / 0.80x (gain 2: 2.33x / 1.00x). work/checks/2026-11-29/card_light/
+  # small: plants under 1 m take t 0.5 (2026-11-30, the author: the planter pots at the start "coming out black"; note_by: claude):
+  # the fit above sampled only plants 1 m or taller; checked in Cycles the same way (card_light_check.py --names / --min-h,
+  # work/checks/2026-11-30/card_light_pots/): the start's 11 pots 0.72x of Cycles at t 0, 0.89x at t 0.5; 16 small plants
+  # over the scene 0.61x / 0.86x. Cycles too has them in deep shade under the eave (0.02-0.33 of open light).
+  card_light: { file: game/assets/scenes/sc-stl-present/card_light.json, t: 0, floor: 0.012, with_grades: true, grade_gain: 1, small: { below_m: 1.0, t: 0.5, floor: 0.2 } }
+  # (the card floor, atmosphere.card_floor of 2026-12-03, retired after the 8 Dec STL bake: card_light.json is re-made with
+  # --neighbour-floor 9,0.6,0.5,0.12,0.7, the same floor baked into the light; runtime patch stl-card-floor. note_by: claude)
+  # (the ivy's x3 impostor_tint of 2026-12-03 retired 2026-12-05: the 5 Dec bake's impostor stage brightened the Ivy-Tree A/B/C
+  # atlases x3 itself, tools/impostor_tone.py GAIN, mean leaf L 0.010 -> 0.030; runtime patch stl-card-tint. note_by: claude)
+  fog: { off: true, near_m: 60, far_m: 400 }
+  # foliage clip (2026-11-29, the author: tree leaves "still shouldnt go inside walls"; note_by: claude): a card or hero leaf
+  # pixel inside a building and under its ceiling is not drawn (atmosphere.js setFoliageClip; test_scene.js). Outlines: the key
+  # map's buildings (the scene's roofs) shrunk `shrink` m so the eaves' strip (the lane's potted plants) stays; ceilings per
+  # 0.25 m cell from the collider, coded over base..base+range mPD. ?fclip=0 to compare
+  foliage_clip: { shrink: 0.5, px: 0.1, base: 5, range: 15 }
+  # the heroes' own floor (game/src/atmosphere.js hero_light_floor; 2026-11-27, the author: "work on the dark plant"): five of the
+  # 27 heroes baked near black (kit_pot_309 at 0, srp_edge_0689 0.0007, the basil pot kit_pot_277 by the shutter 0.0013,
+  # srp_weed_007 0.0016, srp_edge_0577 0.002; the scene's typical hero ~0.006, its sunlit leaves ~0.015). Each hero part keeps at
+  # least its texture's colour at this light (vertex-light units as baked): about half a typical hero, a plant in deep shade.
+  # Analogue (a drawing choice). ?leaffloor=0 to compare
+  hero_light_floor: 0.0025
+  # the pots at the start (2026-11-30, the author chose option D: "good"; note_by: claude): Cycles has the pots under the eave in deep
+  # shade (0.02-0.33 of open light), so true to it they read near-black against the bright lane. A drawing choice (analogue): small
+  # plants' card floor 0.2 (card_light.small.floor, above) and the pot heroes' own floor 0.006 (about a sunlit crown's vertex light),
+  # so the ficus reads green and the flowers show. work/checks/2026-11-30/stl_items/sheet_pots.png (D)
+  hero_floor_by:
+    - { match: herotree_kit_, leaf: 0.006, trunk: 0.006 }
+    - { match: herotree_srp_potplant, leaf: 0.006, trunk: 0.006 }
+  dust: { off: true, outdoor: 900 }   # off in state a; state b's light turns the motes on (states.b.light dust): 900 round the eye, was the default 220 (the author, 2026-11-30: "more dust motes, hardly noticable")
+  rays: { strength: 0 }
+  backdrop: { radius_m: 140, haze_extra: 0.0 }
+  # the terrain's soft floor under the canopy (2026-11-25, the author: 'black shadow is under the canopy'): the terrain's
+  # combined bake is near black under and behind the tree line (the real botaniq crowns took the sky in the bake); a soft
+  # maximum lifts only the darkest texels, to a leaf-litter olive. Analogue (a drawing choice). ?tlift= to compare
+  terrain: { lift: 0.11, lift_tint: [0.40, 0.44, 0.27] }
+  bloom: { strength: 0.18, radius: 0.5, threshold: 0.95 }
+  grade: { contrast: 1.06, saturation: 1.04, warmth: 0.025, warmth_in: 0.02, lift: 0.015, gamma: 1.0, gain: 1.0, vignette: 0.12, grain: 0.0, greens: 0.12, blues: 0.15 }   # 2026-11-16 (the review): greens +12 %, blues -15 %, contrast 1.06 + lift, warm highlights; keep in step with sc-lhtwc-1982-lit eras.present
+  exposure_ev: { out: 0.8, in: 0.6 }   # scene_light.json (the bake wrapper, PM call 2026-11-17)
+  # the eye adapts in the shade (2026-11-25, the play agent; the author: "we had shadow looking black in the present which was
+  # solved well"): as the present LHTC's meter (atmosphere.js MeterPass: the frame's log-average luminance before exposure),
+  # its refs measured in this scene's own game (work/checks/2026-11-25/play_r4/shade/): the open square -3.2..-3.4, the lane
+  # -2.7, the passage -4.05, the junction -> square walkway under the trees -5.3..-5.8. ref_out = the square, ref_in = the
+  # walkway's middle; ev_in out + 1.4: under the trees the eye opens ~+1.2 EV (weight 0.85), in the lane and the square it
+  # stays at out (the lane brighter than ref_out clamps at -0.15: a hair darker, never blown out). ?meter=0 to compare.
+  # (The LHTC's groundcover shade_floor acts on the groundcover: STL has none.)
+  exposure_meter: { ref_out: -3.4, ref_in: -5.8, ev_in: 2.2, weight: 0.85, every: 6 }
+  adapt_s: 0.9
+  characters: { sun: 1.0, sky: 1.0, indoor_sky: 0.07, indoor_sun: 0.0 }
+  wind: { strength: 0.25, speed: 0.6 }   # the grass and trees' sway (2026-12-05, the author: "they move way too much"): was the default 1 / 1, now half the gardens' 0.5 / 0.75 strength, slower. Grass amplitude = this strength; a plant's top moves wind_m x strength x height
+  clouds: { size_m: 2400, cover: 0.66, soft: 0.09, dark: 0.75, thin: 0.30, detail: 0.45, wind_mps: 9, wind_deg: 45, evolve: 0.015, start_s: 0,
+            sky: { opacity: 0.0, soften_hdri: 0.15 } }
+  # the ground's detail near the eye (2026-11-25: the lane read very blurry at eye level, its baked albedo atlas a few cm a
+  # texel): game/src/atmosphere.js ground_detail. A CC0 tile's fine structure (luminance only: the bake's colour stays) and its
+  # normal tilting the baked sun (the 17:15 sun is low, 23.5 deg: the relief reads), full to near_m, gone by far_m.
+  # ground_hard = the lane, the apron and the square's slab (Poly Haven concrete_floor_02: the lane's own source texture);
+  # ground_soft and the shoulders = the earth (Poly Haven dirt). Analogue. ?detail=0 to compare
+  ground_detail:
+    near_m: 1.5
+    far_m: 15
+    sets:
+      - { match: x_alb_bk_stl_ground_hard, detail: game/assets/textures/stl_detail/concrete_detail.webp, normal: game/assets/textures/stl_detail/concrete_nor_gl.webp, tile_m: 2.0, amp: 0.55, relief: 0.6 }
+      - { match: x_alb_bk_stl_ground_soft, detail: game/assets/textures/stl_detail/dirt_detail.webp, normal: game/assets/textures/stl_detail/dirt_nor_gl.webp, tile_m: 1.4, amp: 0.8, relief: 0.7 }
+      - { match: x_alb_bk_stl_shoulders, detail: game/assets/textures/stl_detail/dirt_detail.webp, normal: game/assets/textures/stl_detail/dirt_nor_gl.webp, tile_m: 1.4, amp: 0.8, relief: 0.7 }
+  # DETAIL NORMALS (2026-12-04, the author: "lets start with this for the desktop, and we can try VR after i make some edits to
+  # improve the frame rate there"; note_by: claude): millimetre relief per material family on the baked surfaces, in world space
+  # at real scale, faded out by near_m..far_m and by the pixel's footprint pix_m (metres a pixel covers: full to [0], gone by
+  # [1]); its normal tilts the bake's sun part, a sky term (sky) the rest; albedo +-, rough +- (pits rougher). game/src/
+  # detailnormals.js; families from detail_fam/ beside the glb (tools/blender/detail_family_map.py on the matching
+  # -baked.blend); layers game/assets/textures/detail/ (CC0, SOURCE.md). The ground_detail sets keep their own. Desktop only
+  # (not on ?xr). Analogue. ?dn=0 (or ?detail=0) to compare; ?dn=fam colours the families
+  detail_normals:
+    near_m: 2.5
+    far_m: 12
+    pix_m: [0.004, 0.011]
+    bias: 0.4
+    sky: 0.5
+    families:
+      sheet:    { tile_m: 1.25, normal: 1.4, albedo: 0.3, rough: 0.5 }    # galvanised / painted sheet: fine pitting (not the ribs: the bake draws them)
+      render:   { tile_m: 2.0,  normal: 1.3, albedo: 0.25, rough: 0.3 }   # cement render, whitewash
+      steel:    { tile_m: 1.0,  normal: 2.2, albedo: 0.8, rough: 0.5 }    # painted steel doors, gates, frames: scratches, chips
+      timber:   { tile_m: 0.5,  normal: 0.5, albedo: 0.3, rough: 0.3 }    # boards, crates, bamboo: grain (runs up a wall)
+      concrete: { tile_m: 2.0,  normal: 0.8, albedo: 0.25, rough: 0.3 }   # steps, aprons, drains (not the ground_hard slab: ground_detail)
+      tile:     { tile_m: 1.0,  normal: 4.0, albedo: 0.0, rough: 0.2 }    # glazed tile and the jars: a faint glaze ripple
+      rust:     { tile_m: [1.412, 1.91], normal: 0.45, albedo: 0.6, rough: 0.5 }   # rusted sheet and steel: the author's own photo WS03 (its streaks run down from the top)
+  terrain_detail: { match: "^bk_terrain_near", detail: game/assets/textures/stl_detail/dirt_detail.webp, tile_m: 1.6, amp: 1.7, near_m: 3, far_m: 26 }   # LandsD's low-res ground photo, unlit: its fine structure by world position (test_scene.js, 2026-11-26)
+  forest_shafts: { on: false, count: 12, intensity: 0.18, width_m: 0.34, colour: [1.0, 0.84, 0.60], range_m: [4, 50], spacing_m: 4.5, max_len_m: 26 }
+  # THE SURFACES' OWN RESPONSE (2026-11-26, note_by: claude; OFF until a bake made with STL_MATERIALS=1 is in game/assets):
+  # game/src/atmosphere.js runs the welfare centre's specular part (GGX from the baked sun + static probes, the export's
+  # roughness / metallic / F0 and normals) only where the scene file declares atmosphere.probes. Without this key a
+  # STL_MATERIALS=1 export renders exactly as before (its roughness, metallic and normals are carried but unused); with it and
+  # the CURRENT export (every material roughness 0.9, metallic 0, no normals) it would add an unchecked sheen. So: uncomment
+  # with the new export, then game-check (?spec=0 compares). The probe stands 1.6 m over the square's slab (stl_yard_y2,
+  # E 828600 N 840636, ground 10.96 mPD, read in the quick-baked file). Material names: the atlas slots become
+  # x_alb_<group>~r.._m.._f..; every name match in this file (ground_detail sets) is a substring match, so none changes.
+  # probes:
+  #   outdoor: { at: [600.0, 12.6, 794.0] }
+
+
+# the soft props (game/src/softprops.js; game/assets/softprops/README.md, 2026-11-25): the real laundry, lines, bamboo poles
+# and the tarp, drawn live (not in the bake); all but the glb's sp_state 'both' pieces go in the emptied state (b)
+
+softprops: { file: game/assets/softprops/sc-stl-present-softprops.glb, empty_states: [b],
+             # the laundry ripples at 15 % (the author, 2026-12-07, on the ripple comparison work/checks/2026-12-07/laundry_ripple/:
+             # "i think it should be 15%"; at full strength they slid blotches of light across the cloth: "very shimmery")
+             ripple: 0.15,
+             # her red-white-blue bag (sp_kp_bag_017, the kit's nylon bag, its own fabric shader) at her hands as she kneels to pack (the
+             # lead, 2026-11-25: the bag her description names, in place of the box); state a only, as every kit piece
+             by_figure: { sp_kp_bag_017: { figure: ch-stl-resident, fwd_m: 0.6, side_m: 0.05, yaw_deg: 15 } } }
+             # (not_drawn: [sp_kp_washer_001] of 2026-12-04 retired 2026-12-05 with stl-entrance-props, as it said)
+# the EDGE STOPS (game/src/edgestops.js; 2026-11-25, the play agent; the author approved "build the dog wayfinding and the
+# barriers"; the lead's rules, work/coord_2026-11-25.md "Round 2"): where the walk area ends on open ground, what says why:
+# red-and-white water-filled barriers across the road south of the taxi (a gap on the road people's line), plain hoarding on
+# the square's west rim (it faces the Lot 279 works), the yard's move-out stock on its east rim, a bamboo-and-netting fence
+# on its south rim, corrugated sheets and netting in the tree belt's gap, and what the leavers left in the lane north of the
+# start. Runtime models (own work, three.js), solid; tier and source per kind in the file (kinds:). Layout:
+# tools/stl_edgestops_layout.py. Shown in both states. ?edgestops=0 to compare. note_by: claude
+edgestops: { file: game/assets/edgestops/sc-stl-present-edgestops.json, cull_m: 70, contact: 0.6, albedo: 0.4,
+             albedo_mat: { glaze: 0.5, crate: 0.8, fabric: 0.85, ticking: 0.9, wood: 0.8, bag: 6.0 },
+             tint_mat: { crate: [1.0, 0.97, 0.9] },   # (the polish pass: the jars and crates read light in the sun)
+             # (the movers' sack trucks drawn here at the scene file's poses, 2026-12-04, runtime patch stl-handtrucks-rest: retired
+             # 2026-12-05; the 5 Dec bake's es_moveout_hand_trucks_0-2 carry the poses, and its scene_light.json hides them in state b)
+             # the Kwu Tung kit (2026-11-26): the road's barriers rebuilt after the author's own NDA-works photos; the 26 Nov bake
+             # still holds the old ones, so that edge draws at runtime (its baked node hidden) until the next bake. Then: remove
+             runtime_groups: [road_south_of_taxi],
+             baked_keep: [net, blink, lenslit, pane, frosted] }   # (the drain's LED and lens keep blinking over a bake, the glass stays see-through: kept at runtime, like the netting)
+
+# ---- STL PROPS (game/src/stlprops.js; 2026-12-03, the author after playing the live build; note_by: claude). What the page still
+# does to baked things:
+#   van: the movers' HiAce (CC BY 4.0, Alvin.Woodly; its credit stays in the glb extras). Since the 5 Dec bake (2026-12-05) the bake
+#     gives its colours (its own albedo atlas, bk_stl_van) and the rebuilt rear door (tools/blender/stl_fix_van_2026_12_03.py), so
+#     albedo: false, door: false; the page keeps the smooth-normal sun and the surface response the baked materials lack (a clear
+#     coat, the sky's reflection, the sun's highlight). Analogue. Runtime compensation stl-van-look. ?vanlook=0
+#   shade_net: below.
+# Retired 2026-12-05 after the 5 Dec bake, which carries each fix itself (docs/runtime_patches.json "retired"; the A/B stills
+# work/checks/2026-12-05/stl_postbake/ab_sheet.jpg): handcart (stl_handcart_v2 baked into bk_stl_clutter), bamboo (the poles
+# seated in the scene file), heap (stl_heap_v2's tarps), boxes (cardboard_box_01 on the square's and the lane's kit boxes) and
+# entrance (the lane head's pots, hoses, shed stock, AC units, meter boxes, basin, washer and racks). Each drew a live copy over
+# baked triangles it took out of the drawing (on the 5 Dec export: 8,197 + 32,283 + 144 + 146,378 triangles): with the bake's
+# own pieces now right, they would have doubled or replaced them. game/assets/stlprops/stl_handcart.glb, stl_box.glb,
+# stl_heap_tarp.glb and stl_entrance_props.glb are unused now
+stl_props:
+  van: { node: veh_van, ground_y: 11.80, albedo: false, door: false }
+  # the shelter's two shade nets (2026-12-04; the author: "fix the shade net"): their baked triangles drawn as knitted shade net, the
+  # bake's light kept (stlprops.js shadeNet; runtime patch stl-shade-net; ?shadenet=0 shows the bake's). note_by: claude
+  shade_net: { pts: game/assets/stlprops/stl_shade_net_pts.json }
+# (the tree edges' runtime fill, game/src/treeedge.js, retired 2026-11-29: the bakes since 26 Nov carry the edge as impostor cards;
+# the fill drew most of them a second time. docs/runtime_patches.md, stl-tree-edge)
+
+# the walkway's six hero trees (docs/stl_hero_trees_2026-11-29.md; the author, 2026-11-29: "should they have collision?";
+# note_by: claude): a solid trunk each (game/src/propsolids.js), crowns walked under. stl_tree_bq_2161 stands INSIDE the walk
+# area (it could be walked through, card or hero); the other five are just outside its edge, kept here so a regenerated walk
+# area (which takes trunks from the export's cards, not the heroes) cannot open them. [E, N] EPSG:2326, radius 0.35 m
+prop_solids:
+  trunks:
+    - [828623.2, 840648.0]   # stl_tree_bq_2688 Juglans
+    - [828617.5, 840640.5]   # stl_tree_bq_1129 Tilia
+    - [828613.5, 840639.5]   # stl_tree_bq_1048 Juglans
+    - [828611.5, 840636.5]   # stl_tree_bq_1361 Tilia
+    - [828608.7, 840638.0]   # stl_tree_bq_2161 Tilia (inside the walk area)
+    - [828602.3, 840643.0]   # stl_tree_bq_1505 Tilia
+    - [828670.56, 840661.0, 0.45]   # srp_edge_banana_07_0, moved 2.2 m into the Y1 yard's walkable strip (y1_west_pocket) out of the wall
+                                    # (3a47c11): a small no-walk patch round its trunk so the player can't walk through it (the author,
+                                    # 2026-12-04: "cut a small no-walk patch around banana tree trunk"); the same spot in the scene file
+
+# the RUNTIME SIDECAR (2026-11-25; tools/blender/export_stl_sidecar.py, game/src/stateprops.js), re-exported by the 26 Nov bake's
+# runner. Its 91 markers are the main glb's, unchanged (checked 2026-11-26: same names, same places).
+# (2026-11-26 to 2026-12-05 a STOPGAP showed the sidecar's own seals lit live in state b, group stl_state_b_live, the 26 Nov
+# bake's two seal groups hidden: their lightmaps came out nearly unlit. Retired 2026-12-05, runtime patch stl-sidecar-seals: the
+# 5 Dec bake lit them (seals v2, the boards, the dust panes; stl_fix_door_seals_2026_12_04.py, stl_fix_window_boards_2026_12_04.py),
+# checked against the v2 Cycles stills in work/checks/2026-12-05/stl_postbake/. note_by: claude.) With the group named as the
+# bake's node, the sidecar's models skip themselves; the errand's lid is still copied from the sidecar file (items: model:
+# { sidecar }). Local only (gitignored). ?sidecar=0: off
+sidecar: { file: game/assets/scenes/sc-stl-present/sc-stl-present-sidecar.glb, state: b, group: bk_stl_state_b }
+
+# ---- the Y1 vat yard OPEN to the lane (the author, 2026-11-25: "it should be open to see the soy sauce vats"; the y1 agent).
+# Until the 26 Nov bake a parts: rule cut STL-Y1's west wall and gate out of bk_stl_lane (game/src/stateprops.js groupParts).
+# That bake exports them as a node of their own, stl_y1_wall_gate (state_show b), so the rule is retired (2026-11-26, the
+# post-bake check): the states hide and show the baked node by name. groupParts stays in the code for other scenes
+
+# ---- FIGURE PROPS (test_scene.js figure_props; 2026-11-25, the play agent): what a person's hands are busy with. The resident
+# kneels to pack at her door (her rest clip, while the player is far): a box of the soft props' kit (Poly Haven cardboard_box_01,
+# CC0; analogue) on the lane in front of her, where her hands reach. State a only (she is at the bend in state b)
+figure_props:
+  # (2026-11-25: her cardboard box retired: the red-white-blue bag at her hands is the soft props' own piece, softprops.by_figure)
+  # ch-stl-resident: { glb: game/assets/softprops/sc-stl-present-softprops.glb, node: sp_prop_box_062, fwd_m: 0.5, side_m: 0.05, yaw_deg: 12, states: [a] }
+  {}
+
+# ---- CLEAR SPOTS (game/src/clearspots.js; 2026-11-25, the play agent; the author: "maybe clear some rows so it looks like we
+# could walk in"): things of the bake taken out at runtime, spot by spot. ?clearspots=0 to compare. note_by: claude
+# RETIRED 2026-11-26 (the post-bake check), the 26 Nov bake has them out itself: the Y1 aisles (y1_aisle, the gate's two rows,
+# 28 vats; y1_aisle_house, on to the house, 14; y1_row_south, the row at N 840646.6, 21; y1_cross, E 828684.0, 11: no whole
+# vat within 0.9 m of any of their spots in the new export, and no pale ring of bk_stl_y1_late in their bands; left on, they
+# only took a hoop or a plinth off the neighbouring vats) and the 17 Nov bake's block-out sack trucks (bake_trolleys: the
+# scene file retired them, area r2_trucks). Their spot lists: git history of this file (before 2026-11-26 12:00)
+clear_spots: {}
+  # (vat_clash RETIRED 2026-12-04, overnight; note_by: claude): the scene file's vats WERE moved clear (stl_realism_pass r3_layout:
+  # each moved jar's srp_r3mv_matrix holds its original place, 0.5-1.4 m away), and the 1 Dec export has them at the moved places,
+  # which are exactly the nine spots this cleared: it was deleting vats that stand right (checked with ?clearspots=0: they clash with
+  # nothing; two of the spots were already empty). Runtime patch stl-vat-clash, retired
+
+# ---- PICTURES, FACES, DOORS and the Y1 WALL the page used to correct (material_maps, faichun, drop_faces, door_swings, door_repaint,
+# wall_repaint; 2026-11-28 to 2026-12-04). All retired 2026-12-05 after the 5 Dec STL bake (note_by: claude), each checked against
+# its export (docs/runtime_patches.json, "retired"; stills work/checks/2026-12-05/stl_postbake/): the fai chun ship as
+# stl_faichun_couplets_0..2 with the couplet UVs and face out of their walls (faichun.js on that export: 31 quads, 0 unmatched,
+# turned 0; game/src/faichun.js removed); the two lane signs as sign_printed / sign_handwritten; the old squatter dabs on door
+# 13_16 are gone (the box then cut 19 triangles of the new seal and its wall); the lane-head door stands shut in its frame (the
+# turn found no free leaf); the green doors' and the blue steel door's drawn enamel (stl_door_enamel_green / _blue) ship on
+# door-space UVs; STL-Y1's west wall ships as x_img_whc_wall_concrete with its 2048 lightmap (the old material name is gone)
+
+# ---- MARKERS the scene file MOVES (test_scene.js markers_move; 2026-11-26, the post-bake check). Empty since the 5 Dec bake
+# (2026-12-05, note_by: claude): its export has every marker these lines moved at exactly their places (checked node by node:
+# hs_002 on the moved notice at E 828659.13 N 840679.82 9.69 mPD; path_movers_001/005-007 and path_neighbour_001-010, runtime
+# patch stl-routes-on-rails; path_cyclist_003/006 and path_walker_004, stl-routes-road; all within 1 cm). hs_002's line had to go:
+# it pointed at the notice's old place (stl-markers-notice)
+markers_move: {}
+
+# ---- MARKERS the scene file adds (test_scene.js markers_add; 2026-11-25, the y1 agent): places the errand needs before the
+# scene file (.blend) has their empties. EPSG:2326, z in mPD, face = compass bearing it looks along. A model's marker of the same
+# name wins (then delete the line here). Empty since the 5 Dec bake (2026-12-05, note_by: claude): spot_stl_gate_dog (E 828627.0
+# N 840654.0 10.4 mPD) and hs_007 (E 828646.4 N 840695.7 8.3 mPD) are the export's own empties now, at the same places (runtime
+# patch stl-marker-gate-dog retired)
+markers_add: {}
+
+# the lens's 1982 ghosts: the outlines of the buildings that stood here in December 1982, and the vats of Y1 and Y2
+# (game/src/ghosts.js; tools/make_ghosts.py) (the author, 2026-11-24: "let's try ... the ghosts")
+ghosts: { file: game/assets/ghosts/sc-stl-present.json, near_m: 10, far_m: 28 }
+
+# ---- Reads. Two on each sign, as sc-lhtwc-1982's name panel: the ORDINARY read (every player; task 3) under the marker's
+# own name, and the LENS read under its own key with marker: (offered only while the evidence lens is on, "Look closer"; on
+# a shared marker the lens read wins while the lens is on). Reading either sign, either way, sets game.stl_task_trace
+# (docs/stl_scene_brief.md s. 15.1, task 3). Claude's wording (note_by: claude).
+# The ordinary reads: docs/stl_reads_draft.yaml (third pass, claim-checked 2026-11-24, work/claim_check/), merged 2026-11-25.
+# The notice and the number on the walls are illegible decals (dramatised props): these lines say what such a notice and
+# number are, from the sources, not what this one reads. Ids dlg-stl-present-100..105
+reads:
+  hs_002:   # the clearance notice on a house wall in the lane, near her door
+    title: { en: Notice, zh: 通告 }
+    set: [game.stl_task_trace]
+    lines:
+      - { id: dlg-stl-present-100, en: "A government notice. This land has been resumed, taken back by law, and is being cleared for the new town.", zh: "一張政府通告。呢幅地已經依法收回，而家清場，用嚟起新市鎮。", sl: [SL-STL-046, SL-TEN-057, SL-TEN-047], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-stl-present-101, en: "The first households here have to stop using the land by the end of September 2024.", zh: "呢度首批住戶，要喺二〇二四年九月底前停用呢幅地。", sl: [SL-STL-056, SL-STL-051], tier: sourced, epoch: present, note_by: claude, zh_by: claude }   # "The first households" since 2026-11-28 (the claim-check: the September deadline was the first batch's; the author: "good"); was "Everyone living here"
+      - { id: dlg-stl-present-102, en: "Landowners are compensated by law. People living here get ex-gratia allowances if they qualify: a concession, not a right.", zh: "地主有法例規定嘅賠償。住喺度嘅人，合資格先有特惠津貼：係人情，唔係權利。", sl: [SL-TEN-058, SL-TEN-068], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+  hs_003:   # the painted squatter-control number at the lane head
+    title: { en: Painted number, zh: 油漆號碼 }
+    set: [game.stl_task_trace]
+    lines:
+      - { id: dlg-stl-present-103, en: "Numbers painted on the wall: the hut's squatter-control number, its type and its size.", zh: "牆上油住嘅字：呢間寮屋嘅寮屋管制編號、類別同大細。", sl: [SL-STL-031], tier: sourced, epoch: present, note_by: claude, zh_by: claude, lens_note: "The painted number here is the game's own: invented, in the form of a real Kwu Tung mark photographed in 2024 (codes, then the size in feet, then the use; SL-STL-031). Which huts were surveyed is not published (SL-TEN-030)." }
+      - { id: dlg-stl-present-104, en: "In 1982 every hut was surveyed. One kept as recorded is tolerated: a concession, never a right.", zh: "一九八二年每間寮屋都登記過。保持原狀就獲容忍：係人情，從來唔係權利。", sl: [SL-TEN-025, SL-TEN-027, SL-STL-028, SL-TEN-067], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-stl-present-105, en: "Households in surveyed or licensed huts can be offered allowances and rehousing when the land is cleared. Others get only a removal allowance.", zh: "住喺登記咗或者有牌照嘅寮屋，清拆時可以有津貼同安置；其他人就淨係得搬遷津貼。", sl: [SL-STL-043, SL-STL-045, SL-STL-030], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+  # ---- the lens reads (the author, 2026-11-24: "build lens ideas 1-3"): the record behind three things in the lane, each line
+  # cited; claim-checked with the resident's draft (work/claim_check/)
+  lens_number:   # the painted squatter-control number at the lane head (docs/stl_scene_brief.md)
+    marker: hs_003
+    lens: true
+    set: [game.stl_task_trace]
+    title: { en: Squatter number, zh: 寮屋編號 }
+    lines:
+      - { id: dlg-stl-present-001, en: "In June 1982 the Housing Department surveyed squatter structures across Hong Kong, on government land and private farmland alike.", zh: "一九八二年六月，房屋署做咗一次全港寮屋調查，政府地同私人農地上嘅寮屋都計埋。", sl: [SL-TEN-025], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-stl-present-002, en: "A structure that survey recorded is tolerated, for the use it recorded.", zh: "嗰次調查有記錄嘅寮屋，就獲容忍保留，用途要同記錄一樣。", sl: [SL-STL-028], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-stl-present-003, en: "To stay tolerated it must keep the place, size, materials and use the survey wrote down.", zh: "想繼續獲容忍，位置、大細、物料同用途都要同當年記錄嘅一樣。", sl: [SL-TEN-027], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+  lens_notice:   # the clearance notice on a house wall in the lane
+    marker: hs_002
+    lens: true
+    set: [game.stl_task_trace]
+    title: { en: Clearance notice, zh: 清拆通告 }
+    lines:
+      - { id: dlg-stl-present-004, en: "By the government's own procedure, a notice like this goes up on site three months before the departure deadline.", zh: "按政府程序，呢類通告會喺遷出限期前三個月貼出。", sl: [SL-STL-050], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-stl-present-005, en: "In June 2024 the Lands Department told villagers to stop using their land by the end of September.", zh: "二〇二四年六月，地政總署要村民喺九月底前停用現居土地。", sl: [SL-STL-056], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      # the comparable case (2026-11-30, the author: another notice for the lens, "maybe from chapter 4 of ecologies of comparison"):
+      # Choy 2011 p. 98, a Ha Pak Nai man on the government's plan for an incinerator there, c. 2000. Reference-only (SL-CHOY-007)
+      - { id: dlg-stl-present-176, en: "Elsewhere in Hong Kong, around 2000, a man in Ha Pak Nai was asked about a government plan for his village. \"If the government wants to build it, they'll build it,\" he said. Notices like this one get read in that mood too.", zh: "喺香港另一處，約二〇〇〇年，下白泥有個男人俾人問起政府喺度興建設施嘅計劃，佢話：「政府想起，佢哋就會起㗎啦。」好多人睇呢類通告，都係咁嘅心情。", sl: [SL-CHOY-007], tier: analogue, epoch: present, note_by: claude, zh_by: claude, lens_note: "A comparable case in another place (reference-only): Choy 2011, p. 98, an unnamed man at Ha Pak Nai, c. 2000. The last sentence is the game's, not Choy's, and no source says how people here took this notice." }
+  hs_001:   # the STL-Y1 vat yard, open to the eye since 2026-11-25 (was behind its locked gate)
+    lens: true
+    title: { en: Sauce yard, zh: 醬園 }
+    lines:
+      - { id: dlg-stl-present-006, en: "This yard lies mostly inside the works area of the new town's Remaining Phase; most of its ground was resumed under the January 2024 notice.", zh: "呢個醬園大半喺新發展區餘下階段嘅工程範圍入面，大部分地方喺二〇二四年一月嘅收地公告入面被收回。", sl: [SL-STL-034], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+  hand_crate:   # task 2: the player hands her crate to the mover at the van's tailgate (2026-11-26, the author: "i tried to give the box to
+                # the man, but he doesnt have a dialogue. i should be able to perform an action to hand him the box from the resident").
+                # Offered only while the player carries it (if:); sets task 2. Dramatised; 162 is the old overheard box_taken's words (163 cut 2026-11-27)
+    marker: spot_stl_box_handover   # (kept for the load check; the prompt and the camera's turn follow the mover himself:)
+    follow: ch-stl-neighbours-mover   # (2026-12-09, the author: "the crate interaction is still pointed at the ground in front of the van, not
+                                      # nesecarrily at the worker or trunk": the prompt sits on his chest, where the crate is handed; note_by: claude)
+    title: { en: Mover, zh: 搬屋師傅 }
+    label: { text: Hand over the crate }
+    range_m: 3.2
+    if: [game.has_stl_box, not game.stl_task_box, game.stl_mover_at_van]   # (2026-12-03: only once he stands at the tailgate: the author "handed the crate to nobody"; routes movers hold_if snap_m / set)
+    set: [game.stl_task_box]
+    lines:
+      - { id: dlg-stl-present-162, speaker: ch-stl-neighbours-mover, zh: "上面嗰個婆婆嘅？好，我同佢啲嘢擺埋一齊。", en: "From the lady up the lane? Good. It goes in with hers.", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+      # dlg-stl-present-163 ("Careful with it. She says that crate's older than both of us.") cut (the author, 2026-11-27: "remove the
+      # line the box is older than we are ... i dont like it"); the id is retired, never re-used
+      # in its place (the author, 2026-11-27: "instead say something like: your a good lad"). "Man", not "lad": in the present the
+      # player is the 1982 patient, older (villager_kit.md, Who the player is). Claude's wording and Cantonese, no facts
+      - { id: dlg-stl-present-164, speaker: ch-stl-neighbours-mover, zh: "唔該晒，你真係好人。", en: "Thanks. You're a good man.", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+  hs_006:   # the Y1 errand's lid (2026-11-25, the y1 agent): by the old vats at the square's far end, offered only while the errand is
+            # open (if:); its line hands the lid over (cue give_item: stl_y1_lid). Dramatised (the vats at the square's edge are the
+            # scene's dramatised rows; the square's own yard, STL-Y2, had no vats by 2025, SL-SOY-049)
+    title: { en: Old vats, zh: 舊醬缸 }
+    label: { text: Take a lid }
+    if: [game.stl_y1_asked, not game.has_stl_y1_lid, not game.stl_emptied_seen]
+    lines:
+      - { id: dlg-stl-present-159, zh: "舊醬缸，有啲冇咗蓋。啲蓋擺喺缸邊地下，冇人理。", en: "Old vats, some with their lids off. The lids lie on the ground beside them, left alone.",
+          sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude, cue: { event: { give_item: stl_y1_lid }, at: end } }
+
+  hs_007:   # the bamboo lid (2026-11-30, the author): only for a player who carried the crate in 1982; its line hands the lid over
+    title: { en: Vat lid, zh: 缸蓋 }
+    label: { text: Take the lid }
+    if: [game.returned_crate, not game.has_stl_bamboo_lid, not game.stl_bamboo_lid_given, not game.stl_emptied_seen]
+    lines:
+      - { id: dlg-stl-present-178, zh: "竹後面，地上端端正正擺住個缸蓋，似係特登留低畀人搵。", en: "In front of the bamboo, a vat lid, set down square on the earth, as if somebody meant it to be found.",
+          sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude,
+          lens_note: "Invented. It appears only if you carried the crate of empties to the soy sauce worker in 1982: a thread between the two years, not a record.",
+          cue: { event: { give_item: stl_bamboo_lid }, at: end } }
+
+# ---- the dogs (game/src/dog.js; the author, 2026-11-25 "go with the labrador"). Model: game/assets/wildlife/stl_dog.glb
+# ("Labrador Dog" by kenchoo after "Dog" by all of life, CC BY 4.0; recoloured, reduced and animated). Tier analogue; her dog
+# as a character dramatised (life review row 2). Behaviour: brief 17.5 (the Hang Tau rhythm) and the life review.
+# Wired into the page 2026-11-25 (test_scene.js: load after wildlife, tick, collide, the people's light and shadows, her talk,
+# the era and the state: off in state b). ?dog=0 leaves them out
+dog:
+  model: game/assets/wildlife/stl_dog.glb
+  her_dog: { spot: spot_stl_dog, alert_m: 8, greet_m: 3.2, stop_s: 1.5, near_m: 1.5, follow: true, follow_m: 2.5, leash_m: 20,
+    # THE WAYFINDING (the author approved 2026-11-25: "build the dog wayfinding"; dog.js lead): after the talk with her, her dog
+    # trots ahead down the movers' way (path_movers_*: her door, the lane, the passage, the junction, into the square), stops at
+    # the passage's mouth and at the junction and whenever it is ahead_m in front, looks back and waits (wagging) for the
+    # player to come within come_m, trots on; at the square (to:) it goes back to following, its leash now from there. Once
+    # only, and not once the village has emptied. Tier: dramatised (a staged behaviour); note_by: claude
+    lead: { path: movers, from: path_movers_000, to: path_movers_013, stops: [path_movers_006, path_movers_010], ahead_m: 6, come_m: 3.5,
+            speed_mps: 1.7, pause_s: 1.2, give_up_m: 25, give_up_s: 20, if: not game.stl_emptied_seen,
+            # ONE BARK at its first stop (the author, 2026-11-25: "yes, have her dog bark once when leading"): a spot sound at the dog;
+            # the take: media/manifest.json stl_her_dog_bark (de3b114, human-verified). Gain etc. as scenesound.js emitters
+            bark: { slot: stl_her_dog_bark, gain: 0.2, ref_m: 4, max_m: 45 },   # (0.3 first: 0.28 at its 6 m stop, 2-4x the other spots)
+            # ONE HUFF at its other stops, 0.4 s after it stops and looks back (the author, 2026-11-28: "ok you can do sniffs for
+            # the dog as you recommend"; dog.js onHuff; sound.js dog_huff, generated): full within ref_m, gone by max_m; not at
+            # the bark's stop, not again within cooldown_s. Its level: ui_style.yaml sound.volumes.dog_huff
+            huff: { slot: dog_huff, ref_m: 2.5, max_m: 10, cooldown_s: 8 } } }
+  dog_b: { path: dog, texture: game/assets/wildlife/stl_dog_black.webp, trigger: zone_square_mouth, speed_mps: 1.2, at_end: lie,
+    # BARKS (the author, 2026-11-30: "can the second black dog get barks"): two, one as it runs out into the square and one as it
+    # arrives; the gate dog's take (stl_gate_dog_bark, MVI_5702) at rate 0.94: a third voice, between hers and the gate dog's
+    bark: { slot: stl_gate_dog_bark, gain: 0.2, ref_m: 4, max_m: 40, rate: 0.94, when: [start, end] } }
+  # THE DOGS' NOSES (the author, 2026-11-28, as the huff above; no panting: the model's mouth does not open, dog.js header): a sniff
+  # on each beat of a dog's own sniff clip (her dog as it reaches you; the black dog at the end of its crossing), seven a
+  # second in bursts, placed at the dog (sound.js dog_sniff, generated; scenesound.js playRecipe). ?dogsniff=0 leaves both out
+  sniff: { slot: dog_sniff, ref_m: 1.5, max_m: 6 }
+  # THE HEADSET: HER DOG ALONE (2026-12-07; note_by: claude; the author's Quest 2: 29 s on "Bringing in the dogs", single-digit
+  # fps, the page going back to loading, and "the second dog jumps and appears unnaturally in the second area"). On a headset
+  # page (?xr) these keys replace the ones above for that page only (test_scene.js dogCfg; a copy, nothing here changes): no
+  # dog B, so its second parse, black coat, crossing and mixer are never made. Her dog, her talk, her lead, her following
+  # and both states as on the desktop. The desktop keeps dog B. ?xrdogb=1 brings it back in the headset (to compare)
+  xr: { dog_b: false }
+
+# game-check's extra screenshots (tools/game_check.py; x, y, z, yaw, pitch, fov): the lane's ground at eye level (the detail
+# layer, 2026-11-25) and the square
+# ---- CARDS the page corrected (game/src/cardfix.js fixCards; cards_fix, 2026-12-03 / 2026-12-04): the nine botaniq vine segments
+# dropped (stl-vine-leaf-cards) and the plants' cards moved out of the walls they crossed (stl-wall-clipping, 73 rules, and the
+# bamboo clump srp_edge_bamboo_04). Retired 2026-12-05 after the 5 Dec STL bake (note_by: claude): its export has no
+# Vine_Epipremnum card, and the cards stand where the scene file moved them (on that export 31 rules found no card at their old
+# place; the rest still found a card inside their radius and would have moved it again). cardfix.js stays for atmosphere.card_floor
+
+# ---- GROUND COVER on the open ground (2026-12-03, the author after playing: "the grass texture is not good"; note_by: claude): the
+# near terrain is LandsD's ground photo, a flat green-grey sheet at eye level. game/src/groundcover.js grows the present gardens'
+# card set (gc-wild-present: botaniq grass and weeds rendered to an atlas, no meshes) on bk_terrain_near only (the lanes, yards
+# and earth paths keep their bake), in drifts with bare gaps: late-July weedy ground, not a lawn. One draw call, ~15 000 tufts
+# within 16 m (thinned past 6 m). Its shade from the terrain's own combined bake. impostor_shade: false: the plant cards keep
+# the scene's own shade pass (as before). Analogue (stand-ins; placement a drawing choice). Not a runtime patch (nothing baked
+# is corrected: an added layer, as the gardens'). ?cover=0 to compare
+groundcover:
+  set: game/assets/groundcover/gc-wild-present/
+  grows_on: '^bk_terrain_near'
+  impostor_shade: false
+  radius_m: 16
+  near_m: 6
+  spacing_m: 0.2
+  tint: [0.55, 0.56, 0.45]
+  shade_floor: 0.1
+  mix:   # height = scale x the model's own (carpet 0.87 m, crab 0.83, strands 0.17 x 2.4 wide, poa 0.37, clover 0.07, deadnettle 0.52, mugwort 1.07)
+    - { id: carpet, weight: 1.0, cover: 0.9, patch_m: 3, scale: [0.25, 0.45], top_from_deg: 28 }
+    - { id: crab, weight: 0.8, cover: 0.7, patch_m: 2.5, scale: [0.30, 0.55], top_from_deg: 28 }
+    - { id: poa, weight: 0.5, cover: 0.5, patch_m: 3, scale: [0.9, 1.5], top_from_deg: 28 }
+    - { id: strands, weight: 0.35, cover: 0.5, patch_m: 4, scale: [0.8, 1.3], top_from_deg: 28 }
+    - { id: mugwort, weight: 0.25, cover: 0.35, patch_m: 4, scale: [0.45, 0.8], top_from_deg: 28 }
+    - { id: clover, weight: 0.25, cover: 0.3, patch_m: 2, scale: [1.0, 1.5], top_from_deg: 28 }
+    - { id: deadnettle, weight: 0.2, cover: 0.3, patch_m: 3, scale: [0.5, 0.9], top_from_deg: 28 }
+
+# retired after the 8 Dec STL bake (note_by: claude): the cut boxes b_faichun, stool_seat_1/2, vat_rings, store_bulb, wire_tail_1..3
+# (their scene-file fixes are baked: runtime patches stl-b-faichun, stl-stool-cubes, stl-vat-rings, stl-store-bulb, stl-wire-tails),
+# and sp_moved_baked, b_softprops, b_household, b_lane_pots (stl-b-bare: the household bakes state a only, bk_stl_softprops_a; the
+# 12 moved soft props sp_bake_drawn true). b_potplants stays until the impostor export has a state (stl-b-bare).
+cut_boxes:
+  # the emptied village bare (state b), 2026-12-08 (fix 11; the author, 2026-12-07: "the emptied state should be cleared and not seen"): the
+  # potted plants' impostor cards cut at the emptying (material filter: the plant impostors only; by centroid: a card larger than its box), one box per plant round its pot (the
+  # pot plants, kit plants and pots, the pot clusters: tools/blender/stl_fix_b_bare_2026_12_08.py --boxes). Their pots and the rest of the
+  # household go with the bake (state_only a) and, drawn live, by the soft props' sp_state and the entrance glb's rt_parent
+  # (tools/stl_b_bare_runtime_2026_12_08.py). Runtime patch stl-b-bare (docs/runtime_patches.json). note_by: claude
+  - { name: b_potplants, state: b, material: x_imp_pf_impostors_bq_Plant, by: centroid, boxes: [
+        [828591.90, 828593.00, 840640.85, 840641.95, 11.19, 13.74], [828642.59, 828643.69, 840648.90, 840650.00, 9.11, 11.66], [828662.55, 828663.65, 840673.97, 840675.07, 8.55, 11.10], [828601.12, 828602.22, 840623.54, 840624.64, 11.90, 14.45],
+        [828662.82, 828663.92, 840673.44, 840674.54, 8.55, 11.10], [828561.50, 828562.60, 840638.23, 840639.33, 11.36, 13.91], [828642.12, 828643.21, 840648.87, 840649.97, 9.22, 11.77], [828643.24, 828644.34, 840650.01, 840651.11, 9.07, 11.62],
+        [828653.32, 828654.42, 840689.58, 840690.68, 8.31, 10.86], [828661.62, 828662.72, 840674.39, 840675.49, 8.58, 11.13], [828662.74, 828663.84, 840672.90, 840674.00, 8.55, 11.10], [828629.27, 828630.37, 840643.86, 840644.96, 10.28, 12.83],
+        [828601.01, 828602.11, 840621.78, 840622.88, 12.01, 14.56], [828661.98, 828663.08, 840673.91, 840675.01, 8.57, 11.12], [828629.86, 828630.96, 840643.78, 840644.88, 10.26, 12.81], [828643.74, 828644.84, 840649.85, 840650.95, 9.01, 11.56],
+        [828601.46, 828602.56, 840623.19, 840624.29, 11.91, 14.46], [828601.64, 828602.74, 840622.65, 840623.75, 11.93, 14.48], [828600.45, 828601.55, 840621.86, 840622.96, 12.02, 14.57], [828643.29, 828644.39, 840649.40, 840650.50, 9.05, 11.60],
+        [828561.67, 828562.77, 840638.79, 840639.89, 11.36, 13.91], [828630.34, 828631.44, 840644.35, 840645.45, 10.21, 12.76], [828661.35, 828662.45, 840672.62, 840673.72, 8.57, 11.12], [828662.24, 828663.34, 840672.58, 840673.68, 8.57, 11.12],
+        [828652.97, 828654.07, 840689.91, 840691.01, 8.20, 10.75], [828661.83, 828662.93, 840672.94, 840674.04, 8.46, 11.01], [828600.74, 828601.84, 840622.21, 840623.31, 11.88, 14.43], [828591.12, 828592.22, 840640.77, 840641.87, 11.12, 13.67],
+        [828600.90, 828602.00, 840623.00, 840624.10, 11.83, 14.38], [828661.30, 828662.40, 840673.38, 840674.48, 8.46, 11.01], [828653.07, 828654.17, 840690.41, 840691.51, 8.19, 10.74], [828591.50, 828592.60, 840640.51, 840641.61, 11.12, 13.67],
+        [828653.82, 828654.92, 840689.30, 840690.40, 8.21, 10.76], [828661.70, 828662.80, 840673.41, 840674.51, 8.46, 11.01], [828601.05, 828602.15, 840622.28, 840623.38, 11.86, 14.41], [828652.87, 828653.97, 840686.22, 840687.32, 8.30, 10.85],
+        [828590.78, 828591.88, 840640.36, 840641.46, 11.18, 13.73], [828600.81, 828601.91, 840622.53, 840623.63, 11.86, 14.41], [828642.82, 828643.92, 840649.92, 840651.02, 8.99, 11.54], [828653.78, 828654.88, 840690.75, 840691.85, 8.16, 10.71],
+        [828653.78, 828654.88, 840689.76, 840690.86, 8.18, 10.73], [828653.46, 828654.56, 840690.56, 840691.66, 8.18, 10.73], [828653.66, 828654.76, 840685.54, 840686.64, 8.35, 10.90], [828590.77, 828591.87, 840640.99, 840642.09, 11.13, 13.68],
+        [828578.14, 828579.24, 840637.54, 840638.64, 11.29, 13.84], [828600.30, 828601.40, 840622.42, 840623.52, 11.89, 14.44], [828600.40, 828601.50, 840622.92, 840624.02, 11.86, 14.41], [828591.16, 828592.26, 840640.15, 840641.25, 11.17, 13.72],
+        [828591.44, 828592.54, 840641.06, 840642.16, 11.05, 13.60], [828642.40, 828643.50, 840650.17, 840651.27, 9.01, 11.56], [828653.41, 828654.51, 840690.06, 840691.16, 8.19, 10.74], [828662.32, 828663.42, 840673.05, 840674.15, 8.45, 11.00],
+        [828654.13, 828655.23, 840690.99, 840692.09, 8.15, 10.70], [828661.06, 828662.74, 840672.33, 840674.01, 8.26, 11.08], [828653.14, 828654.61, 840689.38, 840690.86, 7.99, 10.82], [828577.66, 828579.34, 840638.36, 840640.03, 11.11, 13.93],
+        [828577.11, 828578.59, 840638.40, 840639.88, 11.09, 13.91], [828591.71, 828593.19, 840640.66, 840642.13, 10.88, 13.66], [828601.21, 828602.83, 840622.93, 840624.55, 11.60, 14.41], [828601.37, 828602.99, 840622.39, 840624.01, 11.63, 14.44],
+        [828643.03, 828644.67, 840649.39, 840651.03, 8.75, 11.55], [828642.99, 828644.69, 840649.10, 840650.80, 8.74, 11.61], [828561.45, 828563.01, 840638.57, 840640.12, 11.03, 13.91], [828561.15, 828562.93, 840637.90, 840639.67, 11.03, 13.92],
+        [828662.00, 828663.58, 840672.32, 840673.93, 8.25, 11.12], [828661.74, 828663.32, 840673.67, 840675.25, 8.25, 11.07], [828643.30, 828644.75, 840649.10, 840650.55, 8.79, 11.53], [828662.50, 828664.07, 840672.67, 840674.23, 8.25, 11.05],
+        [828662.57, 828664.18, 840673.18, 840674.79, 8.24, 11.06], [828661.30, 828663.04, 840674.07, 840675.82, 8.26, 11.14], [828643.53, 828645.05, 840649.63, 840651.16, 8.69, 11.48], [828630.12, 828631.67, 840644.13, 840645.67, 9.89, 12.66],
+        [828662.23, 828663.99, 840673.64, 840675.39, 8.24, 11.14], [828629.53, 828631.31, 840643.45, 840645.22, 9.94, 12.83], [828600.75, 828602.37, 840621.51, 840623.14, 11.69, 14.53], [828600.15, 828601.83, 840621.58, 840623.25, 11.70, 14.53],
+        [828630.54, 828632.26, 840644.35, 840646.06, 9.85, 12.71], [828628.99, 828630.65, 840643.57, 840645.24, 9.97, 12.78], [828600.91, 828602.43, 840623.34, 840624.85, 11.59, 14.35], [828641.81, 828643.51, 840648.57, 840650.27, 8.90, 11.74],
+        [828661.34, 828662.56, 840673.07, 840674.26, 8.26, 10.88], [828661.49, 828663.00, 840673.21, 840674.72, 8.26, 10.98], [828661.70, 828663.06, 840672.81, 840674.17, 8.26, 10.97], [828661.19, 828662.52, 840673.26, 840674.59, 8.26, 10.87],
+        [828662.17, 828663.56, 840672.90, 840674.30, 8.25, 10.96], [828662.03, 828663.32, 840673.37, 840674.70, 8.25, 10.96], [828653.79, 828655.28, 840685.41, 840686.89, 8.16, 10.92], [828652.62, 828653.95, 840686.31, 840687.65, 8.09, 10.73],
+        [828654.26, 828655.68, 840690.16, 840691.57, 7.97, 10.66], [828652.44, 828653.99, 840690.03, 840691.58, 8.01, 10.76], [828653.51, 828655.16, 840688.90, 840690.55, 8.02, 10.85], [828653.36, 828654.68, 840690.53, 840691.85, 8.00, 10.68],
+        [828653.79, 828655.06, 840690.29, 840691.53, 7.98, 10.62], [828652.88, 828654.36, 840690.22, 840691.70, 8.01, 10.73], [828653.70, 828654.96, 840690.66, 840691.93, 7.97, 10.58], [828653.96, 828655.38, 840690.84, 840692.25, 7.95, 10.64],
+        [828652.82, 828654.23, 840689.75, 840691.17, 8.00, 10.75], [828577.50, 828578.79, 840638.21, 840639.51, 11.09, 13.71], [828578.31, 828579.77, 840638.24, 840639.70, 11.12, 13.83], [828577.55, 828579.08, 840637.63, 840639.17, 11.09, 13.83],
+        [828577.51, 828578.73, 840638.91, 840640.12, 11.10, 13.70], [828578.00, 828579.61, 840637.74, 840639.36, 11.11, 13.90], [828578.00, 828579.38, 840637.40, 840638.78, 11.10, 13.80], [828591.36, 828592.75, 840640.36, 840641.75, 10.93, 13.59],
+        [828590.94, 828592.48, 840639.94, 840641.48, 10.97, 13.73], [828590.89, 828592.47, 840640.54, 840642.10, 10.92, 13.71], [828591.33, 828592.66, 840640.95, 840642.27, 10.86, 13.47], [828590.65, 828591.98, 840640.88, 840642.21, 10.93, 13.58],
+        [828590.61, 828592.04, 840640.20, 840641.63, 10.98, 13.73], [828600.94, 828602.24, 840622.18, 840623.47, 11.66, 14.29], [828600.61, 828601.89, 840622.42, 840623.69, 11.67, 14.29], [828600.65, 828601.94, 840622.11, 840623.40, 11.69, 14.29],
+        [828600.06, 828601.67, 840623.08, 840624.69, 11.63, 14.46], [828600.12, 828601.59, 840622.24, 840623.71, 11.70, 14.44], [828600.27, 828601.63, 840622.79, 840624.15, 11.67, 14.32], [828643.05, 828644.26, 840649.68, 840650.87, 8.79, 11.40],
+        [828643.12, 828644.71, 840649.53, 840651.11, 8.73, 11.50], [828643.27, 828644.54, 840649.89, 840651.17, 8.73, 11.38], [828643.06, 828644.30, 840649.76, 840651.05, 8.76, 11.47], [828629.10, 828630.30, 840644.87, 840646.08, 9.93, 12.54],
+        [828629.45, 828630.79, 840644.74, 840646.08, 9.91, 12.52], [828629.74, 828631.15, 840644.46, 840645.86, 9.91, 12.64], [828629.97, 828631.19, 840644.94, 840646.16, 9.88, 12.47], [828630.20, 828631.47, 840644.68, 840645.96, 9.87, 12.48],
+        [828655.01, 828657.65, 840692.81, 840696.21, 7.96, 10.66], [828654.23, 828656.93, 840681.93, 840685.57, 8.21, 10.95], [828663.13, 828665.08, 840664.94, 840667.98, 8.24, 11.22], [828656.80, 828657.87, 840673.33, 840674.41, 8.28, 10.70],
+        [828653.29, 828655.81, 840678.53, 840681.75, 8.15, 11.04], [828651.96, 828654.47, 840681.49, 840684.57, 8.16, 10.78], [828646.87, 828649.33, 840691.95, 840695.11, 8.13, 10.88], [828660.30, 828663.66, 840660.10, 840662.67, 8.07, 10.79],
+        [828655.84, 828656.94, 840694.97, 840696.07, 8.13, 10.68], [828656.06, 828657.16, 840694.56, 840695.66, 8.05, 10.60], [828656.02, 828657.12, 840694.21, 840695.31, 8.18, 10.73], [828656.24, 828657.34, 840693.92, 840695.02, 8.08, 10.63],
+        [828656.32, 828657.42, 840693.72, 840694.82, 8.05, 10.60], [828656.37, 828657.47, 840693.51, 840694.61, 8.06, 10.61], [828656.43, 828657.53, 840693.31, 840694.41, 8.06, 10.61], [828656.49, 828657.59, 840693.10, 840694.20, 8.06, 10.61],
+        [828655.58, 828656.68, 840694.86, 840695.96, 8.07, 10.62], [828655.59, 828656.69, 840694.56, 840695.66, 8.05, 10.60], [828655.77, 828656.87, 840694.39, 840695.49, 7.96, 10.51], [828655.75, 828656.85, 840694.22, 840695.32, 8.02, 10.57],
+        [828655.81, 828656.91, 840693.99, 840695.09, 7.96, 10.51], [828655.90, 828657.00, 840693.84, 840694.94, 8.01, 10.56], [828655.91, 828657.01, 840693.57, 840694.67, 8.05, 10.60], [828656.06, 828657.16, 840693.27, 840694.37, 8.02, 10.57],
+        [828655.30, 828656.40, 840694.56, 840695.66, 8.01, 10.56], [828655.29, 828656.39, 840694.22, 840695.32, 8.04, 10.59], [828655.45, 828656.55, 840693.96, 840695.06, 8.02, 10.57], [828655.57, 828656.67, 840693.73, 840694.83, 7.99, 10.54],
+        [828655.63, 828656.73, 840693.56, 840694.66, 8.01, 10.56], [828655.66, 828656.76, 840693.40, 840694.50, 7.94, 10.49], [828655.68, 828656.78, 840693.16, 840694.26, 8.01, 10.56], [828655.30, 828656.40, 840681.99, 840683.09, 8.35, 10.90],
+        [828655.21, 828656.31, 840682.15, 840683.25, 8.34, 10.89], [828655.04, 828656.14, 840682.58, 840683.68, 8.47, 11.02], [828654.95, 828656.05, 840682.77, 840683.87, 8.47, 11.02], [828654.79, 828655.89, 840682.97, 840684.07, 8.26, 10.81],
+        [828654.71, 828655.81, 840683.20, 840684.30, 8.34, 10.89], [828654.62, 828655.72, 840683.40, 840684.50, 8.34, 10.89], [828654.53, 828655.63, 840683.60, 840684.70, 8.34, 10.89], [828654.46, 828655.56, 840683.79, 840684.89, 8.33, 10.88],
+        [828654.39, 828655.49, 840683.96, 840685.06, 8.33, 10.88], [828655.61, 828656.71, 840682.34, 840683.44, 8.33, 10.88], [828655.45, 828656.55, 840682.54, 840683.64, 8.19, 10.74], [828655.29, 828656.39, 840682.70, 840683.80, 8.15, 10.70],
+        [828655.22, 828656.32, 840682.89, 840683.99, 8.24, 10.79], [828655.18, 828656.28, 840683.14, 840684.24, 8.26, 10.81], [828655.04, 828656.14, 840683.30, 840684.40, 8.24, 10.79], [828654.99, 828656.09, 840683.47, 840684.57, 8.25, 10.80],
+        [828654.89, 828655.99, 840683.70, 840684.80, 8.23, 10.78], [828654.81, 828655.91, 840683.85, 840684.95, 8.15, 10.70], [828654.79, 828655.89, 840684.05, 840685.15, 8.25, 10.80], [828654.67, 828655.77, 840684.34, 840685.44, 8.21, 10.76],
+        [828663.59, 828664.69, 840666.87, 840667.97, 8.36, 10.91], [828663.59, 828664.69, 840666.68, 840667.78, 8.60, 11.15], [828663.65, 828664.75, 840666.42, 840667.52, 8.49, 11.04], [828663.76, 828664.86, 840666.21, 840667.31, 8.35, 10.90],
+        [828663.74, 828664.84, 840665.97, 840667.07, 8.39, 10.94], [828663.78, 828664.88, 840665.69, 840666.79, 8.31, 10.86], [828663.81, 828664.91, 840665.38, 840666.48, 8.74, 11.29], [828663.86, 828664.96, 840665.09, 840666.19, 8.36, 10.91],
+        [828663.31, 828664.41, 840666.74, 840667.84, 8.22, 10.77], [828663.32, 828664.42, 840666.40, 840667.50, 8.31, 10.86], [828663.31, 828664.41, 840666.19, 840667.29, 8.28, 10.83], [828663.37, 828664.47, 840665.96, 840667.06, 8.22, 10.77],
+        [828663.38, 828664.48, 840665.82, 840666.92, 8.29, 10.84], [828663.47, 828664.57, 840665.56, 840666.66, 8.25, 10.80], [828663.52, 828664.62, 840665.29, 840666.39, 8.23, 10.78], [828663.51, 828664.61, 840665.04, 840666.14, 8.28, 10.83],
+        [828656.78, 828657.88, 840673.32, 840674.42, 8.22, 10.77], [828654.28, 828655.38, 840678.60, 840679.70, 8.23, 10.78], [828654.22, 828655.32, 840678.82, 840679.92, 8.33, 10.88], [828654.07, 828655.17, 840679.08, 840680.18, 8.31, 10.86],
+        [828653.95, 828655.05, 840679.51, 840680.61, 8.17, 10.72], [828653.71, 828654.81, 840679.80, 840680.90, 8.49, 11.04], [828653.57, 828654.67, 840680.06, 840681.16, 8.55, 11.10], [828654.52, 828655.62, 840678.97, 840680.07, 8.18, 10.73],
+        [828654.35, 828655.45, 840679.27, 840680.37, 8.21, 10.76], [828654.06, 828655.16, 840679.72, 840680.82, 8.18, 10.73], [828653.97, 828655.07, 840680.00, 840681.10, 8.21, 10.76], [828653.88, 828654.98, 840680.28, 840681.38, 8.17, 10.72],
+        [828653.71, 828654.81, 840680.53, 840681.63, 8.21, 10.76], [828652.74, 828653.84, 840681.77, 840682.87, 8.30, 10.85], [828652.61, 828653.71, 840682.02, 840683.12, 8.28, 10.83], [828652.46, 828653.56, 840682.26, 840683.36, 8.24, 10.79],
+        [828652.39, 828653.49, 840682.46, 840683.56, 8.24, 10.79], [828652.29, 828653.39, 840682.74, 840683.84, 8.30, 10.85], [828652.15, 828653.25, 840682.99, 840684.09, 8.30, 10.85], [828653.10, 828654.20, 840681.76, 840682.86, 8.12, 10.67],
+        [828653.01, 828654.11, 840681.89, 840682.99, 8.14, 10.69], [828652.94, 828654.04, 840682.16, 840683.26, 8.22, 10.77], [828652.76, 828653.86, 840682.69, 840683.79, 8.29, 10.84], [828652.53, 828653.63, 840682.89, 840683.99, 8.20, 10.75],
+        [828652.49, 828653.59, 840683.06, 840684.16, 8.10, 10.65], [828652.39, 828653.49, 840683.28, 840684.38, 8.21, 10.76], [828647.77, 828648.87, 840692.00, 840693.10, 8.22, 10.77], [828647.69, 828648.79, 840692.24, 840693.34, 8.22, 10.77],
+        [828647.56, 828648.66, 840692.39, 840693.49, 8.24, 10.79], [828647.52, 828648.62, 840692.61, 840693.71, 8.40, 10.95], [828647.43, 828648.53, 840692.80, 840693.90, 8.40, 10.95], [828647.34, 828648.44, 840693.00, 840694.10, 8.40, 10.95],
+        [828647.25, 828648.35, 840693.17, 840694.27, 8.40, 10.95], [828647.17, 828648.27, 840693.32, 840694.42, 8.40, 10.95], [828647.10, 828648.20, 840693.47, 840694.57, 8.40, 10.95], [828646.98, 828648.08, 840693.63, 840694.73, 8.38, 10.93],
+        [828648.02, 828649.12, 840692.27, 840693.37, 8.10, 10.65], [828647.99, 828649.09, 840692.48, 840693.58, 8.18, 10.73], [828647.80, 828648.90, 840692.68, 840693.78, 8.08, 10.63], [828647.76, 828648.86, 840692.82, 840693.92, 8.11, 10.66],
+        [828647.69, 828648.79, 840693.03, 840694.13, 8.14, 10.69], [828647.56, 828648.66, 840693.25, 840694.35, 8.10, 10.65], [828647.39, 828648.49, 840693.63, 840694.73, 8.12, 10.67], [828647.30, 828648.40, 840693.91, 840695.01, 8.14, 10.69],
+        [828660.35, 828661.45, 840660.63, 840661.73, 8.21, 10.76], [828660.97, 828662.07, 840660.77, 840661.87, 8.28, 10.83], [828661.29, 828662.39, 840660.98, 840662.08, 8.22, 10.77], [828661.55, 828662.65, 840661.15, 840662.25, 8.15, 10.70],
+        [828661.72, 828662.82, 840661.23, 840662.33, 8.15, 10.70], [828661.89, 828662.99, 840661.30, 840662.40, 8.15, 10.70], [828662.16, 828663.26, 840661.34, 840662.44, 8.20, 10.75], [828660.58, 828661.68, 840660.33, 840661.43, 8.12, 10.67],
+        [828660.76, 828661.86, 840660.44, 840661.54, 8.17, 10.72], [828661.03, 828662.13, 840660.51, 840661.61, 8.17, 10.72], [828661.23, 828662.33, 840660.61, 840661.71, 8.16, 10.71], [828661.35, 828662.45, 840660.68, 840661.78, 8.10, 10.65],
+        [828661.71, 828662.81, 840660.86, 840661.96, 8.09, 10.64], [828661.94, 828663.04, 840660.95, 840662.05, 8.13, 10.68], [828662.08, 828663.18, 840661.07, 840662.17, 8.03, 10.58], [828662.39, 828663.49, 840661.07, 840662.17, 8.16, 10.71]
+      ] }
+
+# WALL FEET (2026-12-09, the author, on the live lane's south-west wall: "that wall needs to come down to the ground"; no bake before
+# 10 Dec; note_by: claude): the bottom edges of the baked buildings' walls hang down to the sloping ground under them (test_scene
+# addWallFeet). Runtime patch stl-wall-feet (docs/runtime_patches.json); the scene-file fix is the next bake's. ?wallfeet=0 to compare.
+wall_feet:
+  match: '^bk_stl_(buildings|facades|facades_v2)_\d+$'
+  max_gap_m: 1.0
+
+check_views:
+  - { name: sign_entrance, pose: "650.05,9.81,735.6,2.026,-0.085,60" }   # the hand-written sign by the entrance (2026-12-03, stl_foliage)
+  - { name: grass_bend_east, pose: "664,9.6,768,-1.9,-0.12,60" }   # the weedy cover on the terrain by Y1 (2026-12-03)
+  - { name: bamboo_lid_spot, pose: "650,9.9,734.3,1.5708,-0.15,60" }   # the bamboo lid's place, 3 m east of it looking west (2026-11-30; the lid shows only with game.returned_crate)
+  - { name: mover_tailgate, pose: "594.2,13.1,806,-0.985,-0.12,50" }   # the mover's own model by the van's tailgate (2026-11-30)
+  - { name: stool_a_east, pose: "590.2,13.0,803,1.5708,-0.1,45" }   # stool neighbour A's own model on his stool (2026-11-30)
+  - { name: stool_a_south, pose: "587,13.0,800.4,3.1416,-0.1,45" }
+  - { name: lane_ground, pose: "658.6,10.0,750.5,3.1416,-0.32,60" }
+  - { name: square_ground, pose: "601,11.9,791.4,3.1416,-0.3,60" }
+  - { name: y1_opening, pose: "661,10.0,778,-1.5708,-0.08,60" }   # the Y1 yard open to the lane, the worker in the opening (2026-11-25, the y1 agent)
+  - { name: road_barriers, pose: "622.3,13.4,810.5,3.1416,-0.12,60" }   # the road's barrier wall from the walk side (2026-11-26, the Kwu Tung kit)
+  - { name: road_barriers_board, pose: "625.6,13.2,812.6,3.1416,-0.05,50" }   # the CEDD board and the tube barrier, close
+  - { name: drain_lamps, pose: "626.6,13.4,811.8,3.1416,-0.75,50" }   # the broken lamps in the drain (2026-11-26)
+  - { name: refuse_point, pose: "627,13.9,788.5,0.92,-0.15,65" }   # the bins and the bamboo at the junction, from the walkway
+  - { name: works_cabin, pose: "623,13.4,812.5,-2.751,0.0,60" }   # the guard cabin over the wall and through the gap
+  - { name: banner, pose: "566,13.0,800.5,1.5708,-0.05,55" }   # the NOISE BARRIER banner on the hoarding facing Lot 279 (2026-11-26)
+  - { name: lane_junk, pose: "649.5,10.1,770.5,-1.047,-0.08,60" }   # the IMG_5720 pile on the lane's bare gable (2026-11-26)
+  - { name: y1_leaners, pose: "669.9,9.2,768,0.03,-0.1,60" }   # sheets, a door, a window frame on the Y1 store wall (2026-11-26)
+  - { name: junction_leaners, pose: "632.4,11.95,784.7,-1.536,-0.08,60" }   # sheets and a door in the junction's front yard (2026-11-26)
+  - { name: bins_front, pose: "622,13.7,787.7,0.087,-0.12,60" }   # the bins and the bamboo heap from the walkway, close (2026-11-26)
+  - { name: gap_black_blocks, pose: "656.5,9.7,746,-1.5708,0.0,60" }   # E 828657 N 840684 looking east into the porch gap where the black blocks were (docs/stl_rebuild_2026-11-26.md 5.4)
+  - { name: gap_black_blocks_up, pose: "656.5,9.7,746,-1.5708,0.45,60" }   # the same, looking up at the old "slab overhead"
+  - { name: trees_shade_side, pose: "603,12.0,791.5,1.7104,-0.0506,60" }   # tree_grade: the square's mouth west into the sun, the crowns' shaded side; Blender twin work/cutscenes/cs-map-jump-stl-hsh/tree_compare/cam_603_-791.5_12.0_262_-2.9_60.png (2026-11-29)
+  - { name: trees_sun_side, pose: "655,10.0,774,0.1396,-0.0524,60" }   # tree_grade: north past the long wall, the crowns' sunlit side; Blender twin .../cam_655_-774_10.0_352_-3_60.png (2026-11-29)
+
+# THE WALKS PLANNED BEFOREHAND (r35, 2026-12-09; note_by: claude): the resident's goodbye walk (walk_to list) from her emptied-state
+# spot, searched to the end on state b's collision by tools/make_walk_plans.py (test_scene.js shippedWalk takes a leg only while
+# its clear sight still holds on the page's own collision; otherwise it is searched again, a slice a frame). Was searched at the
+# emptying's swap, against the clock: 2.85 s of the r34 Quest run's 4.2 s stall. Run the tool again when her walk or the
+# lane's collision changes (a stale plan is searched again in play, not walked)
+walk_plans: sc-stl-present-lit.walkplans.json

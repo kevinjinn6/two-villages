@@ -1,0 +1,452 @@
+# TEST PAGE for the present's BAKED LIGHTING (Prompt F, the first present bake, overnight 2026-11-13; handoff step 4):
+# the welfare centre's gardens in the present, so the present bake can be looked at. A test page, not a UI change.
+# Open with game/test/?scene=sc-lhtwc-present-lit   (needs game/assets/scenes/sc-lhtwc-present/, local, gitignored:
+# tools/blender/prompt_f_bake.py --era present --stage export)
+# The present (the author, 2026-11-13; CLAUDE.md section 14): 1 Aug, 16:00 HKT (a chosen hour: analogue; the sun comes
+# from the bake's scene_light.json); no fog, no floating particles, no screen-space rays or haze; the passing-cloud shade
+# and the light shafts under the vegetation are in, the gardens especially. Present-day scenes set c. 2024, built from
+# 2026 fieldwork. The welfare centre is shut: exterior only, doors shut.
+# The atmosphere below is the present's settings of game/test/sc-lhtwc-1982-lit.yaml (atmosphere.eras.present), at the
+# top level here: keep the two in step.
+
+include:
+  - ../../story/scenes/sc-lhtwc-present.yaml
+
+notebook_on_entry: true   # (2026-12-04, the author's Quest test: entered from the homepage's VR link there was no notebook, Y gave only
+                          # the Controls menu) the notebook's ACCESS on entering this page when it is missing, nothing else: no page, no
+                          # objective, no talk or transition done (test_scene.js nbGranted). 1982 keeps the nurse's handover. note_by: claude
+
+plant:                  # the 1982 planting quest's other end (the author, 2026-11-15): not planted -> no star fruit tree here.
+  flag: game.planted_tree   # carried over from the 1982 page with the other flags (?present=baked)
+  stake: { E: 828260.35, N: 840344.97 }   # the spot, as story/scenes/sc-lhtwc-1982.yaml plant
+  present_strip:            # the baked present: the star fruit as a hero plant (its Robinia A card line retired 2026-11-29: it dropped 0 triangles)
+    - { mesh: pf_herotree_present_tree_gap_carambola, radius_m: 9.0 }   # since the 26 Nov bake the star fruit is a hero plant (real geometry, 3.6 m from the stake), dropped whole; its shadow is the bake's tree mask
+  present_hide: [present_starfruit_crown, present_plate_carambola]   # the tree's own separate pieces (2026-11-26 bake): the fruit in its crown, its plate. The fallen fruit is items.starfruit (shown_if planted)
+
+scene:
+  id: sc-lhtwc-present-lit
+  title: Lady Ho Tung Welfare Centre, the gardens, the present
+  epoch: present
+  dialogue_folder: ../../story/dialogue/
+  environment: game/assets/scenes/sc-lhtwc-present/sc-lhtwc-present.glb   # local only (gitignored); scene_light.json, lm/, sky beside it
+  start_marker: spot_player_start_present
+  start_title: Lady Ho Tung Welfare Centre, the present
+  start_note: "Present-day scenes set c. 2024, built from 2026 fieldwork. The
+    building is shut (exterior only)."
+
+player:
+  walk_m_s: 1.6          # a person's pace (2026-11-20, the author: slower, so the audience sees the scenery; was 5.6)
+  run_multiplier: 2.5    # Shift: 4.0 m/s (was x3 of 5.6)
+  eye_m: 1.6
+  radius_m: 0.22
+  step_m: 0.3
+
+bounds:
+  present:               # the site (HIA Fig 14, east edge +10 m). Its north side follows the real frontage since 2026-11-25 (the
+                         # author: "i dont like how we can walk out the gate and the texture there is so poor, so maybe jump
+                         # comes before we step out"): make_scene_lhtwc_present.py FRONTAGE_W, FRONTAGE_A, the gate's two posts
+                         # moved 1.0 m in (GATE_W, GATE_E), FRONTAGE_CHAIN_START. It was SITE_POLY's north edge, 2.4-3.4 m
+                         # outside the fence, so the open gate let the player out onto LandsD's road surface
+    polygon:
+      - [828230.4, 840394.6]
+      - [828240.0, 840389.6]
+      - [828249.09, 840383.79]
+      - [828255.69, 840379.89]
+      - [828258.44, 840379.64]
+      - [828287.1, 840368.0]
+      - [828281.9, 840314.0]
+      - [828226.6, 840316.7]
+    call: { character: ch-ecologist, box: call_back }   # she calls out from the paddy (the author, 2026-11-16), as the grandmother does in 1982
+    leave:               # once she has said goodbye (box goodbye), the gate is the way out, and only the gate (the author,
+                         # 2026-11-25; was any edge, 2026-11-16): the map jump to Shek Tsai Leng (the author, 2026-11-17: "build
+                         # the jump"): the Shek Tsai Leng page plays cs-map-jump-gardens-stl after its start card
+                         # (game/src/mapjump.js, a draft drawn on the key map). It starts as the player walks into the gate's
+                         # opening, a metre before the gate's line
+      if: ch-ecologist.walk_done
+      at: { E: 828252.9, N: 840382.7, radius_m: 4.6, toast: "The way out is the gate, at the north end of the drive" }
+      to: sc-stl-present
+      page: sc-stl-present-lit
+      jump: gardens-stl
+      set: [game.left_gardens]   # GUIDE (missions, 2026-11-27): set as the player leaves and carried to the next page, so the
+                                 # mission list can tick "Leave by the gate" (story/missions.yaml ms-gardens-gate); it was never set
+    cooldown_s: 8
+
+haze:
+  near_m: 35
+  far_m: 160
+
+surfaces:
+  default: paving
+  by_mesh:
+    - { match: "lawn|terrain|grass", surface: grass }
+    - { match: "FloorInt|Vinyl|Tiles", surface: terrazzo }
+    - { match: "Wood|planks", surface: wood }
+
+groundcover:              # game/src/groundcover.js: the gardens as a messy wild garden (the author, 2026-11-15: "thicker lawn grass,
+                          # not just short"; IMG_5512, 5513, 5516, 5517, 5519). Analogue: botaniq stand-ins, drifts a drawing choice
+  set: game/assets/groundcover/gc-wild-present/   # local only (gitignored): tools/blender/groundcover_cards.py --set gc-wild-present
+  grows_on: '^bk_forecourt_paving|^bk_lawn_grass' # the lawn is baked into one mesh with the paths:
+  grows_green: 1.08       # so grow only where the baked ground is green (not gravel, brick, or the lawn's brown leaf patches)
+  creep: { cells: 0, share: 0.6, max_dy_m: 0.06 }   # the grass creeps up to 1 cell (10 cm; was 3, 30 cm: the author, 2026-11-27, "cut creep to 10cm": on paths under 1 m wide it reached the middle) over level paving and gravel, on half the
+                          # cells, so path edges are ragged, not cut (2026-11-18, the author: the gravel 'doesnt seem realistic')
+  brush: { long: brush_blade, wedelia: brush_leaf }   # the sound of walking through it (the author, 2026-11-28: "grass keep round 1 ...
+                          # apply"; test_scene.js brushAt, sound.js): thin blades in the unmown grass (zones.long), broad soft leaves
+                          # on the wedelia mat (zones.wedelia), one soft sound a stride. Not on mown grass. Generated, analogue. ?brush=0 leaves it out
+  radius_m: 22
+  spacing_m: 0.17
+  tint: [0.62, 0.64, 0.52]
+  shade_power: 1.0
+  shade_floor: 0.10       # (2026-11-24) the least light a clump keeps in the baked shade: the sky still lights the ground under a canopy (as 1982's 0.25)
+                          # 2026-11-30 (the author: "the grass is still floating in the east side pathway"): 0.2 -> 0.10. Along the Bungalow's east
+                          # wall (in its own shade at 16:00) the baked ground is darker than 0.2 of open sun, so the clumps stood brighter than the
+                          # ground under them and read as pasted on, not grown; at 0.10 they sit in its shade (0.06 hid them). Not a height fault:
+                          # their feet are on the ground. Compare: scratchpad shots eastpath_cmp; check views east_wall_a/b. note_by: claude
+  zones:                  # long (unmown) and short (mown) grass, EPSG:2326 (the author, 2026-11-15: "compare where long and short grasses are")
+    soft_m: 0.6           # (2026-11-24: was 1.5; beds and the mown path keep an edge, IMG_5497, MVI_5503 0:57)
+    long:
+      # >>> garden zones: long (written by tools/garden_zones.py from tools/blender/garden_present.json; edit there)
+      - { line: [[828258.44, 840379.64], [828277.1, 840370.4]], width_m: 2.2 }   # ne_corner/hedge_foot: rough growth under the hedge (MVI_5503 0:15-0:48)
+      - { circle: [828271, 840355.3, 1.1] }   # ne_corner/pond_sedge_sw: sedges and long grass at the pond's south-west corner (IMG_5541 lower right)
+      # <<< garden zones: long
+      - { polygon: [[828258.5, 840320.6], [828264.5, 840321.3], [828269.0, 840322.9], [828272.6, 840325.4], [828277.3, 840326.6], [828277.9, 840311.2], [828257.4, 840311.9]] }   # the SE corner behind the Bungalow (the fung shui wood, FSW): the author's 'unmown grass', IMG_5517
+      - { line: [[828278.0, 840340.0], [828278.0, 840311.0]], width_m: 2.4 }   # along the east fence (IMG_5519: dense growth on the white fence)
+      - { polygon: [[828250.5, 840320.2], [828253.6, 840320.2], [828253.6, 840321.6], [828250.5, 840321.6]] }   # the bank west of the granite steps, between the farm path (N edge ~840320.1) and the winding path (S edge ~840321.65)
+      - { polygon: [[828255.5, 840320.2], [828258.5, 840320.2], [828258.5, 840321.6], [828255.5, 840321.6]] }   # and east of them (IMG_5516: rough grass either side). 2026-11-29 (game check: long grass stood across both gravel paths and the steps): was { circle: [828254.55, 840321.0, 2.2] }, which took in both paths. note_by: claude
+      - { circle: [828249.5, 840324.6, 2.2] }   # LandsD aerial: pale unmown patches (make_scene_lhtwc_present VEG_TUFTS)
+      - { circle: [828237.0, 840314.5, 2.7] }
+      - { circle: [828262.5, 840380.5, 2.0] }
+    # 2026-11-24 (garden pass): the paddy / pond corner's zones are no longer circles drawn here but beds, paths and banks traced
+    # from the photos in tools/blender/garden_present.json (the marked blocks below); the eight circles they replace are in git
+    wedelia:              # the front's low leafy mat with yellow daisies (Sphagneticola; IMG_5497, IMG_5552, MVI_5503 0:54): round the paddy
+      # >>> garden zones: wedelia (written by tools/garden_zones.py from tools/blender/garden_present.json; edit there)
+      - { polygon: [[828256.55, 840379.5], [828258.5, 840378.5], [828259.7, 840376.6], [828259, 840374.6], [828259.4, 840372.2], [828260.9, 840370.9], [828262, 840368.6], [828260.6, 840367.3], [828257.6, 840366.7], [828255.3, 840367.4], [828255.6, 840371], [828256.1, 840375.2]] }   # ne_corner/front_bed: the wedelia bed between the drive and the ring, round the big tree's foot (IMG_5497 foreground and right; the rounded bed at the left of IMG_5550)
+      - { polygon: [[828268.3, 840371.9], [828270.6, 840373.2], [828275.9, 840370.4], [828276.6, 840366], [828275.3, 840363.4], [828273.4, 840365.6], [828270.6, 840367.3], [828268.5, 840368.2]] }   # ne_corner/east_bed: wedelia with its yellow heads round the heron sculptures, to the fence (MVI_5503 0:53-1:00)
+      - { polygon: [[828266.5, 840365.5], [828269.6, 840364.6], [828271.9, 840363.3], [828273.2, 840361.6], [828270.8, 840361.4], [828268.6, 840362.3], [828266.2, 840363.4]] }   # ne_corner/path_south: the knee-high mat right of the grass path (MVI_5503 1:00-1:07)
+      - { polygon: [[828270.3, 840356.6], [828269.6, 840355], [828271.2, 840353.9], [828274.5, 840353.9], [828276.7, 840355.2], [828276.9, 840360.9], [828275.4, 840361.9], [828276.1, 840358.2], [828275.2, 840355.6], [828272.6, 840354.9]] }   # ne_corner/pond_south_east: wedelia up to the boulders on the pond's south and east banks (IMG_5541 right, MVI_5503 2:50); the north-west bank is mown lawn (IMG_5541 left)
+      - { circle: [828265.5, 840323.5, 1.7] }   # se_lawn/tree_foot_bench: a wedelia bed round the foot of the leaning tree behind the bench (IMG_5513); drawn round the tree placed there earlier from IMG_5507/5517 (+-2 m)
+      - { circle: [828265.5, 840318.5, 1.4] }   # se_lawn/tree_foot_mid: the second round bed on the lawn (IMG_5513, IMG_5517)
+      # <<< garden zones: wedelia
+                          # ring and on the drifts traced in make_scene_lhtwc_present VEG_WEDELIA (radii x 1.6); the lawns by the drive stay mown (IMG_5540)
+      - { circle: [828245.5, 840369.5, 2.6] }
+      - { circle: [828246.6, 840373.6, 1.6] }
+    short:
+      # >>> garden zones: short (written by tools/garden_zones.py from tools/blender/garden_present.json; edit there)
+      - { line: [[828263.2, 840367.4], [828266, 840366.7], [828268.6, 840366], [828271.2, 840365], [828273.2, 840363.5], [828274.25, 840362], [828274.35, 840360.9]], width_m: 1.2 }   # ne_corner/grass_path: as wedelia_cut
+      - { polygon: [[828266.5, 840362.8], [828270, 840361.6], [828270.2, 840358], [828268.9, 840356.2], [828266, 840358.9]] }   # ne_corner/pond_lawn_nw: mown lawn on the pond's north-west side (IMG_5541 left)
+      # <<< garden zones: short
+      - { circle: [828270.5, 840326.5, 4.0] }   # mown round the lychee and its bench (IMG_5519)
+      - { polygon: [[828253.4, 840319.9], [828255.7, 840319.9], [828255.7, 840322.4], [828253.4, 840322.4]] }   # the granite steps' footprint (STEPS_FOOT + 0.3 m): long grass hid the risers (the author, 2026-11-29)
+      - { circle: [828249.6, 840330.7, 1.3] }   # worn short under the benches (make_scene_lhtwc_present: present_bench_0..3)
+      - { circle: [828242.4, 840331.9, 1.3] }
+      - { circle: [828265.0, 840324.5, 1.3] }
+      - { circle: [828272.0, 840345.0, 1.3] }
+    wedelia_cut:
+      # >>> garden zones: wedelia_cut (written by tools/garden_zones.py from tools/blender/garden_present.json; edit there)
+      - { line: [[828263.2, 840367.4], [828266, 840366.7], [828268.6, 840366], [828271.2, 840365], [828273.2, 840363.5], [828274.25, 840362], [828274.35, 840360.9]], width_m: 1 }   # ne_corner/grass_path: the mown grass path from the ring past the heron sculptures to the slabs (MVI_5503 0:57-1:09)
+      # <<< garden zones: wedelia_cut
+    leaves:
+      # >>> garden zones: leaves (written by tools/garden_zones.py from tools/blender/garden_present.json; edit there)
+      - { circle: [828261.2, 840363.9, 4.4] }   # ne_corner/under_bauhinia: fallen leaves lie through the grass under the trees (IMG_5512, taken on the lawn); under the Bauhinia's crown
+      - { circle: [828259.2, 840369.4, 3.4] }   # ne_corner/under_big_trees: under the two big trees (the wedelia bed itself is left clear)
+      - { circle: [828272.8, 840366.2, 2.8] }   # ne_corner/under_east_trees: under the two slim trees
+      - { circle: [828270.5, 840326.3, 4.6] }   # se_lawn/under_lychee: fallen leaves on the mown grass under the lychee (IMG_5519)
+      # <<< garden zones: leaves
+  mix:                    # height = scale x the model's own (carpet 0.87 m, crab 0.83, strands 0.17 x 2.4 wide, poa 0.37, clover 0.07,
+                          # deadnettle 0.52, mugwort 1.07, wedelia_heads 0.27); zone: long / short / wedelia / (none) anywhere
+    - { id: carpet, zone: short, weight: 1.0, cover: 1, scale: [0.15, 0.25], top_from_deg: 28 }
+    - { id: clover, zone: short, weight: 0.4, cover: 0.35, patch_m: 2, scale: [1.0, 1.6], top_from_deg: 28 }
+    - { id: crab, weight: 0.6, cover: 0.8, patch_m: 3, scale: [0.22, 0.36], top_from_deg: 28 }
+    - { id: carpet, zone: long, weight: 0.8, cover: 1, scale: [0.45, 0.70], top_from_deg: 28 }
+    - { id: poa, zone: long, weight: 0.9, cover: 0.8, patch_m: 3, scale: [1.10, 1.70], top_from_deg: 28 }
+    - { id: strands, zone: long, weight: 0.6, cover: 0.7, patch_m: 4, scale: [1.0, 1.6], top_from_deg: 28 }
+    - { id: deadnettle, zone: long, weight: 0.5, cover: 0.45, patch_m: 3, scale: [0.70, 1.10], top_from_deg: 28 }
+    - { id: mugwort, zone: long, weight: 0.3, cover: 0.35, patch_m: 4, scale: [0.50, 0.85], top_from_deg: 28 }
+    # the wedelia mat (2026-11-24, garden pass): its own creeping leaves as a canopy of flat cards ~14 cm up (the 'wedelia' card,
+    # bindweed stand-in), short leafy stems under them for the mat's depth (they were the whole mat, 23-36 cm tall, and read
+    # dark and coarse beside IMG_5497 and IMG_5552), yellow heads here and there
+    # 2026-11-29 (the author: "reduce the wedelia leaf mat ... probably because of the slope they are not grounded"): the flat leaf cards smaller and fewer
+    - { id: wedelia, zone: wedelia, weight: 0.55, cover: 0.8, scale: [0.55, 0.85], top_from_deg: 0, bright: 1.25 }
+    - { id: deadnettle, zone: wedelia, weight: 0.45, cover: 1, scale: [0.30, 0.45], top_from_deg: 28, bright: 1.15 }
+    - { id: wedelia_heads, zone: wedelia, weight: 0.22, cover: 0.6, patch_m: 1.5, scale: [0.45, 0.70], top_from_deg: 28, bright: 1.4 }   # its yellow heads (Taraxacum stand-in)
+    # fallen leaves under the crowns (2026-11-24; zones.leaves, IMG_5512): flat clumps among the grass, in drifts
+    - { id: litter, zone: leaves, weight: 0.2, cover: 0.5, patch_m: 2.5, scale: [0.55, 0.9], top_from_deg: 0, bright: 0.6 }
+
+atmosphere:
+  # open-air but roofed (the author, 2026-11-16): the walkway and the Main Block's verandahs keep the outdoor exposure
+  # (plan rectangles, HIA frame; as sc-lhtwc-1982-lit)
+  outdoor_cover: [[19.6, 26.0, -7.3, -4.9], [-1.0, 20.6, -15.0, -12.25], [-1.0, 1.70, -12.3, -4.9], [17.58, 20.6, -12.3, -4.9],
+                  [19.66, 20.9, -15.0, 0.9], [-1.0, 0.0, -15.0, 0.9], [-1.0, 20.9, 0.0, 0.9]]   # + the eaves outside the walls (E, W, N)
+  fog: { off: true, near_m: 60, far_m: 400 }
+  # the heroes' own floor, as Shek Tsai Leng's (game/src/atmosphere.js hero_light_floor): the tree on the backyard's east side, south of the
+  # Bungalow, read black (the author, 2026-11-29: "black tree"). Each hero part keeps at least its texture's colour at this light. Analogue. ?leaffloor=0 to compare
+  # the hero LEAVES' floor (atmosphere.js heroLeafFloor; default 0.12 of the tree's sunlit leaves): 2026-11-29 overnight (the author:
+  # trees "as close to the blender render as possible"; note_by: claude): at 0.12 the front yard's big hero crowns read flat and pale
+  # (contrast p90/p10 1.6 against the Cycles twin's 8.3, ~10 deg yellower); with no floor they match it (contrast 7.8-11.9, hue
+  # 73-80 against 73). work/checks/2026-11-29/tree_grade_lhtc/. The trunks' own floor (hero_light_floor, below) is unchanged
+  hero_leaf_floor: 0.04
+  hero_light_floor_leaf: 0   # the trunks' floor below no longer lifts the leaves (it held the crowns flat); trunks, stems, pots keep it
+  hero_light_floor: 0.004   # 0.0025 left the lychee's trunk black, 0.006 made it bright green (2026-11-29 checks); 0.004 not yet looked at. The real fix is its bake
+  # 2026-11-30 (the author: the herb spiral's plants and the courtyard's small tree come out dark): a floor per plant, in place of the
+  # two above (game/src/atmosphere.js hero_floor_by). These heroes stand wholly in shade: the vertex bake put the herb spiral's leaves
+  # at a median 0.0003-0.003, the courtyard tree's 0.0008, tree_0089's and the backyard shrub's 0.0001 (sunlit crowns: 0.004-0.007).
+  # Matched by eye to the Cycles render of the same views (work/checks/2026-11-30/present_fixes, before/; game shots in the session's
+  # notes): 0.004 for the small plants and the courtyard tree, 0.002 for the two big crowns (0.004 flattened them). Analogue lift; runtime
+  # patch heroes-light-floor. note_by: claude
+  hero_floor_by:
+    - { match: herb_spiral_plant, leaf: 0.004, trunk: 0.004 }
+    - { match: tree_gap_slim, leaf: 0.004 }
+    - { match: tree_0089, leaf: 0.002 }
+    - { match: veg_back_lawn_mid, leaf: 0.002, trunk: 0.002 }
+  # the ground's detail near the eye, as Shek Tsai Leng's (2026-11-29, the author: the road, pavement and drive outside the gate "so crisp
+  # and fake": "use the same workflows we have done in other sessions"): game/src/atmosphere.js ground_detail, the CC0 concrete tile's
+  # fine structure (luminance only, the bake's colour stays) and its normal tilting the baked sun, full to near_m, gone by far_m.
+  # x_alb_bk_site = the baked road, pavement, apron and drive. Analogue. ?detail=0 to compare
+  # 2026-11-29 (investigated, note_by: claude): OFF. x_alb_bk_site is the LandsD neighbours' buildings, not the road: the road, apron,
+  # verge, drive AND the lawn's ground all bake into bk_forecourt_paving (prompt_f_bake.py present grouping), so no material name picks
+  # the road alone. After the bake: a world box per set (game code) on x_alb_bk_forecourt_paving, then tune against the new road materials
+  ground_detail:
+    off: true
+    near_m: 1.5
+    far_m: 18
+    sets:
+      - { match: x_alb_bk_site, detail: game/assets/textures/stl_detail/concrete_detail.webp, normal: game/assets/textures/stl_detail/concrete_nor_gl.webp, tile_m: 2.0, amp: 0.6, relief: 0.6 }
+  # DETAIL NORMALS (2026-12-04, as Shek Tsai Leng's; the author: "lets start with this for the desktop"; note_by: claude): millimetre
+  # relief per material family on the baked surfaces (the welfare centre's render, its quarry tile and roof pans, the plant
+  # building's steel, the road and apron's concrete: the family map picks them out of bk_forecourt_paving, where the lawn is
+  # too). game/src/detailnormals.js; families from detail_fam/ beside the glb (tools/blender/detail_family_map.py on
+  # sc-lhtwc-present-baked.blend, 30 Nov); layers game/assets/textures/detail/ (CC0). The 16:00 sun is higher than STL's.
+  # Desktop only (not on ?xr). Analogue. ?dn=0 (or ?detail=0) to compare; ?dn=fam colours the families
+  detail_normals:
+    near_m: 2.5
+    far_m: 12
+    pix_m: [0.004, 0.011]
+    bias: 0.4
+    sky: 0.5
+    families:
+      sheet:    { tile_m: 1.25, normal: 1.4, albedo: 0.3, rough: 0.5 }
+      render:   { tile_m: 2.0,  normal: 1.3, albedo: 0.25, rough: 0.3 }
+      steel:    { tile_m: 1.0,  normal: 2.2, albedo: 0.8, rough: 0.5 }
+      timber:   { tile_m: 0.5,  normal: 0.5, albedo: 0.3, rough: 0.3 }
+      concrete: { tile_m: 2.0,  normal: 0.8, albedo: 0.25, rough: 0.3 }
+      tile:     { tile_m: 1.0,  normal: 4.0, albedo: 0.0, rough: 0.2 }
+      rust:     { tile_m: [1.412, 1.91], normal: 0.45, albedo: 0.6, rough: 0.5 }   # rusted sheet and steel: the author's own photo WS03 (its streaks run down from the top)
+  dust: { off: true }
+  rays: { strength: 0 }
+  backdrop: { radius_m: 140, haze_extra: 0.0 }
+  bloom: { strength: 0.18, radius: 0.5, threshold: 0.95 }
+  grade: { contrast: 1.06, saturation: 1.04, warmth: 0.025, warmth_in: 0.02, lift: 0.015, gamma: 1.0, gain: 1.0, vignette: 0.12, grain: 0.0, greens: 0.12, blues: 0.15 }   # 2026-11-16 (the review): greens +12 %, blues -15 %, contrast 1.06 + lift, warm highlights; keep in step with sc-lhtwc-1982-lit eras.present
+  exposure_ev: { out: 0.4, in: 1.2 }
+  # the eye adapts in the shade (the author, 2026-11-24: "lift the dark south garden"). At 16:00 the sun is in the west behind the
+  # west boundary's 12-18 m trees, so the south garden is in real shade; at the forecourt's exposure it read near-black. The
+  # exposure meter (atmosphere.js MeterPass) reads what the frame shows: ref_out = the sunlit forecourt and pond (measured log2
+  # luminance -4.1 to -4.5: no change there), ref_in = under the lychee and on the south-east lawn (-6.8), where the exposure rises
+  # by weight x (ev_in - out) = +1.3 stops of the 2.5 they are darker: shade stays shade. ?meter=0 to compare. Analogue (a
+  # drawing choice, as all the light). Not mirrored in sc-lhtwc-1982-lit eras.present: that is the unbaked preview, other brightnesses
+  exposure_meter: { ref_out: -4.3, ref_in: -6.8, ev_in: 1.9, weight: 0.85, every: 6 }
+  adapt_s: 0.9
+  characters: { sun: 1.0, sky: 1.0, indoor_sky: 0.07, indoor_sun: 0.0, room_probe: 0 }   # room_probe (gfx pass 2026-11-20): 0 here, the present has no interior (the pond probe would light people outdoors)
+  # the lawn's ground (2026-11-24, the author's screenshots: black blotches under the grass): the author's IMG_5512 drawn at its own
+  # sharpness by world position instead of the bake's low-resolution copy of it (atmosphere.js ground_photo; match: the lawn's
+  # material slots, roughness 0.92, no specular part). floor: the least its dark gaps go. ?gphoto=0 to compare
+  ground_photo: { match: '~r0.92_m0.00_f0.016', texture: present_lawn_IMG_5512.jpg, tile_m: 1.1, tile2_m: 1.37, saturation: 1.35, value: 0.62, floor: 0.012 }
+  # the ground outside the fences (LandsD's terrain with its aerial photo, in the neighbours' tree shade): a floor under the shade, as
+  # 1982's (a dim soil tone the darkest texels rise to; the lit ground is untouched)
+  terrain: { lift: 0.018, lift_tint: [0.30, 0.31, 0.19] }   # (0.05 in a soil tone read as flat pale earth, and showed slivers of terrain at the Bungalow's foot)
+  # the shaded ground outside the east and south fences (2026-11-24, the author: "should we add that ground that is outside fence since
+  # we can see it"): leaf litter on earth from the author's own photograph (Ma On Shan Country Trail, IMG_3913: another place, so a
+  # stand-in: tier analogue) in place of the aerial photo's blurred treetops, where the baked ground is dark; ~6 MB. ?glitter=0
+  ground_litter: { texture: present_ground_litter_IMG_3913.jpg, tile_m: 1.5, below: [0.03, 0.09], floor: 0.010, saturation: 0.0, tint: [0.93, 0.9, 0.72], mean: 0.15,
+                   rects: [[276.5, 1056, 298, 1116], [222, 1117, 286, 1142]] }
+  impostor_clip: { bq_Tree_Olea-europaea_A_summer: 0.42 }   # the banyan's added crown (Olea A, its only use) without its own trunk: it stood 0.9 m from the real one in a paler bark and read as a second tree (the author, 2026-11-18)
+  # the gravel (2026-11-20, the author: "do the gravel/rocks in present still seem flat?"): relief x1.5 and a cavity term, so
+  # the gaps between the pebbles darken in shade too (by: a part of the material's name)
+  # and depth (2026-11-26, the author: "make the gravel more realistic as if actual pebbles with depth and surface"): pom marches
+  # the view into the pebble texture's own height map (Poly Haven ganges_river_pebbles, CC0), so the stones stand up, hide what
+  # is behind them and shadow each other in the sun; within near_m-far_m of the eye. ?pom=0 to compare. No measured frame cost
+  # The paths' own pebbles (same day): drawn after W20 and IMG_5516 (one kind of stone, flat dark slate-grey, 3-5 cm, close
+  # laid; tools/make_pebble_textures_present.py) and swapped in at runtime (albedo, normal) until the next export carries them;
+  # the pond's band keeps its Poly Haven bed and height (first entry: by takes the first name part that matches)
+  # present_gravel_bed (2026-11-26, the author: the drains "were correct previously", MVI_5511): the beds by the drains and
+  # under the courtyard tree keep the graded river pebbles and the relief they had before the drawn pebbles, no parallax
+  # swap (make_scene_lhtwc_present GRAVEL_BEDS); takes effect with the next present export
+  relief: { strength: 1.0, macro: 0.12, by: { present_gravel_pond: { strength: 1.5, cavity: 3.0, pom: { texture: present_gravel_height.jpg, depth_uv: 0.0185, steps: 18, near_m: 4, far_m: 16, ao: 0.45 } }, present_gravel_bed: { strength: 1.5, cavity: 3.0 }, present_gravel: { strength: 1.4, cavity: 2.8, pom: { texture: present_pebbles_height.jpg, albedo: present_pebbles_albedo.jpg, normal: present_pebbles_normal.jpg, depth_uv: 0.0185, steps: 20, near_m: 5, far_m: 18, ao: 0.4 } }, present_farm_soil: { strength: 1.6, cavity: 2.2 } } }   # farm_soil (2026-11-26, the author: the beds' soil 'like we've done for the hardscape'): its clods and furrows read in the low sun and in shade   # (2026-11-18, the author: the gravel and farm beds 'dont seem realistic') the shipped normal
+                                           # maps (pebbles, brick, bed soil and boards) tilt the sun's baked light per pixel; macro: a slow
+                                           # +-12 % variation over the ground that breaks the texture's repeat (game/src/atmosphere.js)
+  # 2026-11-24 (garden pass): the rice (the leafy Phalaris model) rendered a dark blue-green: lifted to the paddy's yellow-green
+  # (IMG_5550); the coffee's cards rendered ~4x as bright as every other shrub with white leaf edges (the 'variegated shrubs' that
+  # glowed; coffee is a dark glossy green, IMG_5505): brought down to the other shrubs' level
+  impostor_tint: { bq_Grass_Cenchrus-purpureus: [0.45, 0.56, 0.42], bq_Grass_Phalaris-arundinacea: [1.45, 1.55, 1.0], bq_Plant_Coffea-arabica: [0.26, 0.28, 0.24] }   # the maize stand-in rendered pale straw beside the other crops
+                                           # (its card ~3x as bright as the peppers'; 2026-11-18): darker, less yellow
+  # the plants' cards take the baked shade of the ground beside them, 0.8 m toward the sun (the author, 2026-11-19: the
+  # variegated shrubs under the walnut glowed; game/src/atmosphere.js setImpostorShade). Not trees. ?impshade=0 to compare
+  # each card's light from its own place, as Shek Tsai Leng's (2026-11-30, the author: "you sure we dont need the same tree colour
+  # application the shek tsai leng build uses?"; the banana by the back fence too bright; note_by: claude): tools/blender/card_place_light.py
+  # on the 29 Nov bake's own -lit file (--impostors work/blender/prompt_f/sc-lhtwc-present/impostors/impostors.json --skip-colls
+  # Interior_1982,present_interior --expect-bq 1384 --expect-cards 996 --split: 1,369 plants measured). Fitted against Cycles
+  # (tools/blender/card_light_check.py, 16 plants in place vs alone, work/checks/2026-11-30/card_light_present/check.json): without
+  # it the gardens' cards were 3.28x too bright on average; t 0.5 fits best (mean error 0.093); floor 0.03 for the climbers pressed on
+  # the back fence's mesh, which the rays count as solid. A card it lights takes no impostor_shade below. Re-run the tool after each
+  # bake (the file is the bake's). Analogue. ?cardlight=0 compares
+  card_light: { file: game/assets/scenes/sc-lhtwc-present/card_light.json, t: 0.5, floor: 0.03 }
+  impostor_shade: { off_m: 0.8, floor: 0.2, res_m: 0.2 }   # (2026-11-21: 'heroes' removed: the two-pass hero bake now holds the plants' shade; the runtime stopgap would shade them twice)   # heroes (gfx pass 2026-11-20): the hero plants and rocks baked without the trees over them take the same shade (atmosphere.js heroShade) until a heroes-only re-bake
+  # the eco pond's water (2026-11-19): its bake was black (the light times its own 0.02 albedo), so the game's water
+  # material draws it (export key ~water): dark still water (make_scene_lhtwc_present.water_mat's 0.02-0.025 base, W06-W08),
+  # under the walnut's canopy: a fifth of the sky in its reflection (analogue). ?water= not provided; edit here
+  water: { deep: [0.018, 0.024, 0.014], sky: 0.2, probe: eco_pond, rough: 0.18,
+           # the floating fern (2026-11-24, garden pass): the author's IMG_5541 as a tile ~0.9 m across, over most of the water west of
+           # the stepping slabs with open gaps, none east of them (clear: scene metres x0, z0, x1, z1; IMG_5541, MVI_5503 1:11)
+           cover: { texture: present_pond_fern.webp, tile_m: 0.92, amount: 0.64, patch_m: 1.5, edge: 0.07, gain: 0.24, shade: 0.5, clear: [274.5, 1060, 278, 1082] } }   # probe: the pond reflects its own probe (gfx pass 2026-11-20); rough 0.18 calms the sky gaps
+  # the paddy ring (2026-11-20, the author: "the original with mud was better, i just wanted a little bit more water puddles
+  # like the reference image. now it reads as water"): its export has one gloss (0.05) and a pale albedo for the whole ring.
+  # Drawn here instead: wet mud (mud_mat's colour, linear) with puddles where a world-space noise is below `level` (0.47:
+  # about a third of the ring; higher = more water), `scale_m` their size; only the puddles glossy. No bake. ?-less: edit here
+  puddles: { match: 'bk_forecourt_paving~r0.05', mud: [0.12, 0.095, 0.062], level: 0.47, edge: 0.025, scale_m: 1.2, wet_dark: 0.4, rough_mud: 0.7, rough_water: 0.06 }
+  # the pond's boulders (botaniq sandstone photoscans, orange) regraded grey (the author, 2026-11-19: "grey like the reference
+  # image ... match the river stone and stepping stones"): albedo luma 0.16, between the slabs' slate (0.115) and the bank's
+  # pebbles (0.26, measured from their textures), the pebbles' slight warmth, a tenth of the photoscan's own colour kept
+  # the Bungalow courtyard's soy vats (2026-12-10, the author: "present gardens soy vats read black in the courtyard of the
+  # bungalow"): the jars' glaze (x_alb_bk_dress~r0.30, Shek Tsai Leng's jar_glaze) and the lids' coat draw near black under
+  # the walkway roof, though the baked light on them matches the quarry floor's (~0.40 against 0.44). The jars x2.5, the lids
+  # x1.5, inside the courtyard only (atmosphere.js surfaceLiftRule; runtime patch lhtc-present-vats-lift; the source fix is
+  # kit_present.py _court_glaze). ?slift=0 to compare. note_by: claude
+  surface_lift:
+    - { match: 'bk_dress~r0.30_m0.00_f0.044', box: [261.5, 1092.2, 264.8, 1094.1], gain: 2.5 }
+    - { match: 'srp_vat_lid_coat', box: [261.5, 1092.2, 264.8, 1094.1], gain: 1.5 }
+  hero_grade:
+    - { match: pond_rock, luma: 0.11, tint: [1.03, 1.0, 0.955], keep: 0.1, min_luma: 0.11, shade_pow: 0.66 }   # min_luma/shade_pow (2026-11-21): the baked canopy shade left the rocks black; compressed below 0.11, tuned to the approved shaded-grey look. 0.16 read paler than the slabs in the same light (the texture detail lifts it)
+  wind: { strength: 0.5, speed: 0.75 }   # the trees' sway at half strength, slower, as 1982 since the same day (the author, 2026-11-18: "swaying a little too much ... in present")
+  # the surfaces' reflections (game/src/atmosphere.js SPEC_GLSL, 2026-11-19): the building is shut, so only the outdoor
+  # probe, over the herringbone before the north front. ?spec=0 to compare
+  hero_shadows: select   # hero trees cast runtime shadows only where a lit receiver (people, props, walk routes) can be (test_scene selectHeroShadows, 2026-11-21)
+  probes:
+    # the eco pond's own probe (2026-11-19): the slabs' sides, seen from the bank 2 m above, reflected the outdoor probe's
+    # lower half (the red herringbone 23 m off) and read brown; here they reflect the dark water, boulders and walnut
+    rooms:
+      - { name: eco_pond, at: [273.2, 15.2, 1072.0] }
+    outdoor: { at: [250.0, 16.8, 1077.0] }
+  clouds: { size_m: 2400, cover: 0.66, soft: 0.09, dark: 0.75, thin: 0.30, detail: 0.45, wind_mps: 9, wind_deg: 45, evolve: 0.015, start_s: 0,
+            sky: { opacity: 0.0, soften_hdri: 0.15 } }
+  forest_shafts: { on: false, count: 12, intensity: 0.18, width_m: 0.34, colour: [1.0, 0.84, 0.60], range_m: [4, 50], spacing_m: 4.5, max_len_m: 26 }
+
+# tools/game_check.py's screenshots (the game-check skill): the backyard path where the slatted screen stood (the author,
+# 2026-11-17; moved in the build script, gone from here after the next bake)
+ground_skirts:            # (2026-11-24) the site ground's seams with the terrain hang an apron down in their own baked light
+  match: '^bk_(forecourt_paving|terrain_near|terrain_far|lawn_grass)'   # (test_scene addGroundSkirts): a scan found 48 slits; the
+  depth_m: 1.0                                                          # back fence's showed the pale backdrop as a white triangle
+# the buildings' plinths hang an apron down from their bottom outline (Quest r5, 2026-12-01; recording 4de02e6c 2:39): the ground
+# by the Bungalow's east wall lies 0.1-0.56 m under the plinth's foot (15.10 mPD) and at its SE corner the sky showed through
+# under it (test_scene addFootSkirts). Runtime patch p-plinth-foot (docs/runtime_patches.json), retired by
+# make_scene_lhtwc_present _plinth_foot at the next gardens bake. ?footskirts=0 to compare. note_by: claude
+foot_skirts:
+  match: '^bk_lht_shell_(3|5)$'
+  below_m: 15.16
+  depth_m: 1.0
+
+wildlife:                 # ONLY REALISTIC ANIMALS (the author, 2026-11-24: "they should only be in game if realistic, according to my professor"):
+                          # the glassy tiger and the skimmer from the author's photos; the sparrows and the rock doves are CC BY 4.0 scans
+                          # the author downloaded (tools/blender/prep_wildlife_birds.py; credits.json); the mormon stays out (no clean reference).
+                          # game/src/wildlife.js (the author, 2026-11-24: "butterflies or birds?", "use the Hong Kong and HK picture folders"):
+                          # generated creatures drawn after the author's photos, analogue; places and numbers inferred. Areas in
+                          # EPSG:2326 as the groundcover zones (marker areas: { marker, r }). They react: birds flush and come back,
+                          # butterflies and dragonflies shy off. Both drawn 1.5x life size (the author, 2026-11-27, after an A/B at 1.5 m:
+                          # at life size ~15 px across, lost in the rice; 12 cm and 9 cm spans are still real species' sizes). 1 August 16:00: butterflies, dragonflies, birds. No cicadas here:
+                          # the author's garden clips of that afternoon hold no chorus (ambience.cicadas unset; music.js)
+                          # The birds are on the Eco-Learn Institute's own "Common Birds" sheet (IMG_9002/9003, 1 Aug 2026)
+  # - { kind: butterfly, species: mormon, n: 2, height: [0.3, 1.6], avoid_area: [{ circle: [828263.85, 840372.95, 4.8] }, { circle: [828273.15, 840358.1, 3.4] }], area: [{ circle: [828263.85, 840372.95, 8.0] }, { circle: [828259.0, 840364.0, 3.2] }] }   # MVI_4704; over the wedelia daisies round the paddy
+  - { kind: butterfly, species: glassy_tiger, n: 2, scale: 1.5, height: [0.5, 2.2], avoid_area: [{ circle: [828263.85, 840372.95, 4.8] }, { circle: [828273.15, 840358.1, 3.4] }], area: [{ circle: [828263.85, 840372.95, 8.0] }, { line: [[828278.0, 840340.0], [828278.0, 840311.0]], width_m: 3 }] }   # IMG_8619; slow, gliding; also along the east fence's growth
+  - { kind: dragonfly, species: neurothemis, n: 3, scale: 1.5, perch: paddy_stems, height: [0.25, 1.1], area: { circle: [828263.85, 840372.95, 4.0] } }   # IMG_4981 (Kwu Tung, 18 Jul): over the paddy, on its stems
+  - { kind: dragonfly, species: neurothemis, n: 2, scale: 1.5, perch: pond_rocks, height: [0.2, 1.0], area: { circle: [828273.15, 840358.1, 3.2] } }     # the eco pond, on its rocks
+  # birds on the paving and the drive, where they feed in the open and are seen (v1 on the lawn: hidden in the grass cards and
+  # the canopy shade); avoid: a regex on the floor's mesh name (the paddy, paths and forecourt are one mesh, bk_forecourt_paving);
+  # avoid_cover: never inside the groundcover zones (cards); avoid_area: never on the paddy ring or the pond (r 4.8 / 3.4 m).
+  # The area: the site (bounds.present). Butterflies settle only outside their avoid_area
+  - { kind: bird, species: tree_sparrow, n: 6, flock: true, avoid_cover: true, avoid: "lawn|grass|terrain", avoid_area: [{ circle: [828263.85, 840372.95, 4.8] }, { circle: [828273.15, 840358.1, 3.4] }], area: { polygon: [[828230.6, 840398.7], [828287.1, 840368.0], [828281.9, 840314.0], [828226.6, 840316.7]] } }   # a flock that goes up together
+  - { kind: flyover, species: rock_dove, n: 5, every_s: [15, 40], party: [1, 3], height: [8, 13], length_m: 140, area: { polygon: [[828230.6, 840398.7], [828287.1, 840368.0], [828281.9, 840314.0], [828226.6, 840316.7]] } }   # gliding across high up now and then, alone or two or three together (party; the author, 2026-11-28: "more frequent, maybe more than one") (Rock Dove: on the Eco-Learn sheet, IMG_9002/9003)
+
+check_views:
+  - { name: demo_exterior, pose: "263,16.8,1079.6,1.42,0.03,55" }        # 2026-11-20: the demo's matching exterior view, the same pose in both eras (each its own light)
+  - { name: frangipani_plate_front, pose: "254.0,16.2,1070.1,-1.17,-0.03,50" }   # 2026-11-29: the plate under the crotch, seen from its face side (247 deg)
+  - { name: frangipani_plate_back, pose: "258.7,16.2,1068.0,1.97,-0.03,50" }     # and from the far side
+  - { name: insect_hotel_front, pose: "260.78,16.75,1100.40,-0.08,-0.18,55" }   # 2026-12-05: the insect hotel (look_insect_hotel, face 184.7) 2.5 m in front, eye height (note_by: claude)
+  - { name: insect_hotel_bins, pose: "260.60,16.80,1102.40,-0.08,-0.12,60" }    # and 4.5 m back, with the three bins
+  - { name: backyard_steps_close, pose: "254.6,17.2,1104.3,3.1416,-0.35,60" }   # 2026-11-29: the steps (STEPS_5516, E 828254.55 N 840321.75) from the north
+  - { name: backyard_steps_side, pose: "261.0,17.0,1106.5,2.0,-0.25,60" }
+  - { name: east_path_a, pose: "268.0,16.6,1109.0,-1.107,-0.2,60" }   # 2026-11-29: the east path beside the Bungalow (floating grass)
+  - { name: east_path_b, pose: "275.5,16.6,1112.0,0.0,-0.2,60" }
+  - { name: east_path_c, pose: "272.0,16.4,1104.5,1.57,-0.3,60" }
+  # 2026-11-30: the author's own screenshots of that day, one view each (the east_path_a-c views above are in the SE backyard,
+  # not where the floating grass was seen). note_by: claude
+  - { name: east_wall_a, pose: "275.0,16.5,1101.0,0.35,-0.45,60" }        # the grass by the east grates, Bungalow's east wall (12.34.19 AM)
+  - { name: drain_join, pose: "256.6,17.0,1099.7,0.62,-0.75,60" }         # the N-S drain meeting the E-W drain at the path's mouth (12.27)
+  - { name: gravel_join_nectar, pose: "251.9,18.2,1112.6,3.14,-0.5,60" }  # the two backyard gravel paths at the nectar triangle's tip (29 Nov 1.25.12 AM)
+  - { name: fence_pond, pose: "272.6,16.9,1080.5,-0.70,-0.1,60" }         # the east rails and chain-link by the pond (12.25)
+  - { name: fence_east_n, pose: "275.0,16.4,1091.0,-0.09,-0.05,60" }      # along the east fence, looking north
+  - { name: herb_spiral, pose: "246.2,18.5,1109.6,2.32,-0.45,55" }        # the herb spiral's hero plants (12.26)
+  - { name: courtyard_tree, pose: "258.0,16.8,1091.5,0.0,0.15,60" }       # the small tree in the court between the two buildings (12.26)
+  - { name: lychee_trunk, pose: "267.6,16.9,1100.6,-2.36,-0.1,55" }       # the lychee's bark (12.25)
+  - { name: front_trees_a, pose: "258.0,16.8,1076.0,-0.29,0.15,60" }   # 2026-11-29: the front yard's big trees (bauhinia, tall) from the forecourt: black trunks
+  - { name: front_trees_b, pose: "264.5,16.8,1072.0,0.9,0.12,60" }
+  - { name: backyard_path, pose: "266.5,16.3,1098.5,-2.36,-0.08,70" }
+  - { name: lychee_ssw, pose: "268.0,17.5,1109.0,-0.419,0.17,60" }        # 2026-11-29 bake: the lychee from SSW (kit_lychee_ssw; was black)
+  - { name: gravel_join_steps, pose: "254.5,16.9,1105.4,3.1416,-0.38,60" }   # 2026-11-29 bake: the path south's join with the winding path (gravel_rim_south)
+  - { name: drain_gap_west, pose: "255.2,17.4,1101.0,0.0,-0.45,60" }      # 2026-11-29 bake: the gap-west drain up to the north gravel (MVI_5511)
+  - { name: apron_east_corner, pose: "256.0,17.6,1051.5,0.0,-0.55,60" }   # 2026-11-29 bake: the road apron's east corner (prebake WARN: terrain within 72 mm)
+  - { name: farm_beds, pose: "240.8,17.6,1104,3.1416,-0.35,60" }        # 2026-11-18 (the author: gravel, farm beds, polytunnel 'dont seem realistic')
+  - { name: polytunnel, pose: "238,17.0,1104,2.36,-0.15,65" }
+  - { name: gravel_nectar, pose: "258.5,17.3,1113.5,1.5708,-0.30,60" }
+  - { name: ne_fence_wall, pose: "264,16.9,1064,-0.5,-0.02,70" }        # 2026-11-18: fences with relief, the neighbour's wall, the ring's rim
+  - { name: back_fence, pose: "262,16.8,1113.5,3.1416,-0.05,70" }
+  - { name: drive_gate_join, pose: "252,17.0,1060,0.3,-0.12,70" }        # the drive's edges on the lawn, the gate leaves
+  - { name: herringbone, pose: "250,17.0,1077,3.0,-0.3,70" }        # 2026-11-19 (the author: the herringbone smeared; base maps anisotropic)
+  # 2026-11-24 (garden pass): the author's photographs' own viewpoints (Canon R8, 24 mm, full frame: 53.13 deg at 3:2; positions
+  # by eye, +-1 m), so each check shows the paddy / pond corner beside its reference (work/garden_pass_2026-11-24/compare.py)
+  - { name: garden_paddy_tree_IMG_5497, pose: "255.6,16.75,1054.4,-1.92,-0.12,53.13" }
+  - { name: garden_ring_gate_IMG_5550, pose: "266.0,16.7,1061.7,0.76,-0.22,53.13" }
+  - { name: garden_pond_IMG_5541, pose: "269.3,16.8,1072.4,-1.48,-0.5,53.13" }
+  # 2026-11-25 (the gameplay review; the author: "do 1., 2., ... 4. as a look is interesting too"; the gate's ground "so poor"):
+  # what the new looks and the gate's way out turn to
+  - { name: gate_from_drive, pose: "249.85,17.0,1052.5,-0.534,-0.15,70" }        # the road outside is LandsD's 3D map surface (open: a modelled apron, next bake)
+  - { name: eco_pictures_stop_from_walkway, pose: "257.5,16.7,1088.4,2.07,-0.02,55" }   # 2026-11-30: where the player stands at her pictures stop (stop 3, E 828254.34 N 840339.79): which column hides her
+  - { name: eco_pictures_stop_from_north, pose: "255.6,16.7,1086.6,3.0,-0.02,55" }
+  - { name: eco_pictures_stop_from_east, pose: "258.6,16.7,1090.4,1.57,-0.02,55" }
+  - { name: look_long_valley_from_paddy, pose: "257.5,16.4,1055.5,-1.026,0.0,70" }   # her "just over there" (ch-ecologist line 001's camera cue)
+  - { name: look_over_wall_valais, pose: "272.5,16.6,1064.0,-1.309,0.04,70" }        # read look_east_wall
+  - { name: look_towers_from_drive, pose: "250.5,16.9,1055.5,0.14,0.14,70" }         # read look_gate_towers
+  - { name: garage_from_north, pose: "272.7,17.0,1080.0,3.1416,-0.05,70" }           # read hs_garage_present
+  - { name: garden_forecourt_IMG_5540, pose: "250.0,16.9,1080.0,0.07,0.05,53.13" }
+  - { name: garden_ring_edge_close, pose: "266.9,16.3,1061.2,0.8,-0.9,53.13" }
+
+# the gallery pictures, large over the text box (2026-11-20, the author: not full screen, like the nature plate but larger;
+# game/src/textbox.js _setImage): the read on a framed picture's
+# plaque_gallery_NN marker opens the picture its frame shows in the scene (prompt_f_bake.gallery_image: the author's
+# recreations for frames P01, P04, P08, P10, P14, media/manifest.json still_gallery_*_recreation, shipped online), with the
+# read's own title and lines. The caption cards (02, 03, 05, 07, 09, 12, 13) have no read of their own since 2026-11-28 (the
+# author: one click per picture; the picture's read gives the card's page), so nothing here points at the local-only HKU-panel card photos.
+photos:
+  plaque_gallery_01: [{ src: media/stills/still_gallery_P01_recreation.jpg, credit: "Recreation by the author, after a photograph displayed on the verandah (original: University of Hong Kong Libraries or unconfirmed)" }]
+  plaque_gallery_04: [{ src: media/stills/still_gallery_P04_recreation.jpg, credit: "Recreation by the author, after a photograph displayed on the verandah (original: University of Hong Kong Libraries or unconfirmed)" }]
+  plaque_gallery_08: [{ src: media/stills/still_gallery_P08_recreation.jpg, credit: "Recreation by the author, after a photograph displayed on the verandah (original: University of Hong Kong Libraries or unconfirmed)" }]
+  plaque_gallery_10: [{ src: media/stills/still_gallery_P10_recreation.jpg, credit: "Recreation by the author, after a photograph displayed on the verandah (original: University of Hong Kong Libraries or unconfirmed)" }]
+  plaque_gallery_11: [{ src: media/stills/still_gallery_P11_recreation.jpg, credit: "Recreation by the author, after a photograph displayed on the verandah (original: University of Hong Kong Libraries or unconfirmed)" }]   # the school (read since 2026-11-25)
+  plaque_gallery_14: [{ src: media/stills/still_gallery_P14_recreation.jpg, credit: "Recreation by the author, after a photograph displayed on the verandah (original: University of Hong Kong Libraries or unconfirmed)" }]
+  plaque_gallery_17: [{ src: media/stills/still_gallery_tungying_recreation.jpg, credit: "Recreation by the author, after a photograph displayed on the verandah (original: University of Hong Kong Libraries or unconfirmed)" }]   # Tung Ying Hok Po (read since 2026-11-28)
+
+# (the soy sauce pair P10 + card P09 hang in the courtyard from the 27 Nov bake: the page-drawn frames and cut_boxes were retired 2026-11-29)
+
+# markers the page moves until the next present export carries them (test_scene.js markers_move; runtime patch eco-pictures-stop):
+# the ecologist's pictures stop (path_ecologist_011, her stop 3 under the walkway) 0.7 m south, out of the shadow of the pier at
+# E 828256 / N 840340.4 (the author, 2026-11-30: "one of the columns blocks you from seeing her properly" at the signs). Line of
+# sight on the game's own collision (headless, __test.rayAt, eye 1.6 m): from the open floor 2-5 m east of her, clear for 113 of
+# 143 places before, 127 of 143 after; the same place still faces the pictures on the wall 1.3 m west (plaque_gallery_07/08).
+# Source: make_scene_lhtwc_present.py ECO_WALK, (828254.30, 840339.10), was (828254.34, 840339.79)
+markers_move:
+  path_ecologist_011: { E: 828254.30, N: 840339.10, why: "out of the pier's shadow (2026-11-30)" }
+
+# markers the page adds until the next present export carries them (test_scene.js markers_add; the model's own wins, then delete
+# the line). EPSG:2326, z in mPD (a look target at its own height), face = compass bearing it looks along.
+# look_insect_hotel (the author, 2026-12-04: "a new marker on the insect box we can click: Look"; reads look_insect_hotel): 0.35 m
+# out from the hotel's origin along its face normal (-0.082, -0.997), at the middle of its compartments (16.10 mPD; feet 15.38-15.42),
+# read off a copy of work/blender/sc-lhtwc-present.blend (present_insect_hotel, 2026-12-04 23:46 save). The scene file's empty:
+# tools/blender/lhtwc_present_marker_insect_hotel_2026_12_04.py (same place, computed from the object). note_by: claude
+markers_add:
+  look_insect_hotel: { E: 828260.98, N: 840332.09, z: 16.10, face: 184.7, note: "the insect hotel's face, by the three bins (reads look_insect_hotel)" }

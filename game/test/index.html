@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwu Tung North (test build)</title>
+<link rel="stylesheet" href="../src/ui.css?v=20261210r38">
+<!-- ---- PUZZLE (2026-11-27) ---- "Whose land?", the matching page in the notebook (game/src/puzzle.js) -->
+<link rel="stylesheet" href="../src/puzzle.css?v=20261128a">
+<!-- ---- CUES (in-world guidance, 2026-11-28) ---- the step said large, the heading strip, the turn box (game/src/guidecue.js; an experiment) -->
+<link rel="stylesheet" href="../src/guidecue.css?v=20261128a">
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0b09; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  #stage canvas:active { cursor: grabbing; }
+  #help {
+    position: absolute; left: 16px; bottom: 16px; z-index: 10; max-width: 300px;
+    font: 12.5px/1.55 'Noto Sans TC', 'PingFang HK', sans-serif; color: #f2ede4;
+    background: rgba(0, 0, 0, 0.42); padding: 8px 12px; border-radius: 8px; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  #help kbd { font: 600 11px ui-monospace, Menlo, monospace; padding: 0 4px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; }
+  body.talking #help { opacity: 0; }
+  /* (the author, 2026-11-25, group 4: "do all", from work/mockup/group4/): the start card's developer note only with ?dev; the controls panel fades a minute into play
+     (or at the first talk), a small chip says H brings it back */
+  html:not(.dev) #start .sc-dev { display: none; }
+  body.help-off #help { opacity: 0; transition: opacity 1.2s; }
+  #help-chip { position: absolute; left: 16px; bottom: 16px; z-index: 10; display: none; pointer-events: none;
+    font: 500 12px 'Noto Sans TC', 'PingFang HK', sans-serif; letter-spacing: .04em; color: #f2ede4;
+    background: rgba(0, 0, 0, 0.42); padding: 4px 9px; border-radius: 5px; }
+  #help-chip kbd { font: 600 11px ui-monospace, Menlo, monospace; padding: 0 4px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; margin-right: 5px; }
+  body.help-off:not(.talking) #help-chip { display: block; }
+  body.km-on #help-chip { bottom: 44px; }
+  body.touch #help-chip { display: none !important; }
+  body.km-on #help { bottom: 44px; }   /* above the key map's credit line */
+  #dev {
+    position: absolute; top: 12px; right: 12px; z-index: 35; width: 290px; max-height: calc(100% - 24px); overflow: auto;
+    font: 12px/1.45 ui-monospace, Menlo, monospace; color: #e8e8e8; background: rgba(10, 10, 10, 0.78);
+    border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 10px; box-sizing: border-box;
+  }
+  #dev summary { cursor: pointer; font-weight: 600; }
+  #dev h4 { margin: 10px 0 3px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9fb4c0; }
+  #dev .err { color: #ff8f80; } #dev .warn { color: #f2cf7a; } #dev .ok { color: #9be39b; }
+  #dev ul { margin: 0; padding-left: 14px; }
+  #dev button, #dev select { font: 12px ui-monospace, Menlo, monospace; margin: 2px 4px 2px 0; }
+  #dev label { display: grid; grid-template-columns: 96px 1fr 34px; align-items: center; gap: 6px; }
+  #dev input[type=range] { width: 100%; }
+  #banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 36; background: #7a1d14; color: #fff;
+    font: 14px/1.4 sans-serif; padding: 8px 14px; border-radius: 6px; max-width: 70%; }
+  #banner[hidden] { display: none; }
+  #start { position: absolute; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(8, 7, 5, 0.72);
+    color: #f2ede4; font: 16px/1.6 'Noto Sans TC', 'PingFang HK', sans-serif; text-align: center; cursor: pointer; }
+  #start[hidden] { display: none; }
+  #start b { font-size: 22px; font-weight: 500; }
+  .waypoint { position: absolute; z-index: 20; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center;
+    color: #fff4d6; font: 600 12px/1.2 'Noto Sans TC', sans-serif; text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; }
+  .waypoint svg { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: rgba(138, 44, 28, .85); border: 2px solid #fff4d6;
+    box-shadow: 0 2px 8px rgba(0,0,0,.45); animation: wp-bob 1.6s ease-in-out infinite; }
+  .waypoint small { font-weight: 400; opacity: .85; }
+  .waypoint.edge svg { background: rgba(138, 44, 28, .6); }
+  .waypoint[hidden], body.talking .waypoint { display: none; }
+  @keyframes wp-bob { 50% { transform: translateY(-5px); } }
+  .badge { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 34; background: #8a2c1c; color: #fff;
+    padding: 5px 14px; border-radius: 4px; font: 600 12px/1.4 sans-serif; letter-spacing: .05em; text-transform: uppercase; pointer-events: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/": "../vendor/addons/" } }</script>
+<!-- the developer panel: hidden in play; ?dev=1 shows it (2026-11-20, the author: the audience plays from a QR code). It keeps
+     running either way (game_check and the __test API do not need it shown) -->
+<style>html:not(.dev) #dev { display: none; }</style>
+<script>if (new URLSearchParams(location.search).has('dev')) document.documentElement.classList.add('dev');</script>
+<style>body:not(.dev) #dev { display: none; }</style>
+<script>if (new URLSearchParams(location.search).has('dev')) addEventListener('DOMContentLoaded', () => document.body.classList.add('dev'));</script>
+</head>
+<body>
+<div id="stage">
+  <div id="help-chip"><kbd>H</kbd>controls</div>
+  <div id="help">
+    <!-- GUIDE (missions, 2026-11-27): the first three actions first, one to a line, the verb before the key (for people who do
+         not play games); then the rest. Was: "W A S D or arrows: walk (Shift faster) · drag: look / E / Space / click: talk,
+         next line, choose / N: notebook and map · K: key map · L: evidence lens · M: background · Esc: close" -->
+    <span class="hp-row"><b>Walk</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys (<kbd>Shift</kbd>: faster)</span>
+    <span class="hp-row"><b>Look around</b> hold the mouse button and drag</span>
+    <span class="hp-row"><b>Talk, read, next line</b> <kbd>E</kbd> or a click</span>
+    <span class="hp-more"><span><kbd>N</kbd> notebook: what to do, the map</span><span><kbd>T</kbd> hints on / off</span><span><kbd>F</kbd> where to go</span><span><kbd>K</kbd> key map</span><span><kbd>L</kbd> evidence lens</span><span><kbd>M</kbd> background sound</span><span><kbd>H</kbd> hides this</span><span><kbd>Esc</kbd> closes</span></span>
+  </div>
+  <div id="banner" hidden></div>
+  <!-- the loading screen from the first paint (game/src/loadscreen.js fills in the scene's name and its phases) -->
+  <div id="start" class="named loading"><div class="sc-name"><div class="sc-en ld-en">Loading</div><div class="sc-zh ld-zh" lang="zh-Hant">載入中</div>
+    <div class="sc-rule"></div><div class="sc-when ld-when"></div></div>
+    <div class="ld-box"><div class="ld-phase">Starting</div><div class="ld-bar ind"><div></div></div><div class="ld-detail"></div></div></div>
+</div>
+<aside id="dev"><details><summary>Test panel</summary><div id="devbody">loading…</div></details></aside>
+<script type="module" src="test_scene.js?v=20261210r38"></script>
+</body>
+</html>

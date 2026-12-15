@@ -1,0 +1,63 @@
+{
+ "made": "2026-12-07T22:51",
+ "tool": "tools/make_xr_lo_chars.py",
+ "tex_max": 1024,
+ "files": {
+  "ch-stl-mover-2.glb": {
+   "images": 24,
+   "resampled": 1,
+   "gpu_mb_before": 79,
+   "gpu_mb_after": 62,
+   "file_mb_before": 2.8,
+   "file_mb_after": 2.8
+  },
+  "ch-stl-neighbours-b.glb": {
+   "images": 21,
+   "resampled": 0,
+   "gpu_mb_before": 20,
+   "gpu_mb_after": 20,
+   "file_mb_before": 2.8,
+   "file_mb_after": 2.8
+  },
+  "ch-stl-neighbours-mover.glb": {
+   "images": 29,
+   "resampled": 1,
+   "gpu_mb_before": 80,
+   "gpu_mb_after": 63,
+   "file_mb_before": 3.2,
+   "file_mb_after": 3.1
+  },
+  "ch-stl-neighbours-passer.glb": {
+   "images": 24,
+   "resampled": 0,
+   "gpu_mb_before": 26,
+   "gpu_mb_after": 26,
+   "file_mb_before": 1.6,
+   "file_mb_after": 1.6
+  },
+  "ch-stl-neighbours.glb": {
+   "images": 16,
+   "resampled": 0,
+   "gpu_mb_before": 18,
+   "gpu_mb_after": 18,
+   "file_mb_before": 2.6,
+   "file_mb_after": 2.6
+  },
+  "ch-stl-resident.glb": {
+   "images": 21,
+   "resampled": 1,
+   "gpu_mb_before": 77,
+   "gpu_mb_after": 60,
+   "file_mb_before": 4.6,
+   "file_mb_after": 4.6
+  },
+  "ch-stl-y1-worker.glb": {
+   "images": 22,
+   "resampled": 4,
+   "gpu_mb_before": 132,
+   "gpu_mb_after": 64,
+   "file_mb_before": 3.8,
+   "file_mb_after": 3.3
+  }
+ }
+}

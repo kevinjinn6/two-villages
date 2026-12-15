@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwu Tung North: 360° film</title>
+<!-- THE 360 FILMS ON THEIR OWN (2026-12-07; note_by: claude): the homepage's "VR: the busy Shek Tsai Leng in 360° (memory)"
+     opens this page, not the game. Only the renderer, the headset's input, the film's still and its video with sound: no
+     scene model, collision, people, dogs or routes (view360.js). The game's own memory in Shek Tsai Leng is unchanged -->
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/": "../vendor/addons/" } }</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #101110; color: #ece8dc; font: 16px/1.5 "Noto Sans TC", "PingFang TC", system-ui, sans-serif; }
+  #panel { max-width: 640px; margin: 0 auto; padding: 28px 22px; }
+  h1 { font-weight: 500; font-size: 24px; margin: 0 0 4px; }
+  .sub { opacity: .75; margin: 0 0 18px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+  button, a.btn { font: 500 17px inherit; font-family: inherit; padding: 12px 22px; border-radius: 9px; border: 1px solid rgba(255,255,255,.45);
+    background: #e9d9a6; color: #1d1a12; cursor: pointer; text-decoration: none; }
+  button.alt, a.btn.alt { background: transparent; color: #ece8dc; }
+  button:disabled { opacity: .45; cursor: default; }
+  #status { font: 13px/1.55 ui-monospace, Menlo, monospace; background: rgba(255,255,255,.05); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; }
+  #status .bad { color: #ff9a8a; } #status .ok { color: #a8dba0; }
+  #build { font: 12px ui-monospace, Menlo, monospace; opacity: .7; margin-top: 14px; }
+  #panel { position: relative; z-index: 2; }
+  #xrlogbox { margin-top: 16px; } #xrlogbox summary { cursor: pointer; opacity: .8; font-size: 14px; }
+  #xrlog { font: 12px/1.5 ui-monospace, Menlo, monospace; background: rgba(255,255,255,.04); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; max-height: 46vh; overflow: auto; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 0; }   /* (never over the buttons, whoever shows it) */
+</style>
+</head>
+<body>
+<div id="panel">
+  <h1 id="title">360° film</h1>
+  <p class="sub" id="sub">For a VR headset. The film plays around you with sound; you do the looking.</p>
+  <div class="row">
+    <button id="enter" type="button" disabled>Checking…</button>
+    <button id="retry" type="button" class="alt" hidden>Retry</button>
+    <a class="btn alt" id="home" href="../../index.html">Back to homepage</a>
+    <a class="btn alt" id="report" href="xrreport.html">Open the report (copy / save)</a>
+  </div>
+  <div id="status">Starting…</div>
+  <div id="build">build -</div>
+  <!-- (r22 candidate, 2026-12-07) the headset session's and the input's events, this page's and the page before's (kept in this tab) -->
+  <details id="xrlogbox" open><summary>Headset session and input log (kept on this headset: this page and the runs before)</summary><div id="xrlog">-</div></details>
+</div>
+<script type="module" src="view360.js?v=20261209r35"></script>
+</body>
+</html>

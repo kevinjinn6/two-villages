@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="One Line, Two Villages: a narrative game in the browser about Kwu Tung North and Ho Sheung Heung, Hong Kong, in December 1982 and today.">
+<title>One Line, Two Villages 一線兩村</title>
+<link rel="stylesheet" href="game/vendor/fonts/noto-serif-tc/400.css">
+<link rel="stylesheet" href="game/vendor/fonts/noto-serif-tc/700.css">
+<link rel="stylesheet" href="game/vendor/fonts/noto-sans-tc/400.css">
+<link rel="stylesheet" href="game/vendor/fonts/noto-sans-tc/500.css">
+<style>
+  /* (2026-12-10, note_by: claude; the author approved the mockup): the landing page in the films' and the game's type and colours.
+     Noto Serif TC: titles and sentences (bold for the title and headings); Noto Sans TC: the tag, labels, buttons, keys,
+     credits, footer. No mono, no italics. Colours: the films' palette (night, cream, the plate's red, teal for Ho Sheung Heung). */
+  :root { --bg: #14120f; --panel: #1d1a15; --ink: #f6f1e6; --ink2: #d9cfbd; --mute: #a39884; --rule: #3a342b;
+          --red: #b3311f; --red-ink: #fbf3ea; --teal: #2b6a70; --link: #e8a08f;
+          --serif: 'Noto Serif TC', 'Songti TC', Georgia, serif; --sans: 'Noto Sans TC', 'PingFang HK', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font: 17px/1.65 var(--serif); }
+  main { max-width: 780px; margin: 0 auto; padding: 44px 18px 64px; }
+  .tag { display: inline-block; font: 500 12px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink);
+         background: #000; border: 1px solid var(--rule); padding: 8px 12px 7px; border-radius: 4px; margin: 0 0 30px; }
+  .tag span { letter-spacing: 0.3em; margin-left: 8px; opacity: 0.85; }
+  .kick { font: 500 12px/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); margin: 0 0 6px; }
+  h1, h2 { font-family: var(--serif); font-weight: 700; }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 10px; }
+  h1 .zh { font-weight: 400; color: var(--ink2); font-size: 0.62em; letter-spacing: 0.08em; margin-left: 10px; }
+  .sub { color: var(--ink2); margin: 0 0 28px; }
+  .wip { border-left: 3px solid var(--red); background: var(--panel); padding: 12px 16px; margin: 0 0 28px; border-radius: 0 6px 6px 0; }
+  .play { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 36px; }
+  .play a { display: inline-block; text-decoration: none; padding: 12px 20px; border-radius: 6px; font: 500 15px/1.3 var(--sans); letter-spacing: 0.02em; }
+  .play a.main { background: var(--red); color: var(--red-ink); }
+  .play a.alt { border: 1px solid #5a5045; color: var(--ink); }
+  .play a:hover { filter: brightness(1.12); }
+  .vr { margin: -18px 0 36px; }
+  .vr p { margin: 0 0 10px; color: var(--ink2); font-size: 16px; }
+  .vr .play { margin: 0; }
+  .vr .play + p { margin-top: 16px; }
+  .vr.present { margin: 0 0 30px; }
+  .vr .play a { padding: 18px 26px; font-size: 17px; }
+  details.tests { margin: 30px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); }
+  details.tests summary { cursor: pointer; font: 500 13px/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+  details.tests p { margin: 14px 0 10px; color: var(--ink2); font-size: 15px; }
+  details.tests .play { margin: 0 0 8px; }
+  h2 { font-size: 24px; margin: 38px 0 10px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  kbd { font: 500 12px/1 var(--sans); padding: 3px 6px; border: 1px solid #5a5045; border-radius: 4px; background: var(--panel); color: var(--ink); }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  b { font-weight: 700; }
+  .credits p, .credits li { font: 14px/1.6 var(--sans); color: var(--mute); }
+  .credits b { color: var(--ink); font-weight: 500; }
+  a { color: var(--link); }
+  footer { margin-top: 40px; font: 13px/1.5 var(--sans); color: var(--mute); }
+
+  /* (2026-12-13, note_by: claude) the presentation page: the r38l landing page's type and colours, a wider column for pictures */
+  main { max-width: 1120px; }
+  main > p, main > ul, main > .wip, main > .quick, main > h1, main > .sub, .text { max-width: 780px; }
+  .quick { margin: -8px 0 18px; font-size: 15px; line-height: 1.75; color: var(--ink); }   /* the five-minute line beside the play buttons (2026-12-13) */
+  .quick b { font-weight: 600; }
+  .music { list-style: none; margin: 18px 0 30px; padding: 0; max-width: 980px; border-top: 1px solid var(--rule); }
+  .music li { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .music b { font: 600 16px/1.4 var(--sans); color: var(--ink); }
+  .music .st { font: 12px/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); margin-left: 12px; }
+  .music p { margin: 4px 0 0; font: 14px/1.5 var(--sans); color: var(--ink2); }
+  .music audio { width: 100%; height: 36px; color-scheme: dark; }
+  @media (max-width: 760px) { .music li { grid-template-columns: 1fr; } }
+  p.src { font: 13px/1.5 var(--sans); color: var(--mute); margin: -6px 0 24px; }
+  .keys { max-width: 780px; margin: -14px 0 30px; font: 13px/2 var(--sans); color: var(--mute); }
+  .wip a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--red); }
+  /* pictures open over the page; a click anywhere, Esc or the cross goes back (the author, 2026-12-13: "you are stuck if you open a screenshot") */
+  main img { cursor: zoom-in; } main a:not([href$='.jpg']):not([href$='.png']) img { cursor: pointer; }
+  #lb { position: fixed; inset: 0; z-index: 50; background: rgba(8, 7, 6, 0.94); display: none; overflow: auto; cursor: zoom-out; text-align: center; padding: 3vh 3vw; box-sizing: border-box; }
+  #lb.on { display: block; }
+  #lb img { max-width: 100%; max-height: 88vh; border-radius: 4px; box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6); }
+  #lb.tall img { max-height: none; width: min(1200px, 100%); }
+  #lb p { margin: 12px auto 0; max-width: 900px; font: 400 14px/1.5 var(--sans); color: var(--ink2); }
+  #lb button { position: fixed; top: 14px; right: 18px; font: 500 14px/1 var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+  body.lb-open { overflow: hidden; }
+  .by { font: 500 13px/1.5 var(--sans); letter-spacing: 0.06em; color: var(--mute); margin: -16px 0 14px; }
+  .theme { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 26px; font: 13px/1.4 var(--sans); color: var(--mute); }
+  .theme button { font: 500 13px/1 var(--sans); letter-spacing: 0.04em; color: var(--ink); background: none; border: 1px solid #5a5045; border-radius: 999px; padding: 9px 16px 8px 14px; cursor: pointer; }
+  .theme button::before { content: ''; display: inline-block; width: 0; height: 0; border-left: 8px solid var(--red); border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-right: 9px; vertical-align: -1px; }
+  .theme button[aria-pressed="true"]::before { width: 3px; height: 10px; border: 0; border-left: 3px solid var(--red); border-right: 3px solid var(--red); }
+  .theme button:hover { border-color: var(--red); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; font: 500 13px/1.6 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+  nav.toc a { color: var(--ink2); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  nav.toc a:hover { color: var(--ink); border-color: var(--red); }
+  h2 { font-size: 30px; margin: 64px 0 14px; padding-top: 26px; }
+  h2 .zh, h3 .zh { font-weight: 400; color: var(--ink2); font-size: 0.7em; letter-spacing: 0.08em; margin-left: 6px; }
+  h3 { font: 700 19px/1.3 var(--serif); margin: 0 0 6px; }
+  h3 .zh { white-space: nowrap; }
+  h3.sec { font-size: 21px; margin: 40px 0 8px; }
+  figure { margin: 0; }
+  /* the 1982 model's place names (the author, 2026-12-14: labels "just not as obvious", not the board's game-style tags): white
+     type with a hairline to the place. Positions corrected 2026-12-14 (note_by: claude): the board's were projected through
+     village_overview.py's DEFAULT camera, but the picture (work/cutscenes/method_village/cycles.jpg, top 300 px cropped) was
+     rendered with --cam 725,-1500,420 --look 725,-450,0 --lens 30 --res 2400x1350. Through that camera the 1982 river
+     outline, FSW1 and the hall's footprint land on the picture's river, wood and village; the welfare centre (FP2618) falls
+     outside the frame (-24 %, 117 %), so it is a corner note, not a pointer. */
+  .atlasfig .wrap { position: relative; }
+  .atlasfig .al { position: absolute; transform: translate(-50%, calc(-100% - 11px)); white-space: nowrap; pointer-events: none;
+    font-size: clamp(10px, 1.05vw, 14px); font-weight: 500; letter-spacing: .02em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 0 8px rgba(0,0,0,.55); }
+  .atlasfig .al .zh { margin-left: .35em; opacity: .8; font-weight: 400; }
+  .atlasfig .al::after { content: ''; position: absolute; left: 50%; top: calc(100% + 2px); width: 1px; height: 9px; background: rgba(255,255,255,.75); box-shadow: 0 0 2px rgba(0,0,0,.6); }
+  .atlasfig .al.below { transform: translate(-50%, 11px); }
+  .atlasfig .al.below::after { top: auto; bottom: calc(100% + 2px); }
+  .atlasfig .al.out { transform: translate(0, -100%); opacity: .9; }
+  .atlasfig .al.out::after { display: none; }
+  img, video { display: block; width: 100%; height: auto; border-radius: 6px; background: #000; }
+  figcaption { font: 14px/1.5 var(--sans); color: var(--mute); margin-top: 8px; }
+  figcaption b { color: var(--ink); font-weight: 500; }
+  figcaption span { display: block; font-size: 12.5px; }
+  .film { margin: 18px 0 30px; }
+  .film video { aspect-ratio: 16 / 9; border: 1px solid var(--rule); }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; margin: 26px 0 8px; }
+  .nums div b { display: block; font: 700 46px/1 var(--serif); color: var(--link); }
+  .nums div.t b { color: #6fb3b8; }
+  .nums div span { display: block; font: 14px/1.45 var(--sans); color: var(--ink2); margin-top: 8px; }
+  .line { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 34px; align-items: start; margin: 22px 0; }
+  dl.years { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 12px 16px; }
+  dl.years dt { font: 700 19px/1.4 var(--serif); color: var(--link); }
+  dl.years dt.t { color: #6fb3b8; }
+  dl.years dd { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink2); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; margin: 22px 0; }
+  .step { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .step img { border-radius: 0; aspect-ratio: 16 / 9; object-fit: cover; }
+  .step > div { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .step .n { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+  .step .n i { font: 500 13px/24px var(--sans); width: 24px; height: 24px; text-align: center; border-radius: 50%; background: var(--ink); color: var(--bg); }
+  .chip { font: 500 11px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 8px 4px; border-radius: 3px; color: var(--red-ink); background: var(--red); }
+  .chip.t { background: var(--teal); } .chip.g { background: #8a6a1f; }
+  .step ul { font: 14.5px/1.5 var(--sans); color: var(--ink2); padding-left: 18px; margin: 4px 0 12px; }
+  .step .go, a.btn { display: inline-block; text-decoration: none; padding: 9px 14px; border-radius: 6px; font: 500 14px/1.3 var(--sans); border: 1px solid #5a5045; color: var(--ink); }
+  .step .go { margin-top: auto; align-self: flex-start; }
+  .step .go:hover, a.btn:hover { border-color: var(--red); }
+  .pairs { display: grid; gap: 14px; margin: 18px 0; }
+  h4 { font: 500 12px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); margin: 30px 0 -4px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; position: relative; }
+  .pair figure { position: relative; }
+  .pair figcaption { position: absolute; left: 10px; top: 10px; margin: 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; margin: 18px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; margin: 18px 0; }
+  .grid2 .wide { grid-column: 1 / -1; }
+  .grid2 img, .grid3 img { border: 1px solid var(--rule); }
+  .cast { display: flex; gap: 10px; margin: 22px 0; align-items: flex-start; }
+  .cast figure { min-width: 0; }
+  .cast img { background: none; width: 100%; height: auto; display: block; }
+  .cast figcaption { border-top: 3px solid var(--red); padding-top: 8px; font-size: 12.5px; }
+  .cast figure:nth-child(n+6) figcaption { border-color: var(--teal); }
+  .cast em { display: block; font-style: normal; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 3px; }
+  .strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 14px; margin: 16px 0; scroll-snap-type: x proximity; }
+  .strip figure { flex: 0 0 300px; scroll-snap-align: start; }
+  .strip img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 18px 0; }
+  .tiers div { background: var(--panel); border-radius: 6px; overflow: hidden; font: 14px/1.45 var(--sans); color: var(--ink2); }
+  .tiers b { display: block; padding: 7px 12px 6px; font: 700 16px/1.2 var(--serif); color: #fff; }
+  .tiers span { display: block; padding: 9px 12px 11px; }
+  .docs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin: 20px 0; align-items: start; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+  .note { font: 14px/1.55 var(--sans); color: var(--mute); }
+  @media (max-width: 760px) { .line, .grid2, .grid3, .docs { grid-template-columns: 1fr; } .cast { flex-wrap: wrap; } .cast figure { flex: 0 0 22% !important; } .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">One Line, Two Villages<span>一線兩村</span></div>
+  <p class="kick">Kwu Tung North · Ho Sheung Heung · Hong Kong</p>
+  <h1>One Line, Two Villages<span class="zh">一線兩村</span></h1>
+  <p class="sub">A game in the browser: one place, December 1982 and today, and a line the new town draws through it.</p>
+  <p class="by">Kevin Jinn · Arch 540 · December 2026</p>
+  <p class="theme"><button id="theme-btn" type="button" aria-pressed="false">Play the theme</button><audio id="theme" loop preload="none" src="presentation/audio/theme.m4a"></audio></p>
+
+    <figure class="film"><video controls preload="none" poster="presentation/img/poster_trailer.jpg" src="presentation/video/trailer.mp4"></video><figcaption><b>Trailer</b> · 1 min 16 s, with sound</figcaption></figure>
+
+  <div class="play">
+    <a class="main" href="game/test/index.html?scene=sc-lhtwc-1982-lit&present=baked">Play Game</a>
+    <a class="alt" href="vr/">Play in VR (Quest)</a>
+    <a class="alt" href="https://github.com/kevinjinn6/two-villages">Repository</a>
+  </div>
+  <!-- the author's wording, 2026-12-13 -->
+  <div class="wip">The browser game works best in Chrome on a laptop with a keyboard. <a href="vr/">VR</a> can also be played with a Quest 2.</div>
+  <!-- note_by: claude, 2026-12-13: the keys, moved up from the page's end (the same list) -->
+  <p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · drag the mouse to look · <kbd>E</kbd> talk, read, next line · <kbd>N</kbd> notebook · <kbd>L</kbd> evidence lens · <kbd>M</kbd> music · <kbd>Esc</kbd> close</p>
+
+  <nav class="toc"><a href="#what">What it is</a><a href="#line">The line</a><a href="#journey">The journey</a><a href="#people">The people</a><a href="#made">How it was made</a><a href="#evidence">Evidence and fiction</a><a href="#boards">Board and sources</a><a href="#vr">VR</a><a href="#credits">Credits</a></nav>
+
+  <h2 id="what">What it is</h2>
+  <!-- note_by: claude (2026-12-13): the same checked facts, rewritten after the author's own writing (GP assignments 1 to 4:
+       "form two contrasting tenure narratives", "recognized indigenous village", "non-indigenous village", "remains largely
+       intact", and the closing sentence are the author's phrases); for the author to edit -->
+  <p>One Line, Two Villages is a game played in a web browser. It is set in the New Territories of Hong Kong, close to the
+    border with Shenzhen. Kwu Tung North and Ho Sheung Heung form two contrasting tenure narratives, and their built villages
+    are 60 metres apart. Ho Sheung Heung is a recognized indigenous village, where the Hau clan lived for centuries before
+    Britain leased the New Territories in 1898. Kwu Tung is a non-indigenous village that grew from about 1957, when refugees
+    and families from crowded city tenements settled there, and most of its houses were never lawfully registered. The Kwu Tung
+    North and Fanling North New Development Area, 320 hectares in all, is now under construction, and the line of its works
+    runs between the two villages. Most of Kwu Tung lies inside the works, while Ho Sheung Heung remains largely intact.</p>
+  <p>The game lets you walk both sides of that line in two times. You start at the Lady Ho Tung Welfare Centre in December
+    1982, among villagers waiting to be seen, step through its east door into the present, and go on to Shek Tsai Leng on
+    1 August 2024, as its households move out. The places are rebuilt from government aerial photographs, survey sheets, and
+    my own fieldwork. The people are dramatised composites, and the ecologist's lines are paraphrased from an interview. With
+    the evidence lens switched on, you can click a thing to see where it comes from and how certain it is. The everyday
+    landscapes were made by people on both sides of the line, and what is left can help us recognize what has already been
+    lost.</p>
+
+  <h2 id="line">The line between two villages <span class="zh">兩村之間的界線</span></h2>
+  <p>What the line means for the people on each side of it: one clearance, four different outcomes. This film closed the presentation.</p>
+    <figure class="film"><video controls preload="none" poster="presentation/img/poster_finale.jpg" src="presentation/video/finale.mp4"></video><figcaption><b>One line, two villages</b> · 2 min, with sound<span>Web cut: the archive photographs shown at the review are not reproduced here.</span></figcaption></figure>
+  <div class="nums">
+    <div><b>2,023</b><span>of Kwu Tung's 2,349 structures lie inside the works</span></div>
+    <div class="t"><b>20</b><span>of Ho Sheung Heung's 649</span></div>
+    <div><b>60 m</b><span>The two lie just 60 metres apart.</span></div>
+    <div><b>320 ha</b><span>the Kwu Tung North and Fanling North new development area. In 2018 the government said it would clear no recognised village.</span></div>
+  </div>
+  <div class="line">
+    <figure><a href="presentation/img/line_map.jpg"><img loading="lazy" src="presentation/img/line_map.jpg" alt="The works areas between Kwu Tung and Ho Sheung Heung"></a>
+      <figcaption>Aerial photograph, 30 December 2024 / 3 January 2025, Lands Department. Light red with a red edge: works areas, traced from CEDD's layout plans in the March 2024 LegCo paper. Red: structures inside the works; black: outside. Dotted teal: Ho Sheung Heung's built edge; the 60 m runs between the two villages' built edges.</figcaption></figure>
+    <dl class="years">
+      <dt class="t">1898</dt><dd>Ho Sheung Heung is an &quot;indigenous&quot; village: the Hau clan lived here for centuries before Britain leased the New Territories in 1898.</dd>
+      <dt>1905</dt><dd>The British colonial government recorded who claimed each field. Across the New Territories, land no one claimed became Crown land.</dd>
+      <dt>1957</dt><dd>From about 1957, refugees and families from crowded city tenements settled at Kwu Tung. Most of their houses stand on farmland and were never lawfully registered.</dd>
+      <dt class="t">1972</dt><dd>Since 1972, a man of 18 or over, descended in the male line from an 1898 villager, may apply once for land to build a house.</dd>
+      <dt>1982</dt><dd>The Housing Department surveyed every squatter structure and gave each a number. They were tolerated, not owned.</dd>
+      <dt>2024</dt><dd>In April the government had taken back most of Shek Tsai Leng's land. The first households were told to stop using their land by the end of September.</dd>
+    </dl>
+  </div>
+  <div class="grid2">
+      <figure><a href="presentation/img/f_1898.jpg"><img loading="lazy" src="presentation/img/f_1898.jpg" alt="The indigenous village and the squatter village, side by side."></a><figcaption>The indigenous village and the squatter village, side by side.</figcaption></figure>
+      <figure><a href="presentation/img/f_outcomes.jpg"><img loading="lazy" src="presentation/img/f_outcomes.jpg" alt="One clearance, four different outcomes."></a><figcaption>One clearance, four different outcomes.</figcaption></figure>
+  </div>
+  <figure class="atlasfig"><div class="wrap"><a href="presentation/img/atlas.jpg"><img loading="lazy" src="presentation/img/atlas.jpg" alt="The 1982 site model, seen from the south"></a><span class="al" style="left:66.0%;top:21.0%">Fung shui wood<span class="zh">風水林</span></span><span class="al" style="left:83.5%;top:17.3%">Ho Sheung Heung<span class="zh">河上鄉</span></span><span class="al below" style="left:82.7%;top:20.6%">Hau Ku Shek Ancestral Hall</span><span class="al" style="left:40.0%;top:60.0%">Shek Tsai Leng<span class="zh">石仔嶺</span></span><span class="al" style="left:75.3%;top:62.0%">Sheung Yue River<span class="zh">雙魚河</span></span><span class="al out" style="left:1.4%;top:97.0%">↙ Lady Ho Tung Welfare Centre<span class="zh">何東夫人醫局</span> · just outside the picture</span></div>
+    <figcaption>The world of the game, seen from the south: the 1982 map rectangle, 1.45 × 1.13 km, all of it modelled in Blender from the project's tracing of the December 1982 aerial photograph and the 1:1000 survey sheets. The rectangle's south edge, where the welfare centre stands, is just below the picture. Trees and materials are analogue stand-ins.</figcaption></figure>
+
+  <h2 id="journey">The journey <span class="zh">旅程</span></h2>
+  <p>Each step is a line from the game's own &quot;To do&quot; list. The first six are playable; Ho Sheung Heung is the ending, a film.</p>
+  <div class="steps">
+      <article class="step"><img loading="lazy" src="presentation/img/n_e82_grandma_far.jpg" alt="The front lawn"><div><p class="n"><i>1</i><span class="chip r">Dec 1982</span></p><h3>The front lawn <span class="zh">前草地</span></h3><ul><li>Talk to the old woman on the lawn</li></ul><a class="go" href="game/test/index.html?scene=sc-lhtwc-1982-lit&amp;present=baked">Play from here</a></div></article>
+      <article class="step"><img loading="lazy" src="presentation/img/n_e82_nurse_wide.jpg" alt="Reception"><div><p class="n"><i>2</i><span class="chip r">Dec 1982</span></p><h3>Reception <span class="zh">登記處</span></h3><ul><li>Go inside and talk to the nurse</li></ul></div></article>
+      <article class="step"><img loading="lazy" src="presentation/img/n_e82_hall_b.jpg" alt="The waiting hall"><div><p class="n"><i>3</i><span class="chip r">Dec 1982</span></p><h3>The waiting hall <span class="zh">候診大堂</span></h3><ul><li>Talk with two of the people waiting</li><li>Talk to the old villager by the front door</li></ul></div></article>
+      <article class="step"><img loading="lazy" src="presentation/img/n_p_demo_exterior.jpg" alt="The east door"><div><p class="n"><i>4</i><span class="chip g">Time jump</span></p><h3>The east door <span class="zh">東門</span></h3><ul><li>Leave out the east door</li><li>Travel to the present</li></ul></div></article>
+      <article class="step"><img loading="lazy" src="presentation/img/n_p_eco_side.jpg" alt="The gardens"><div><p class="n"><i>5</i><span class="chip t">Present</span></p><h3>The gardens <span class="zh">花園</span></h3><ul><li>Talk to the ecologist</li><li>Go back to your village</li></ul><a class="go" href="game/test/index.html?scene=sc-lhtwc-present-lit">Start in the present</a></div></article>
+      <article class="step"><img loading="lazy" src="presentation/img/n_s_passer.jpg" alt="Shek Tsai Leng"><div><p class="n"><i>6</i><span class="chip t">1 Aug 2024</span></p><h3>Shek Tsai Leng <span class="zh">石仔嶺</span></h3><ul><li>Help the old resident</li><li>Read the government notice</li><li>Help the sauce worker</li></ul><a class="go" href="game/test/index.html?scene=sc-stl-present-lit&amp;from=sc-lhtwc-present-lit&amp;jump=gardens-stl">Jump to Shek Tsai Leng</a></div></article>
+      <article class="step"><img loading="lazy" src="presentation/img/n_hsh_temples.jpg" alt="Ho Sheung Heung"><div><p class="n"><i>7</i><span class="chip t">The ending · film</span></p><h3>Ho Sheung Heung <span class="zh">河上鄉</span></h3><ul><li>Visit the ancestral hall</li><li>Learn from the neighbour</li><li>Stop the new development</li></ul></div></article>
+  </div>
+  <h3 class="sec">Visit different eras <span class="zh">走訪不同年代</span></h3>
+  <p>The same views in December 1982 and in the present: the Lady Ho Tung Welfare Centre from its forecourt, and Dills Corner from above.</p>
+  <div class="pairs">
+    <div class="pair"><figure><img loading="lazy" src="presentation/img/n_e82_front_low.jpg" alt="The welfare centre from the forecourt, December 1982"><figcaption><span class="chip">December 1982</span></figcaption></figure><figure><img loading="lazy" src="presentation/img/n_p_front_low.jpg" alt="The same spot in the present"><figcaption><span class="chip t">The present, c. 2024</span></figcaption></figure></div>
+    <div class="pair"><figure><img loading="lazy" src="presentation/img/pair_dills_1982.jpg" alt="Dills Corner in the 1982 model, from above"><figcaption><span class="chip">December 1982</span></figcaption></figure><figure><img loading="lazy" src="presentation/img/pair_dills_present.jpg" alt="The same view today, with the FSSTL 279 towers"><figcaption><span class="chip t">Today, with the FSSTL 279 towers</span></figcaption></figure></div>
+  </div>
+  <!-- the author, 2026-12-13: the Dills Corner pair from the sources sheet (work/print/sources_a4), with that sheet's own caption -->
+  <p class="src">Dills Corner. Left: the 1982 model, traced from the December 1982 aerial photograph and the 1:1000 sheets; trees and materials are analogue stand-ins. Right: the current Lands Department 3D Visualisation Map (mid-2021 to 2024), with the four FSSTL 279 towers modelled from the author's photographs taken on 1 August 2026.</p>
+  <h3 class="sec">Before and after the clearance <span class="zh">清拆前後</span></h3>
+  <p>Shek Tsai Leng from the same two spots: on 1 August 2024, busy with leaving, and emptied, set in September 2024, the month of the deadline to leave. Finish the tasks in the lane and the game makes this change in front of you.</p>
+  <div class="pairs">
+    <div class="pair"><figure><img loading="lazy" src="presentation/img/n_s_mover_tailgate.jpg" alt="The van being loaded in the square"><figcaption><span class="chip">1 August 2024</span></figcaption></figure><figure><img loading="lazy" src="presentation/img/n_sb_tailgate.jpg" alt="The same spot, emptied"><figcaption><span class="chip g">September 2024</span></figcaption></figure></div>
+    <div class="pair"><figure><img loading="lazy" src="presentation/img/n_s_square_wide.jpg" alt="The square, with the new towers behind"><figcaption><span class="chip">1 August 2024</span></figcaption></figure><figure><img loading="lazy" src="presentation/img/n_sb_square_wide.jpg" alt="The same spot, emptied"><figcaption><span class="chip g">September 2024</span></figcaption></figure></div>
+  </div>
+  <h3 class="sec">More from the game</h3>
+  <p>Stills taken in the live build. Click one to see it large.</p>
+  <h4>December 1982 · the Lady Ho Tung Welfare Centre</h4>
+  <div class="grid3">
+    <figure><a href="presentation/img/n_e82_bench.jpg"><img loading="lazy" src="presentation/img/n_e82_bench.jpg" alt="The waiting hall: benches, and people waiting to be seen"></a><figcaption>The waiting hall: benches, and people waiting to be seen</figcaption></figure>
+    <figure><a href="presentation/img/n_e82_pond.jpg"><img loading="lazy" src="presentation/img/n_e82_pond.jpg" alt="The farmer and the fish pond worker on the bench"></a><figcaption>The farmer and the fish pond worker on the bench</figcaption></figure>
+    <figure><a href="presentation/img/n_e82_villager.jpg"><img loading="lazy" src="presentation/img/n_e82_villager.jpg" alt="The old villager by the front door"></a><figcaption>The old villager by the front door</figcaption></figure>
+    <figure><a href="presentation/img/n_e82_crowd_a.jpg"><img loading="lazy" src="presentation/img/n_e82_crowd_a.jpg" alt="Two of the crowd by the open door"></a><figcaption>Two of the crowd by the open door</figcaption></figure>
+    <figure><a href="presentation/img/n_e82_west_verandah.jpg"><img loading="lazy" src="presentation/img/n_e82_west_verandah.jpg" alt="The west verandah"></a><figcaption>The west verandah</figcaption></figure>
+    <figure><a href="presentation/img/n_e82_south_verandah.jpg"><img loading="lazy" src="presentation/img/n_e82_south_verandah.jpg" alt="The south side, from under the tree"></a><figcaption>The south side, from under the tree</figcaption></figure>
+  </div>
+  <h4>The present, c. 2024 · the gardens</h4>
+  <div class="grid3">
+    <figure><a href="presentation/img/n_p_forecourt_5540.jpg"><img loading="lazy" src="presentation/img/n_p_forecourt_5540.jpg" alt="From the forecourt: the new towers over the trees"></a><figcaption>From the forecourt: the new towers over the trees</figcaption></figure>
+    <figure><a href="presentation/img/n_p_paddy_tree_5497.jpg"><img loading="lazy" src="presentation/img/n_p_paddy_tree_5497.jpg" alt="The rice paddy ring, where the ecologist waits"></a><figcaption>The rice paddy ring, where the ecologist waits</figcaption></figure>
+    <figure><a href="presentation/img/n_p_pond_5541.jpg"><img loading="lazy" src="presentation/img/n_p_pond_5541.jpg" alt="The eco pond"></a><figcaption>The eco pond</figcaption></figure>
+    <figure><a href="presentation/img/n_p_herb_spiral.jpg"><img loading="lazy" src="presentation/img/n_p_herb_spiral.jpg" alt="The herb spiral"></a><figcaption>The herb spiral</figcaption></figure>
+    <figure><a href="presentation/img/n_p_gravel_nectar.jpg"><img loading="lazy" src="presentation/img/n_p_gravel_nectar.jpg" alt="The nectar garden and its gravel paths"></a><figcaption>The nectar garden and its gravel paths</figcaption></figure>
+    <figure><a href="presentation/img/n_p_gate_from_drive.jpg"><img loading="lazy" src="presentation/img/n_p_gate_from_drive.jpg" alt="The gate, and the road outside"></a><figcaption>The gate, and the road outside</figcaption></figure>
+  </div>
+  <h4>Shek Tsai Leng · 1 August 2024</h4>
+  <div class="grid3">
+    <figure><a href="presentation/img/n_s_hawker.jpg"><img loading="lazy" src="presentation/img/n_s_hawker.jpg" alt="The vegetable truck on the road"></a><figcaption>The vegetable truck on the road</figcaption></figure>
+    <figure><a href="presentation/img/n_s_lane_mover.jpg"><img loading="lazy" src="presentation/img/n_s_lane_mover.jpg" alt="A mover at the van"></a><figcaption>A mover at the van</figcaption></figure>
+    <figure><a href="presentation/img/n_s_stool_a_east.jpg"><img loading="lazy" src="presentation/img/n_s_stool_a_east.jpg" alt="Two neighbours on their stools, among the boxes"></a><figcaption>Two neighbours on their stools, among the boxes</figcaption></figure>
+    <figure><a href="presentation/img/n_s_walker2.jpg"><img loading="lazy" src="presentation/img/n_s_walker2.jpg" alt="The road: a passer-by, the truck, a taxi"></a><figcaption>The road: a passer-by, the truck, a taxi</figcaption></figure>
+    <figure><a href="presentation/img/n_s_y1_hand1.jpg"><img loading="lazy" src="presentation/img/n_s_y1_hand1.jpg" alt="The vat yard, with its workers"></a><figcaption>The vat yard, with its workers</figcaption></figure>
+    <figure><a href="presentation/img/n_s_y1_worker.jpg"><img loading="lazy" src="presentation/img/n_s_y1_worker.jpg" alt="The vat yard worker at the opening"></a><figcaption>The vat yard worker at the opening</figcaption></figure>
+    <figure><a href="presentation/img/n_s_road_board.jpg"><img loading="lazy" src="presentation/img/n_s_road_board.jpg" alt="The works on the road: barriers and a notice board"></a><figcaption>The works on the road: barriers and a notice board</figcaption></figure>
+    <figure><a href="presentation/img/n_s_works_cabin.jpg"><img loading="lazy" src="presentation/img/n_s_works_cabin.jpg" alt="The guard cabin beyond the barriers"></a><figcaption>The guard cabin beyond the barriers</figcaption></figure>
+    <figure><a href="presentation/img/n_sb_y1_opening.jpg"><img loading="lazy" src="presentation/img/n_sb_y1_opening.jpg" alt="The vat yard, cleared"></a><figcaption>The vat yard, cleared</figcaption></figure>
+  </div>
+
+  <!-- note_by: claude, 2026-12-13 (the author: "add a ho sheung heung section with our shots; it is ok if it is not ingame
+       yet"): Blender test renders (trailer_1982_hsh_sets.py, cs_hsh_minibus.py); tiers as those scripts record them. 2026-12-14 (the author: "ok make it blender renders"): the 1982 subheading says Blender renders, the stills being final frames since r38p4.
+       2026-12-14 (the author: "take out [the heading and its paragraph] ... just have the other renders in after ... short and
+       concise"): the place named in the two subheadings only -->
+  <h4 id="hsh">Ho Sheung Heung, December 1982 · Blender renders <span class="zh">河上鄉</span></h4>
+  <div class="grid3">
+    <figure><a href="presentation/img/hsh_82_shrine.jpg"><img loading="lazy" src="presentation/img/hsh_82_shrine.jpg" alt="A shrine under the trees: placed from the 1980 survey sheet, drawn after the author's 2026 photograph"></a><figcaption>A shrine under the trees: placed from the 1980 survey sheet, drawn after the author's 2026 photograph</figcaption></figure>
+    <figure><a href="presentation/img/hsh_82_pond.jpg"><img loading="lazy" src="presentation/img/hsh_82_pond.jpg" alt="A fish pond: its outline and the electric poles from the survey sheets, the huts drawn"></a><figcaption>A fish pond: its outline and the electric poles from the survey sheets, the huts drawn</figcaption></figure>
+    <figure><a href="presentation/img/hsh_82_temples.jpg"><img loading="lazy" src="presentation/img/hsh_82_temples.jpg" alt="The Hung Shing and Pai Fung temples"></a><figcaption>The Hung Shing and Pai Fung temples</figcaption></figure>
+  </div>
+  <h4>Ho Sheung Heung today · Blender shots</h4>
+  <div class="grid3">
+    <figure><a href="presentation/img/hsh_now_temples.jpg"><img loading="lazy" src="presentation/img/hsh_now_temples.jpg" alt="The Hung Shing and Pai Fung temples"></a><figcaption>The Hung Shing and Pai Fung temples</figcaption></figure>
+    <figure><a href="presentation/img/hsh_now_hall.jpg"><img loading="lazy" src="presentation/img/hsh_now_hall.jpg" alt="The Hau Ku Shek Ancestral Hall, from the camera position of the author's video of 1 August 2026"></a><figcaption>The Hau Ku Shek Ancestral Hall, from the camera position of the author's video of 1 August 2026</figcaption></figure>
+    <figure><a href="presentation/img/hsh_now_village.jpg"><img loading="lazy" src="presentation/img/hsh_now_village.jpg" alt="Over the hall's roof: the village, the fung shui wood, and the Lot 279 towers beyond"></a><figcaption>Over the hall's roof: the village, the fung shui wood, and the Lot 279 towers beyond</figcaption></figure>
+  </div>
+  <p class="src">Present-day buildings and terrain: 3D Visualisation Map, Lands Department, HKSAR Government, via the CSDI Portal.</p>
+
+  <h2 id="people">The people <span class="zh">角色</span></h2>
+  <p>The people in the game are composites (dramatised), not real people; no one's name or face is used. The ecologist's
+    lines are paraphrased from an interview by the author.</p>
+  <div class="cast">
+      <figure style="flex: 566 1 0"><img loading="lazy" src="presentation/img/ch_grandmother.png" alt="The grandmother"><figcaption><b>The grandmother</b> <span class="zh">婆婆</span><span>On the lawn, 1982</span><em>dramatised</em></figcaption></figure>
+      <figure style="flex: 522 1 0"><img loading="lazy" src="presentation/img/ch_nurse.png" alt="The nurse"><figcaption><b>The nurse</b> <span class="zh">姑娘</span><span>At reception, 1982</span><em>dramatised</em></figcaption></figure>
+      <figure style="flex: 806 1 0"><img loading="lazy" src="presentation/img/ch_farmer.png" alt="The farmer"><figcaption><b>The farmer</b> <span class="zh">農夫</span><span>On the waiting-room bench, 1982</span><em>dramatised composite</em></figcaption></figure>
+      <figure style="flex: 684 1 0"><img loading="lazy" src="presentation/img/ch_pond-worker.png" alt="The fish pond worker"><figcaption><b>The fish pond worker</b> <span class="zh">魚塘工人</span><span>On the waiting-room bench, 1982</span><em>dramatised composite</em></figcaption></figure>
+      <figure style="flex: 532 1 0"><img loading="lazy" src="presentation/img/ch_soy-worker.png" alt="The soy sauce worker"><figcaption><b>The soy sauce worker</b> <span class="zh">醬園工人</span><span>In the side room, 1982</span><em>dramatised composite</em></figcaption></figure>
+      <figure style="flex: 576 1 0"><img loading="lazy" src="presentation/img/ch_ecologist.png" alt="The ecologist"><figcaption><b>The ecologist</b> <span class="zh">生態學家</span><span>At the rice paddy, today</span><em>lines paraphrased from an interview</em></figcaption></figure>
+      <figure style="flex: 522 1 0"><img loading="lazy" src="presentation/img/ch_stl-resident.png" alt="The resident"><figcaption><b>The resident</b> <span class="zh">老街坊</span><span>At her door in the lane, today</span><em>dramatised composite</em></figcaption></figure>
+      <figure style="flex: 590 1 0"><img loading="lazy" src="presentation/img/ch_stl-y1-worker.png" alt="The vat yard worker"><figcaption><b>The vat yard worker</b> <span class="zh">醬園工人</span><span>At the vat yard, today</span><em>dramatised composite</em></figcaption></figure>
+  </div>
+
+  <h2 id="made">How it was made</h2>
+  <p>This film is organized in six parts: from the record to the model, the people, the evidence lens, the cutscenes, the
+    sound, and the code and the checks.</p>
+    <figure class="film"><video controls preload="none" poster="presentation/img/poster_method.jpg" src="presentation/video/method.mp4"></video><figcaption><b>How it was made</b> · 3 min, with sound<span>Web cut: the heritage report is cited in words; its drawings and the archive photograph shown at the review are not reproduced here.</span></figcaption></figure>
+
+  <h3 class="sec">Before the game: one afternoon, 21 December 1982</h3>
+  <!-- note_by: claude (2026-12-13): the author asked whether "the analogue story" belongs on the page; wording after the viewer's own first chapter -->
+  <p>Before the game, I made a scroll story of the same site in five chapters. It flies through the whole valley as a survey
+    aircraft photographed it on 21 December 1982. Positions and outlines come from that photograph and the 1:1000 survey
+    sheets. Colours and surfaces are borrowed from other villages and texture libraries, so it shows what places like this
+    looked like, not what these exact buildings were. The 1982 scenes of the game are built on this model.</p>
+  <figure><a href="https://kevinjinn6.github.io/1982-viewer/"><img loading="lazy" src="presentation/img/viewer_1982_story.jpg" alt="The 1982 story's first chapter: the aerial photograph of 21 December 1982"></a>
+    <figcaption>The story's first chapter. Digital Orthophoto DOP1000-1982, Lands Department, HKSAR Government, via the CSDI Portal.</figcaption></figure>
+  <div class="grid3">
+    <figure><a href="presentation/img/n_v_hall.jpg"><img loading="lazy" src="presentation/img/n_v_hall.jpg" alt="The Hau Ku Shek ancestral hall at Ho Sheung Heung, in the 1982 model"></a><figcaption>The Hau Ku Shek ancestral hall at Ho Sheung Heung, in the 1982 model</figcaption></figure>
+    <figure><a href="presentation/img/n_v_vats.jpg"><img loading="lazy" src="presentation/img/n_v_vats.jpg" alt="A sauce yard in the 1982 model"></a><figcaption>A sauce yard in the 1982 model</figcaption></figure>
+    <figure><a href="presentation/img/n_v_market.jpg"><img loading="lazy" src="presentation/img/n_v_market.jpg" alt="A street in the 1982 model"></a><figcaption>A street in the 1982 model</figcaption></figure>
+  </div>
+  <div class="links"><a class="btn" href="https://kevinjinn6.github.io/1982-viewer/">Open the 1982 story</a><a class="btn" href="https://github.com/kevinjinn6/1982-viewer">Its repository</a></div>
+
+  <h3 class="sec">One building, version after version</h3>
+  <p>The Lady Ho Tung Welfare Centre, from the first measured model on 30 October to the game on 5 December: 22 of the
+    versions, in order. Scroll sideways.</p>
+  <div class="strip">
+      <figure><img loading="lazy" src="presentation/img/it00.jpg" alt="Version 1: measured model"><figcaption><b>v01</b> 30 Oct · measured model<span>three.js</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it01.jpg" alt="Version 2: measured model"><figcaption><b>v02</b> 30 Oct · measured model<span>three.js</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it02.jpg" alt="Version 3: measured model"><figcaption><b>v03</b> 30 Oct · measured model<span>three.js</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it03.jpg" alt="Version 4: site build"><figcaption><b>v04</b> 30 Oct · site build<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it04.jpg" alt="Version 5: site build"><figcaption><b>v05</b> 30 Oct · site build<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it05.jpg" alt="Version 6: the author&#x27;s model"><figcaption><b>v06</b> 10 Nov · the author&#x27;s model<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it06.jpg" alt="Version 7: the author&#x27;s model"><figcaption><b>v07</b> 10 Nov · the author&#x27;s model<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it07.jpg" alt="Version 8: site build"><figcaption><b>v08</b> 10 Nov · site build<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it08.jpg" alt="Version 9: author&#x27;s model in the site"><figcaption><b>v09</b> 10 Nov · author&#x27;s model in the site<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it09.jpg" alt="Version 10: scene file"><figcaption><b>v10</b> 11 Nov · scene file<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it10.jpg" alt="Version 11: light"><figcaption><b>v11</b> 11 Nov · light<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it11.jpg" alt="Version 12: light"><figcaption><b>v12</b> 11 Nov · light<span>Blender</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it12.jpg" alt="Version 13: light: Prompt F v1"><figcaption><b>v13</b> 12 Nov · light: Prompt F v1<span>Blender Cycles</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it13.jpg" alt="Version 14: light: Prompt F v3"><figcaption><b>v14</b> 12 Nov · light: Prompt F v3<span>Blender Cycles</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it14.jpg" alt="Version 15: light: Prompt F v4"><figcaption><b>v15</b> 12 Nov · light: Prompt F v4<span>Blender Cycles</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it15.jpg" alt="Version 16: light: Prompt F v6"><figcaption><b>v16</b> 12 Nov · light: Prompt F v6<span>Blender Cycles</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it16.jpg" alt="Version 17: light: 09:30 sun"><figcaption><b>v17</b> 12 Nov · light: 09:30 sun<span>Blender Cycles</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it17.jpg" alt="Version 18: light: Prompt F v8"><figcaption><b>v18</b> 12 Nov · light: Prompt F v8<span>Blender Cycles</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it18.jpg" alt="Version 19: light: Prompt F v10"><figcaption><b>v19</b> 12 Nov · light: Prompt F v10<span>Blender Cycles</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it19.jpg" alt="Version 20: light: Prompt F v11"><figcaption><b>v20</b> 12 Nov · light: Prompt F v11<span>Blender Cycles</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it20.jpg" alt="Version 21: baked, in the browser"><figcaption><b>v21</b> 12 Nov · baked, in the browser<span>three.js</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/it21.jpg" alt="Version 22: the game (r14)"><figcaption><b>v22</b> 5 Dec · the game (r14)<span>three.js</span></figcaption></figure>
+  </div>
+  <div class="grid2">
+      <figure><a href="presentation/img/m_renders750.jpg"><img loading="lazy" src="presentation/img/m_renders750.jpg" alt="750 test renders of the 1982 scene in 84 render runs, 11–24 November 2026, counted from the files on disk."></a><figcaption>750 test renders of the 1982 scene in 84 render runs, 11–24 November 2026, counted from the files on disk.</figcaption></figure>
+      <figure><a href="presentation/img/m_site_numbers.jpg"><img loading="lazy" src="presentation/img/m_site_numbers.jpg" alt="The village archive: every building, water body, pathway and contour is modelled in 3D."></a><figcaption>The village archive: every building, water body, pathway and contour is modelled in 3D.</figcaption></figure>
+      <figure class=wide><a href="presentation/img/wall_756.jpg"><img loading="lazy" src="presentation/img/wall_756.jpg" alt="A wall of the Blender test renders: the 750 of the 1982 scene, and in the last six places new ones from Ho Sheung Heung."></a><figcaption>A wall of the Blender test renders: the 750 of the 1982 scene, and in the last six places new ones from Ho Sheung Heung.</figcaption></figure>
+  </div>
+  <p>A few of those test renders, made in Blender on the way to the game.</p>
+  <div class="grid3">
+    <figure><a href="presentation/img/wip_hall_board.jpg"><img loading="lazy" src="presentation/img/wip_hall_board.jpg" alt="The waiting hall's notice-board wall, 13 November"></a><figcaption>The waiting hall's notice-board wall, 13 November</figcaption></figure>
+    <figure><a href="presentation/img/wip_calendar.jpg"><img loading="lazy" src="presentation/img/wip_calendar.jpg" alt="A test of ageing the wall: the clock and the 1982 calendar, 20 November"></a><figcaption>A test of ageing the wall: the clock and the 1982 calendar, 20 November</figcaption></figure>
+    <figure><a href="presentation/img/wip_vats.jpg"><img loading="lazy" src="presentation/img/wip_vats.jpg" alt="The soy sauce yard for a cut scene, 21 November"></a><figcaption>The soy sauce yard for a cut scene, 21 November</figcaption></figure>
+    <figure><a href="presentation/img/wip_soy_above.jpg"><img loading="lazy" src="presentation/img/wip_soy_above.jpg" alt="The same yard from above, an early draft, 20 November"></a><figcaption>The same yard from above, an early draft, 20 November</figcaption></figure>
+    <figure><a href="presentation/img/wip_garden.jpg"><img loading="lazy" src="presentation/img/wip_garden.jpg" alt="The gardens, a test render, 13 November"></a><figcaption>The gardens, a test render, 13 November</figcaption></figure>
+    <figure><a href="presentation/img/wip_court.jpg"><img loading="lazy" src="presentation/img/wip_court.jpg" alt="The court between the two buildings, 12 November"></a><figcaption>The court between the two buildings, 12 November</figcaption></figure>
+    <figure><a href="presentation/img/wip_stl_junction.jpg"><img loading="lazy" src="presentation/img/wip_stl_junction.jpg" alt="Shek Tsai Leng, an early pass, 17 November"></a><figcaption>Shek Tsai Leng, an early pass, 17 November</figcaption></figure>
+    <figure><a href="presentation/img/wip_taxi_solid.jpg"><img loading="lazy" src="presentation/img/wip_taxi_solid.jpg" alt="The taxi ride, blocked out before lighting, 5 December"></a><figcaption>The taxi ride, blocked out before lighting, 5 December</figcaption></figure>
+    <figure><a href="presentation/img/wip_taxi_wear.jpg"><img loading="lazy" src="presentation/img/wip_taxi_wear.jpg" alt="A test of wear on the taxi, 29 November"></a><figcaption>A test of wear on the taxi, 29 November</figcaption></figure>
+  </div>
+
+  <h3 class="sec">The people</h3>
+  <div class="grid2">
+      <figure><a href="presentation/img/m_concept_build.jpg"><img loading="lazy" src="presentation/img/m_concept_build.jpg" alt="Each person starts as a concept sheet, made with an image model from the author's brief. Claude builds the figure in Blender, by script, version after version."></a><figcaption>Each person starts as a concept sheet, made with an image model from the author's brief. Claude builds the figure in Blender, by script, version after version.</figcaption></figure>
+      <figure><a href="presentation/img/m_closeups.jpg"><img loading="lazy" src="presentation/img/m_closeups.jpg" alt="Every version is rendered close up and in its poses, and checked, before the next."></a><figcaption>Every version is rendered close up and in its poses, and checked, before the next.</figcaption></figure>
+      <figure><a href="presentation/img/m_rig.jpg"><img loading="lazy" src="presentation/img/m_rig.jpg" alt="Rigging still needs human checks: the body's weights, clothing, and props need visual testing."></a><figcaption>Rigging still needs human checks: the body's weights, clothing, and props need visual testing.</figcaption></figure>
+      <figure><a href="presentation/img/m_people.jpg"><img loading="lazy" src="presentation/img/m_people.jpg" alt="18 people built, 158 build versions, 75 animation clips."></a><figcaption>18 people built, 158 build versions, 75 animation clips.</figcaption></figure>
+  </div>
+
+  <h3 class="sec">The cutscenes and VR</h3>
+  <div class="grid2">
+      <figure><a href="presentation/img/m_scrub.jpg"><img loading="lazy" src="presentation/img/m_scrub.jpg" alt="The busy village, a dramatised memory: twenty-seven people and a dog, one camera. A staged scene, not a record."></a><figcaption>The busy village, a dramatised memory: twenty-seven people and a dog, one camera. A staged scene, not a record.</figcaption></figure>
+      <figure><a href="presentation/img/m_vr360.jpg"><img loading="lazy" src="presentation/img/m_vr360.jpg" alt="VR headset videos are rendered in 4K to wrap around the player."></a><figcaption>VR headset videos are rendered in 4K to wrap around the player.</figcaption></figure>
+  </div>
+  <p>VR testing was done to take the desktop game to VR.</p>
+  <div class="grid3">
+      <figure><img loading="lazy" src="presentation/img/test0.jpg" alt="1982, the front lawn · both eyes"><figcaption>1982, the front lawn · both eyes<span>VR · the Quest 2 emulator in Chrome</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/test1.jpg" alt="the headset readout: fps, draw calls, frame times"><figcaption>the headset readout: fps, draw calls, frame times<span>VR · emulator; these numbers are the Mac&#x27;s, not a Quest&#x27;s</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/test2.jpg" alt="a bug caught: Shek Tsai Leng&#x27;s 360 card titled &quot;The entrance&quot;"><figcaption>a bug caught: Shek Tsai Leng&#x27;s 360 card titled &quot;The entrance&quot;<span>VR · the Quest 2 emulator in Chrome</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/test3.jpg" alt="a gap between houses, looked at for black blocks"><figcaption>a gap between houses, looked at for black blocks<span>game-check · 5 Dec, after the bake</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/test4.jpg" alt="the present gardens: talking with the ecologist"><figcaption>the present gardens: talking with the ecologist<span>VR · the author on a real Quest 2, November 2026 (recording)</span></figcaption></figure>
+      <figure><img loading="lazy" src="presentation/img/test5.jpg" alt="frame time: 16.7 ms mean, 23.9 ms 95th"><figcaption>frame time: 16.7 ms mean, 23.9 ms 95th<span>game-check · headless Chrome, 5 Dec</span></figcaption></figure>
+  </div>
+
+  <h3 class="sec">The sound</h3>
+  <div class="grid2">
+      <figure><a href="presentation/img/m_bird.jpg"><img loading="lazy" src="presentation/img/m_bird.jpg" alt="The theme began as a bird the author recorded: its first four notes, about two and a half octaves down."></a><figcaption>The theme began as a bird the author recorded: its first four notes, about two and a half octaves down.</figcaption></figure>
+      <figure><a href="presentation/img/m_sfx.jpg"><img loading="lazy" src="presentation/img/m_sfx.jpg" alt="Every sound effect is a recipe in code: the browser makes it as you play."></a><figcaption>Every sound effect is a recipe in code: the browser makes it as you play.</figcaption></figure>
+      <figure class=wide><a href="presentation/img/m_sound_scenes.jpg"><img loading="lazy" src="presentation/img/m_sound_scenes.jpg" alt="Each scene gets its own ambience, atmosphere, and sound."></a><figcaption>Each scene gets its own ambience, atmosphere, and sound.</figcaption></figure>
+  </div>
+
+  <h3 class="sec" id="music">The music</h3>
+  <!-- note_by: claude, 2026-12-13 (the author: "i want to show off the ho sheung heung and other songs that were made"):
+       six pieces (the finale score taken out by the author, 2026-12-13: close to the Ho Sheung Heung theme; the author has listened to the tracks: "its good") prepared by the sound director agent (audio_drafts/showcase/tracks.json); lines after that record -->
+  <p>Six pieces of music from the game and its trailer. Each plays on its own.</p>
+  <ol class="music">
+    <li><div><b>Ho Sheung Heung theme</b><span class="st">not yet in the game · 1:40</span><p>The music for Ho Sheung Heung and the walk to the tall tree, ending on A major. The scene is not yet in the game.</p></div><audio class="trk" controls preload="none" src="presentation/audio/music/01_ho_sheung_heung_theme.m4a"></audio></li>
+    <li><div><b>Trailer song</b><span class="st">in the trailer · 1:16</span><p>The theme arranged for an orchestra of sampled instruments. It is the music of the trailer.</p></div><audio class="trk" controls preload="none" src="presentation/audio/music/02_trailer_song.m4a"></audio></li>
+    <li><div><b>The welfare centre, December 1982</b><span class="st">in the game · 0:46</span><p>The background music of the 1982 scenes. The game generates it in the browser as it runs; this is a recording of the game, over the scene's sparrows.</p></div><audio class="trk" controls preload="none" src="presentation/audio/music/03_welfare_centre_1982.m4a"></audio></li>
+    <li><div><b>Map jump: the gardens to Shek Tsai Leng</b><span class="st">in the game · 0:36</span><p>Plays over the map between the gardens and Shek Tsai Leng, and sags flat as the map arrives.</p></div><audio class="trk" controls preload="none" src="presentation/audio/music/04_map_jump_gardens_to_shek_tsai_leng.m4a"></audio></li>
+    <li><div><b>Shek Tsai Leng: the stuck voice</b><span class="st">in the game · 1:07</span><p>The music of the Shek Tsai Leng scene, slow and tuned slightly flat. It loops there in place of birdsong; this is its first minute.</p></div><audio class="trk" controls preload="none" src="presentation/audio/music/05_shek_tsai_leng_stuck_voice.m4a"></audio></li>
+    <li><div><b>Shek Tsai Leng: the bell theme</b><span class="st">in the game · 0:20</span><p>The theme played once on a bell, in Shek Tsai Leng's flat tuning. It sounds at the first look at the soy sauce vats.</p></div><audio class="trk" controls preload="none" src="presentation/audio/music/06_shek_tsai_leng_bell_theme.m4a"></audio></li>
+  </ol>
+  <h3 class="sec">The code and the checks</h3>
+  <div class="grid2">
+      <figure><a href="presentation/img/m_loc.jpg"><img loading="lazy" src="presentation/img/m_loc.jpg" alt="Under all of it, code: scripts for Blender, the game in the browser, and the tools between."></a><figcaption>Under all of it, code: scripts for Blender, the game in the browser, and the tools between.</figcaption></figure>
+      <figure><a href="presentation/img/m_skills.jpg"><img loading="lazy" src="presentation/img/m_skills.jpg" alt="Framework, skills, agents and hooks built into the game code."></a><figcaption>Framework, skills, agents and hooks built into the game code.</figcaption></figure>
+      <figure><a href="presentation/img/m_gates.jpg"><img loading="lazy" src="presentation/img/m_gates.jpg" alt="They sit as gates on the path from Blender to the browser."></a><figcaption>They sit as gates on the path from Blender to the browser.</figcaption></figure>
+      <figure><a href="presentation/img/m_tokens.jpg"><img loading="lazy" src="presentation/img/m_tokens.jpg" alt="And they cost less each time: measured from the project's own session logs."></a><figcaption>And they cost less each time: measured from the project's own session logs.</figcaption></figure>
+  </div>
+
+  <h2 id="evidence">Evidence and fiction <span class="zh">證據鏡</span></h2>
+  <p>The villagers, what they say and the scenes they act out are dramatised. They are composites, not real people. Turn on
+    the evidence lens (<kbd>L</kbd>) and click on something to see where it comes from, its date, and how certain it is. The
+    present-day scenes are set around 2024 and built from fieldwork in 2026.</p>
+  <div class="tiers">
+    <div><b style="background:#2f6b3a">Sourced</b><span>Shown in a dated source.</span></div>
+    <div><b style="background:#2c5d8f">Rule-based</b><span>From a written rule.</span></div>
+    <div><b style="background:#8a6a1f">Inferred</b><span>A guess. Not certain.</span></div>
+    <div><b style="background:#5a5a5a">Analogue</b><span>A stand-in. Not evidence.</span></div>
+    <div><b style="background:#a02c1c">Dramatised</b><span>Composite people, invented lines.</span></div>
+    <div><b style="background:#5b3a7a">Counterfactual</b><span>Your choices changed the answer. The lens reveals truth.</span></div>
+  </div>
+  <div class="grid2">
+      <figure class=wide><a href="presentation/img/m_traced.jpg"><img loading="lazy" src="presentation/img/m_traced.jpg" alt="Every factual line cites a row in the source log, where a skill fact-checks it back to its source."></a><figcaption>Every factual line cites a row in the source log, where a skill fact-checks it back to its source.</figcaption></figure>
+  </div>
+  <h3 class="sec">Real-looking is not the same as true</h3>
+  <p>AI renders can pass for real photographs, and an AI film can pass for footage. One film in the game, the soy sauce
+    worker's memory, was made with Google Gemini from a base Blender film, which invented some buildings and textures, but the
+    idea is preserved. It is labelled AI. The code was written with Claude Code (Anthropic).</p>
+
+  <h2 id="boards">Board and sources</h2>
+  <p>The printed board from the review of 10 December 2026, and the two credits and sources sheets that went with it.</p>
+  <div class="docs">
+    <figure><a href="presentation/img/board.jpg"><img loading="lazy" src="presentation/img/board.jpg" alt="The presentation board"></a><figcaption><b>The board</b>, 24 × 36 in</figcaption></figure>
+    <figure><a href="presentation/img/sources_p1.jpg"><img loading="lazy" src="presentation/img/sources_p1.jpg" alt="Credits and sources, page 1"></a><figcaption><b>Credits and sources</b>, page 1</figcaption></figure>
+    <figure><a href="presentation/img/sources_p2.jpg"><img loading="lazy" src="presentation/img/sources_p2.jpg" alt="Credits and sources, page 2"></a><figcaption><b>Credits and sources</b>, page 2</figcaption></figure>
+  </div>
+  <div class="links"><a class="btn" href="presentation/doc/one-line-two-villages_board.pdf">Board (PDF, 4 MB)</a><a class="btn" href="presentation/doc/one-line-two-villages_sources.pdf">Credits and sources (PDF, 5 MB)</a></div>
+  <h3 class="sec">Research behind the game</h3>
+  <!-- note_by: claude, 2026-12-13 (the author: "yes add assignment 1 and 4") -->
+  <p>Two of my written assignments for the graduate project this game belongs to: the project statement, and the site analysis
+    and programming for the edge between the two villages.</p>
+  <div class="links"><a class="btn" href="presentation/doc/one-line-two-villages_project-statement.pdf">Project statement (PDF, 4 pages)</a><a class="btn" href="presentation/doc/one-line-two-villages_site-analysis.pdf">Site analysis and programming (PDF, 7 pages)</a></div>
+
+  <h2 id="vr">VR</h2>
+  <div class="vr" style="margin:0 0 30px">
+    <p>In a VR headset (Quest Browser), open one of these links, then press <b>Enter VR</b>.</p>
+    <div class="play">
+      <a class="main" href="game/test/index.html?scene=sc-lhtwc-1982-lit&present=baked&amp;xr">VR: December 1982</a>
+      <a class="alt" href="game/test/index.html?scene=sc-lhtwc-present-lit&amp;xr">VR: the present gardens</a>
+      <a class="alt" href="game/test/index.html?scene=sc-stl-present-lit&from=sc-lhtwc-present-lit&amp;xr">VR: Shek Tsai Leng</a>
+    </div>
+    <p>Two films play all around you in the headset: walking in through the front door in 1982, and the busy Shek Tsai Leng
+      as the last resident remembers it. These open them directly.</p>
+    <div class="play">
+      <a class="alt" href="game/test/index.html?scene=sc-lhtwc-1982-lit&present=baked&amp;xr&amp;film360=1">VR: the entrance in 360°</a>
+      <a class="alt" href="game/test/view360.html?film=stl">VR: the busy Shek Tsai Leng in 360°</a>
+    </div>
+  </div>
+
+  <h2 id="credits">Credits</h2>
+  <div class="credits">
+    <p><b>Game, models, photographs and field recordings:</b> Kevin Jinn.</p>
+    <p><b>Map, terrain and survey data.</b> Contains data from the Lands Department (and CEDD where applicable), HKSAR Government, obtained via the CSDI Portal (portal.csdi.gov.hk). The HKSAR Government owns the intellectual property rights in the data and in all copies of it. Traced, resampled and combined by Kevin Jinn; the Government is not responsible for this reconstruction.</p>
+    <p>Data used: Digital Orthophoto DOP1000-1982; 1:1000 survey sheets, series HP1C, editions nearest 1982; 5 m DTM; 3D Visualisation Map (the present-day surroundings); True Digital Orthophoto 2025 (placing present-day features) -- Lands Department.</p>
+    <p><b>Terrain north of the boundary:</b> produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.</p>
+    <p><b>Vegetation and materials:</b> botaniq and materialiq by polygoniq, used under licence (as rendered impostors, baked
+      textures and a few hero plants).</p>
+    <p><b>Characters:</b> built with MPFB 2 (MakeHuman assets, CC0); animations from Mixamo (Adobe).</p>
+    <p><b>Sound:</b> the author's field recordings; a clinic murmur by martian on Freesound (CC0); other sounds and the music
+      are generated in the game, on a theme from the author's own recording.</p>
+    <p><b>Pictures in the game (10):</b> the author's photograph.</p>
+    <p><b>Pictures in the game (7):</b> recreation by the author, after a photograph displayed on the verandah (original: University of Hong Kong Libraries or unconfirmed).</p>
+    <p><b>Picture in the game (1):</b> caption text by the makers of the verandah exhibition, typeset for the game.</p>
+    <p><b>Pictures in the game (2):</b> Contains Lands Department and CEDD data, HKSAR Government, via the CSDI Portal (portal.csdi.gov.hk); the Government owns the intellectual property rights in the data and in all copies of it. Reconstruction by Kevin Jinn; the Government is not responsible for it.</p>
+    <p><b>Pictures in the game (4):</b> Contains Lands Department and CEDD data, HKSAR Government, via the CSDI Portal (portal.csdi.gov.hk); the Government owns the intellectual property rights in the data and in all copies of it. Reconstruction by Kevin Jinn; the Government is not responsible for it. River line: © OpenStreetMap contributors, ODbL. Land use: Planning Department, Land Utilization in Hong Kong 2024, via CSDI.</p>
+    <p><b>Picture in the game (1):</b> own work (render); polygoniq trees through the windows (rendered); no HIA images.</p>
+    <p><b>Picture in the game (1):</b> own work (render); contains Lands Department data via the CSDI Portal (CSDI_CREDIT in the credits); polygoniq botaniq and materialiq (rendered); "Old Bicycle" by Tidominer (CC BY 4.0, credit in the credits); the people built in Blender with MPFB2 (CC0 assets), animated with Mixamo clips.</p>
+    <p><b>Film in the game (cs-lhtwc-entrance, reconstruction (render)):</b> own work (render and score); polygoniq trees through the windows (rendered); no HIA images.</p>
+    <p><b>Film in the game (cs-soy-factory, AI-generated (Google Gemini) from the author's Blender film; dramatised):</b> generated with Google Gemini from the author's own Blender film and character (own work), picture and sound; no orthophoto shown.</p>
+    <p><b>Film in the game (cs-map-jump-gardens-stl, reconstruction (render); the camera move is a drawing choice):</b> own work (render); contains Lands Department and CEDD data via the CSDI Portal (CSDI_CREDIT in the credits; CREDIT_SHORT on the frames); the Dec 1982 orthophoto DOP1000-1982 (LandsD); polygoniq botaniq trees and plants (rendered); Lot 279 towers analogue massing.</p>
+    <p><b>Film in the game (cs-map-jump-stl-hsh_part1, reconstruction (render); the taxi's drive and the camera move are drawing choices):</b> own work (render); contains Lands Department and CEDD data via the CSDI Portal (CSDI_CREDIT in the credits); polygoniq botaniq trees and plants (rendered); the Hong Kong taxi model (CC BY, Goedude, Sketchfab: credit in the credits); Lot 279 towers analogue massing.</p>
+    <p><b>Film in the game (cs-lhtwc-long-valley, the author's footage, present day):</b> own work (the author's footage); people unnamed, full frame only (faces not resolvable at 720p; checked frame by frame every 1.5-2 s, 2026-11-25).</p>
+    <p><b>Film in the game (cs-ending, the game's ending: maps, stills of the game and five of the author's photographs; the people dramatised):</b> own work (drawing, game captures, the author's photographs of 19 July and 1 August 2026); contains Lands Department and CEDD data via the CSDI Portal (CSDI_CREDIT in the credits; CREDIT_SHORT on the frames): the orthophotos DOP1000-1982 and TDOP 2025, the lot register, building footprints and Village Environs (Lands Department), the works areas traced by the project from the CEDD layout plans in the March 2024 LegCo paper (the tracing own-work; the plans reference-only, never shown), the land resumed from the Lands Department's resumption plans; the game stills show rendered polygoniq botaniq plants; no person in any of the five photographs; the old resident's face in the game stills is a generated portrait, not a likeness of anyone (docs/character_style_present.md); no legible telephone number, shop, sales or contractor's name; the vehicle registration plates in IMG_9040 and the lorry-door text, pump maker's name and site notices in IMG_5561 are not blurred and are not legible at the film's size (checked at 5x); no Cha Guo stills, no HIA images, no HKU-held panel photographs, no clip audio.</p>
+    <p><b>Film in the game (cs-lhtwc-entrance-360, reconstruction (render)):</b> own work (render); polygoniq trees through the windows (rendered); no HIA images.</p>
+    <p><b>Film in the game (cs-stl-busy-360, reconstruction (render); the people and their doings dramatised):</b> own work (render); contains Lands Department data via the CSDI Portal (CSDI_CREDIT in the credits); polygoniq botaniq and materialiq (rendered); "Old Bicycle" by Tidominer (CC BY 4.0, credit in the credits); the people built in Blender with MPFB2 (CC0 assets), animated with Mixamo clips; sound generated with Google Gemini.</p>
+    <p><b>Film in the game (cs-stl-busy-flat, reconstruction (render); the people and their doings dramatised):</b> own work (render); contains Lands Department data via the CSDI Portal (CSDI_CREDIT in the credits); polygoniq botaniq and materialiq (rendered); "Old Bicycle" by Tidominer (CC BY 4.0, credit in the credits); the people built in Blender with MPFB2 (CC0 assets), animated with Mixamo clips; sound generated with Google Gemini.</p>
+    <p><b>3D models in the game:</b> <a href="https://sketchfab.com/3d-models/tree-sparrow-c50de81196d54c19acc7ede12e7d66d6">スズメ Tree sparrow</a> by Tit_birdy, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (changed: turned, scaled to life size, decimated, textures reduced, its stump and base cut away and re-posed); <a href="https://sketchfab.com/3d-models/pardal-domestico-house-sparrow-bb7cbf097231481788b06a2a062e32b0">Pardal Doméstico / House Sparrow</a> by Arribada Club, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (changed: turned, scaled to life size, decimated, textures reduced); <a href="https://sketchfab.com/3d-models/pombo-comum-rock-dove-ce371f5cfed844de816f178b0577a7f6">Pombo Comum / Rock Dove</a> by Arribada Club, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (changed: turned, scaled to life size, decimated, textures reduced); <a href="https://sketchfab.com/3d-models/labrador-dog-1f56cfbab07e4fe49b5d9e521c82073a">Labrador Dog</a> by kenchoo (Sketchfab), after "Dog" by all of life, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (changed: recoloured, reduced and animated for this project).</p>
+    <p><b>3D models in the scenes:</b> "Hong Kong Taxi" by Goedude (Sketchfab, uid b4e5ecc01a6e41e9a383302e728c8535, published 2022-09-11), CC Attribution 4.0; recoloured green (New Territories), reduced, plates blanked; "Industrial cart (middlepoly)" by Zuckergelee (knorke), Sketchfab uid 8bc88c3dbd8e46a590f6f742acde004a, CC BY 4.0 (the licence is recorded in the file); scaled; "Isuzu Cargo Base Truck" by VückyZ (Sketchfab uid 6f5765ef13294287b5d14df4ba64d5bf), CC BY 4.0; cab repainted, goods body, cage, roof and load added; "Low Poly 2013 Toyota HiAce" by Alvin.Woodly (Sketchfab uid f83b4ed4d8534efb81def77b6c1b642d), CC BY 4.0; rear door opened, load added, badges and plate blanked; "Old Bicycle" by Tidominer (Sketchfab uid 17ab00cb733443a2b552a2b620a68087), CC BY 4.0; "RUSTY TRUCK" by randombug (Sketchfab uid 0e44906698d74142a58cd90addbba927), CC BY 4.0; lettering and number plates painted out of the texture (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    <p><b>Software:</b> three.js and js-yaml (MIT), the Draco decoder (Apache-2.0, Google), Noto Sans TC and Noto Serif TC
+      (SIL Open Font License 1.1). Licences: <a href="game/vendor/README.md">game/vendor/README.md</a>.</p>
+    <p><b>Films on this page:</b> satellite image: contains modified Copernicus Sentinel data 2025; border: OpenStreetMap contributors (ODbL); locator map: Natural Earth (public domain); footage and photographs of 19 July and 1 August 2026: the author; the films' score is played on VSCO 2 Community Edition samples (Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell), CC0; the busy village's street sound was generated with Google Gemini (dramatised); character concept sheets were generated with ChatGPT from the author's prompts and approved by the author.</p>
+  </div>
+
+  <details class="tests">
+    <summary>Headset tests</summary>
+    <p>Shek Tsai Leng in VR with faster drawing, if the ordinary link runs slowly. Lightest is the fastest; Ordinary is the usual one.</p>
+    <div class="play">
+      <a class="alt" href="game/test/index.html?scene=sc-stl-present-lit&from=sc-lhtwc-present-lit&amp;xr&amp;xrarray=1&amp;xrscale=0.6&amp;xrtex=lo">Lightest</a>
+      <a class="alt" href="game/test/index.html?scene=sc-stl-present-lit&from=sc-lhtwc-present-lit&amp;xr&amp;xrarray=1&amp;xrscale=0.6">Faster</a>
+      <a class="alt" href="game/test/index.html?scene=sc-stl-present-lit&from=sc-lhtwc-present-lit&amp;xr&amp;xrarray=1">Arrays</a>
+      <a class="alt" href="game/test/index.html?scene=sc-stl-present-lit&from=sc-lhtwc-present-lit&amp;xr&amp;xrarray=0">Ordinary</a>
+    </div>
+    <div class="play">
+      <a class="alt" href="vr/test/">Headset tests, step by step</a>
+      <a class="alt" href="game/test/xrreport.html">Headset report</a>
+    </div>
+  </details>
+
+  <footer>Kevin Jinn · Arch 540 · December 2026 · game build r38, 10 December 2026 · shared for review and testing · please don't redistribute the files.</footer>
+</main>
+<script>
+(() => { const a = document.getElementById('theme'), b = document.getElementById('theme-btn'); if (!a || !b) return;
+  a.volume = 0.6;
+  const set = on => { b.textContent = on ? 'Pause the theme' : 'Play the theme'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  b.addEventListener('click', () => { if (a.paused) { document.querySelectorAll('video, audio.trk').forEach(v => v.pause()); a.play().then(() => set(true)).catch(() => set(false)); } else { a.pause(); set(false); } });
+  const vids = [...document.querySelectorAll('video, audio.trk')];
+  vids.forEach(v => v.addEventListener('play', () => { vids.forEach(o => { if (o !== v) o.pause(); }); if (!a.paused) { a.pause(); set(false); } }));   // one thing plays at a time (the author, 2026-12-13)
+})();
+</script>
+<div id="lb" role="dialog" aria-label="Picture" aria-hidden="true"><button type="button" aria-label="Close">Close ✕</button><img alt=""><p></p></div>
+<script>
+(() => { const lb = document.getElementById('lb'), im = lb.querySelector('img'), cap = lb.querySelector('p'); let back = null;
+  const close = () => { lb.classList.remove('on', 'tall'); lb.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lb-open'); im.removeAttribute('src'); if (back) back.focus({ preventScroll: true }); back = null; };
+  const open = (t, src) => { back = t.closest('a') || null; im.alt = t.alt || '';
+    const fcEl = t.closest('figure')?.querySelector('figcaption'), alt = (t.alt || '').trim();
+    const fc = fcEl ? [...fcEl.childNodes].map(n => n.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' · ').replace(/ · ([,.;:])/g, '$1') : '';
+    cap.textContent = !fc || alt.includes(fc) ? alt : (fc.length < 24 && alt ? alt + ' · ' + fc : fc);
+    im.onload = () => lb.classList.toggle('tall', im.naturalWidth >= 1500 && im.naturalHeight > im.naturalWidth * 1.2);   // the board and the sheets: full width, scroll
+    im.src = src; lb.scrollTop = 0; lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false'); document.body.classList.add('lb-open'); };
+  document.addEventListener('click', (e) => { if (lb.classList.contains('on')) { e.preventDefault(); close(); return; }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !e.target.closest) return;
+    const t = e.target.closest('main img'); if (!t) return;                       // every picture on the page, linked or not
+    const a = t.closest('a[href]'); if (a && !/\.(jpe?g|png|webp)$/i.test(a.getAttribute('href'))) return;   // a picture that is a link elsewhere stays one
+    e.preventDefault(); open(t, a ? a.href : t.currentSrc || t.src); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+})();
+</script>
+</body>
+</html>

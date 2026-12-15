@@ -1,0 +1,169 @@
+{
+ "layer_px": 1024,
+ "layers": [
+  {
+   "id": 1,
+   "family": "sheet",
+   "normal": "edgestops_cc0/POLYHAVEN_rusty_metal_05/rusty_metal_05_nor_gl_1k.jpg",
+   "colour": "edgestops_cc0/POLYHAVEN_rusty_metal_05/rusty_metal_05_diff_1k.jpg",
+   "size_m": [
+    1.25,
+    1.25
+   ],
+   "px_per_m": [
+    819.2,
+    819.2
+   ],
+   "highpass_sigma_px": [
+    9.83,
+    9.83
+   ],
+   "rms_slope": 0.0486,
+   "albedo_ratio_p5_p95": [
+    0.51,
+    1.618
+   ]
+  },
+  {
+   "id": 2,
+   "family": "render",
+   "normal": "polyhaven_painted_concrete/painted_concrete_nor_gl_2k.jpg",
+   "colour": "polyhaven_painted_concrete/painted_concrete_diff_2k.jpg",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "px_per_m": [
+    512.0,
+    512.0
+   ],
+   "highpass_sigma_px": [
+    6.14,
+    6.14
+   ],
+   "rms_slope": 0.0467,
+   "albedo_ratio_p5_p95": [
+    0.53,
+    1.683
+   ]
+  },
+  {
+   "id": 3,
+   "family": "steel",
+   "normal": "edgestops_cc0/POLYHAVEN_green_metal_rust/green_metal_rust_nor_gl_1k.jpg",
+   "colour": "edgestops_cc0/POLYHAVEN_green_metal_rust/green_metal_rust_diff_1k.jpg",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "px_per_m": [
+    1024.0,
+    1024.0
+   ],
+   "highpass_sigma_px": [
+    12.29,
+    12.29
+   ],
+   "rms_slope": 0.0158,
+   "albedo_ratio_p5_p95": [
+    0.897,
+    1.095
+   ]
+  },
+  {
+   "id": 4,
+   "family": "timber",
+   "normal": "edgestops_cc0/POLYHAVEN_rough_wood/rough_wood_nor_gl_1k.jpg",
+   "colour": "edgestops_cc0/POLYHAVEN_rough_wood/rough_wood_diff_1k.jpg",
+   "size_m": [
+    0.5,
+    0.5
+   ],
+   "px_per_m": [
+    2048.0,
+    2048.0
+   ],
+   "highpass_sigma_px": [
+    24.58,
+    24.58
+   ],
+   "rms_slope": 0.1688,
+   "albedo_ratio_p5_p95": [
+    0.452,
+    1.589
+   ]
+  },
+  {
+   "id": 5,
+   "family": "concrete",
+   "normal": "polyhaven_2k/POLYHAVEN_concrete-floor-02_nor-gl-2k.jpg",
+   "colour": "polyhaven_2k/POLYHAVEN_concrete-floor-02_diff-2k.jpg",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "px_per_m": [
+    512.0,
+    512.0
+   ],
+   "highpass_sigma_px": [
+    6.14,
+    6.14
+   ],
+   "rms_slope": 0.0859,
+   "albedo_ratio_p5_p95": [
+    0.469,
+    1.934
+   ]
+  },
+  {
+   "id": 6,
+   "family": "tile",
+   "normal": "edgestops_cc0/AMBIENTCG_Porcelain003/Porcelain003_1K-JPG_NormalGL.jpg",
+   "colour": null,
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "px_per_m": [
+    1024.0,
+    1024.0
+   ],
+   "highpass_sigma_px": [
+    12.29,
+    12.29
+   ],
+   "rms_slope": 0.0064,
+   "albedo_ratio_p5_p95": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": 7,
+   "family": "rust",
+   "normal": "walls1982/sheet_2_WS03_nor.jpg",
+   "colour": "walls1982/sheet_2_WS03_diff.jpg",
+   "size_m": [
+    1.412,
+    1.91
+   ],
+   "px_per_m": [
+    725.2,
+    536.1
+   ],
+   "highpass_sigma_px": [
+    8.7,
+    6.43
+   ],
+   "rms_slope": 0.3096,
+   "albedo_ratio_p5_p95": [
+    0.351,
+    1.69
+   ]
+  }
+ ],
+ "highpass_m": 0.012,
+ "note_by": "claude",
+ "made_by": "tools/make_detail_normals.py"
+}

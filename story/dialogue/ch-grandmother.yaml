@@ -1,0 +1,253 @@
+# The grandmother, the front lawn, December 1982. The English lines are the author's own words (typed 2026-11-11),
+# kept word for word. She is fiction, dramatised from the ecologist's account as the author retells it (an
+# unrecorded conversation: SL-ECO-011, local). Cantonese (zh): Claude's draft, to be checked.
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-grandmother
+  name: { en: Old woman, zh: 阿婆 }   # not "Grandmother" in 1982: who she is lands after the jump (the author, 2026-11-12);
+                                       # her notebook page is re-titled then (title_present)
+  epoch: 1982-12
+  tier: dramatised
+  basis: dramatised from the ecologist's account, retold by the author (SL-ECO-011)
+  scene: sc-lhtwc-1982
+  spot: spot_grandmother_1982
+  model: game/assets/characters/ch-grandmother.glb   # Prompt H; clips idle, rest, talk, walk, nod
+  idle: walking past with a basket; stops to rest in the shade of the tall tree (the author)
+  blip: { pitch: mid, timbre: soft }
+  note_by: author
+  zh_by: claude
+
+start:                   # the planting quest (2026-11-15): a discovery, not forced (the author: the game need not be
+                         # linear). She gives the young tree only (1) when you wander to the edge (call_back) or (2) when
+                         # you've looked at the bare earth by the walkway (game.saw_bare_spot) and come back to her
+  - { if: [game.planted_tree, thanked], go: thanks_again }   # 2026-11-24 review: -181 once, not word for word every time
+  - { if: game.planted_tree, go: thanks }
+  - { if: game.has_sapling, go: reminder }
+  - { if: [met_before, game.saw_bare_spot], go: spot_offer }
+  - { if: [met_before, { at_least: 2, of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before] }], go: seedling_offer }   # route 3 (the author, 2026-11-24: "eventually tells you about the tree"): she asks herself once you've been waiting a while
+  - { if: met_before, go: greet_again }   # 2026-11-24 (the author, "apply all"): a short line on a repeat visit
+  - { go: greet }
+
+boxes:
+
+  greet:
+    lines:
+      # 174-175: the author's lines (2026-11-12), grounding the player: unwell, from Kwu Tung, at the nearest clinic.
+      # Edited after the claim check (2026-11-12): "been inside" (she stands on its lawn), "centre", "nearest clinic"
+      # (not "the only hospital": SL-LHTWC-062 names Pok Oi and the Fanling clinic farther off), "Kwu Tung village" (the
+      # 1982 name; "Kwu Tung North" is the NDA's planning name, 2010s). The minibus line was cut: untraced, and Kwu
+      # Tung's centre is ~0.4 km away.
+      - id: dlg-lhtwc-1982-174
+        zh: "靚仔！你個樣唔係幾舒服噃。入過何東夫人醫局未呀？"
+        en: "Hey you! You look a bit unwell. Have you been inside the Lady Ho Tung centre yet?"
+        sl: [SL-LHTWC-032, SL-LHTWC-019]
+        note_by: author (edited by claude after the claim check)
+    set: [met_before, game.met_old_woman]   # as the box opens (Esc at the reply counts as met); game.met_old_woman: read in
+                                            # the present by the ecologist (box met_her)
+    choices:          # the player answers her (the author, 2026-11-24: the reply "I'm fine."); a menu needs two, so the
+                      # second is silence. Both lead on to the rest of her lines
+      - { text: "I'm fine.", zh: "我冇事。", go: greet_fine }
+      - { text: "(Say nothing.)", zh: "（唔出聲。）", go: greet_quiet }
+
+  greet_fine:
+    lines:
+      - id: dlg-lhtwc-1982-255
+        zh: "咁嘅面色仲話冇事？入去俾醫生睇吓啦。"   # (zh matched to the author's new English, 2026-12-10; zh_by: claude)
+        en: "With that colour? Better see the doctor inside."
+        sl: []
+        note_by: claude
+    go: greet_rest
+
+  greet_quiet:
+    lines:
+      - id: dlg-lhtwc-1982-256
+        zh: "唔多講嘢呀？唔緊要。"
+        en: "Not one for talking? Never mind."
+        sl: []
+        note_by: claude
+    go: greet_rest
+
+  greet_rest:
+    lines:
+      - id: dlg-lhtwc-1982-175
+        zh: "你由古洞村嚟㗎嘛？最近嘅醫局就係呢間喇。"
+        en: "You came from Kwu Tung village, didn't you? This is the nearest clinic around here."
+        sl: [SL-EST-040, SL-LHTWC-019, SL-LHTWC-061, SL-LHTWC-062]
+        note_by: author (edited by claude after the claim check)
+      - id: dlg-lhtwc-1982-170
+        zh: "我就住喺嗰邊，塱原。嗰度啲地好，種乜都生得好。"
+        en: "I live just over there, in Long Valley. The land is good, and things grow well."
+        sl: [SL-ECO-011, SL-FARM-030, SL-EST-008]
+        cue: { camera: view_long_valley }   # the view turns to Long Valley as she names it (the author, 2026-11-24)
+      - id: dlg-lhtwc-1982-171
+        zh: "我哋一家會留喺度。總有一日，我啲孫會喺呢啲田度玩。"
+        en: "My family will stay. One day my grandchildren will play in these fields."
+        sl: []
+        note_by: author (tightened by claude 2026-11-24, the author approved)
+      - id: dlg-lhtwc-1982-280   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-lhtwc-1982-171
+        speaker: record
+        kind: gap
+        tier: sourced
+        zh: "我哋手上冇紀錄講一九八二年邊個耕呢啲田。佢係遊戲嘅角色，取材自一個孫女對塱原嫲嫲嘅回憶。"
+        en: "No record we hold says who farmed these fields in 1982. She is the game's, drawn from a granddaughter's memory of a grandmother in Long Valley."
+        sl: [SL-FARM-050, SL-ECO-011]
+        src: "a search of the project's sources; the ecologist's account"
+        note_by: claude
+        zh_by: claude
+    notebook: nb-old-woman
+    review: true      # XR repair 2026-11-29: lens on at a later visit, the -280 record missed here is said then (-171 and -280 only: no cues)
+    end: true
+
+  seedling_offer:         # route 3: a repeat visit once two of the three patients are met. Her basket holds the star fruit
+    lines:                # seedlings (the author, 2026-11-24; the model's basket is still to be filled). Dramatised
+      - id: dlg-lhtwc-1982-257
+        zh: "仲等緊呀？咁你順便幫我做樣嘢啦。"
+        en: "Still waiting? Then you can do something for me while you're at it."
+        sl: []
+        note_by: claude
+    go: sapling
+
+  greet_again:
+    lines:
+      - id: dlg-lhtwc-1982-251
+        if: not ch-nurse.met_before   # 2026-11-24 review: by progress (was the same line after everything was done)
+        zh: "仲喺出面呀？入去啦，佢哋就快叫號喇。"
+        en: "Still out here? Go on in, they'll be calling numbers."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-264
+        if: [ch-nurse.met_before, not ch-entrance-villager.met_before]
+        zh: "出嚟透吓氣呀？今日天氣啱晒種嘢。"
+        en: "Out for some air? It's a great day for planting."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-265
+        if: ch-entrance-villager.met_before
+        zh: "仲未走呀？你面色唔係幾好喎，靚仔。"
+        en: "Not gone yet? You don't look well."
+        sl: []
+        note_by: claude
+    end: true
+
+  # The planting quest (the author, 2026-11-15, after the review: plant the tree that becomes the next scene; the
+  # teacher's fetch quest). Claude's wording, dramatised, no facts: she gives the young tree that the player plants at
+  # the end of the walkway (sc-lhtwc-1982 read hs_tree_courtyard), the star fruit tree of the present (SL-LHTWC-065).
+  spot_offer:             # route 2: you've looked at the bare earth by the walkway
+    lines:
+      - id: dlg-lhtwc-1982-183
+        zh: "你望過走廊尾嗰笪泥地未？我一直想有人喺度種返啲嘢。"
+        en: "Seen that bare patch at the end of the walkway? I've been hoping someone would plant something there."
+        sl: []
+        note_by: claude
+    go: sapling
+
+  sapling:                # reached from call_back (route 1) and spot_offer (route 2); every line only while the tree
+    lines:                # is still hers, so a second call-back doesn't give it twice
+      - id: dlg-lhtwc-1982-176
+        if: [not game.has_sapling, met_before]   # met_before: never on the first call-back (the author, 2026-11-24)
+        zh: "嚟，拎住。一棵楊桃苗，我自己種出嚟嘅。"
+        en: "Here, take this. A young star fruit tree. I grew it myself."
+        sl: []
+        note_by: claude
+        cue: { event: { give_item: sapling }, at: end }
+      - id: dlg-lhtwc-1982-177
+        if: [not game.has_sapling, met_before]
+        zh: "幫我種喺走廊盡頭，石板地側邊。醫局門口有棵果樹，先似樣。"
+        en: "Plant it for me at the end of the walkway, by the paving. A clinic should have a fruit tree."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-178
+        if: [not game.has_sapling, met_before]
+        zh: "淨係佢自己，一陣風就吹冧。入面長櫈上個耕田阿嬸，可能有啲竹同繩。"
+        en: "On its own the wind will knock it over. The farmer on the bench inside might have some bamboo and string."   # "knock it over": the author's wording (dlg-lhtwc-1982-223), 2026-11-16
+        sl: []
+        note_by: claude
+    notebook: nb-young-tree
+    end: true
+
+  reminder:
+    lines:
+      - id: dlg-lhtwc-1982-179
+        if: not game.has_stake
+        zh: "仲拎住呀？入去問長櫈上面個耕田阿嬸攞啲竹同繩啦。"
+        en: "Still carrying it? Ask the farmer on the bench inside for some bamboo and string."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-180
+        if: game.has_stake
+        zh: "竹同繩都攞到喇？去走廊盡頭，石板地側邊，種落去啦。"
+        en: "You've got the bamboo stake? Then plant it at the end of the walkway, by the paving."
+        sl: []
+        note_by: claude
+    end: true
+
+  thanks:
+    lines:
+      - id: dlg-lhtwc-1982-181   # echoes her own line 171 (the grandchildren in these fields)
+        zh: "好喇。總有一日，佢會結果畀我哋食。"
+        en: "Good. One day it'll bear fruit for us to eat."
+        sl: []
+        note_by: claude
+        cue: { anim: nod }
+    set: [thanked]
+    end: true
+
+  thanks_again:       # 2026-11-24 review: a repeat visit after the planting. Dramatised, no facts
+    lines:
+      - id: dlg-lhtwc-1982-266
+        zh: "仲喺度？唔知叫咗你個號碼未呢。"
+        en: "Still here? I wonder if your number's been called."
+        sl: []
+        note_by: claude
+    end: true
+
+  call_back:             # the walk boundary (scene bounds: call): she calls the player back toward the centre.
+    set: [game.met_old_woman]
+    lines:              # The author's words, typed 2026-11-12. SL-LHTWC-019: after 1973 a welfare centre giving
+      - id: dlg-lhtwc-1982-263   # 2026-11-24 review: once the player has been inside, she doesn't ask again. Dramatised
+        if: ch-nurse.met_before
+        zh: "靚仔！唔好行咁遠喇，返嚟呢邊啦。"
+        en: "Hey you! Not so far, now. Back this way."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-172   # medical services to residents of the nearby villages. zh 靚仔 ("leng jai"): how an older
+                                 # Cantonese woman calls out to a young man or boy (the author's choice, 2026-11-12)
+        if: not ch-nurse.met_before   # 2026-11-24 review: only until the player has been inside
+        zh: "靚仔！你去過何東夫人醫局未呀？你都係為咗呢度先嚟㗎嘛？"
+        en: "Hey you! Have you visited the Lady Ho Tung centre? That's why you've come here, isn't it?"
+        sl: [SL-LHTWC-019]
+      - id: dlg-lhtwc-1982-173   # directions, while the view turns to the entrance (the author asked for them, 2026-11-12)
+        zh: "由正門入去啦，醫局就喺嗰邊。"
+        en: "Go in by the front door, the centre's right over there."
+        if: not ch-nurse.met_before
+        sl: []
+        note_by: claude
+        cue: { camera: plaque_name_panel }
+      - id: dlg-lhtwc-1982-182   # route 1 (the author's idea, 2026-11-15): wander to the edge and she gives you the young tree;
+        if: [not game.has_sapling, met_before]   # only once she has greeted you (the author, 2026-11-24: "at the game start if you
+                                                 # go backwards ... that should just be the hey you prompt")
+        zh: "你咁鍾意周圍行，順便幫我做樣嘢。"
+        en: "And since you like wandering about, you can do something for me."
+        sl: []
+        note_by: claude
+    go: sapling
+
+notebook:
+  nb-old-woman:             # re-titled once game.present is set (the engine reads title_present); Claude's wording
+    title: The old woman on the lawn
+    title_present: The ecologist's grandmother
+    summary: She says she lives just over there, in Long Valley, where the land is good, and that her family will stay.
+    sl: []
+    tier: dramatised
+    note_by: claude
+  nb-young-tree:            # the planting quest (2026-11-15); Claude's wording
+    title: The old woman's young tree
+    title_present: The star fruit tree
+    summary: She gave you a young star fruit tree to plant at the end of the walkway, by the paving. It needs a bamboo stake against the wind.
+    sl: []
+    tier: dramatised
+    note_by: claude

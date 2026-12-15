@@ -1,0 +1,203 @@
+# The soy sauce worker, the side room (Consultation Room), December 1982. From story/drafts/dialogue_1982_draft.md
+# (Prompt C, 2026-11-11). No source describes the 1982 production steps, workforce or smell (SL-SOY-060, -061), so
+# "How is it made?" hands over to the memory video (cs-soy-factory: a 1982 reconstruction, AI-enhanced, not made
+# yet). Cantonese (zh): Claude's draft, to be checked. 2026-11-12 story pass: greet and greet_again no longer
+# mention the doctor.
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-soy-worker
+  name: { en: Soy sauce worker, zh: 醬園工人 }
+  epoch: 1982-12
+  tier: dramatised
+  basis: composite of sourced facts on the Kwu Tung sauce yards
+  scene: sc-lhtwc-1982
+  spot: spot_soy_worker_1982
+  model: game/assets/characters/ch-soy-worker.glb   # Prompt H (v3); standing; clips idle, rest, talk, nod (nod layered on idle)
+  idle: a hand wrapped in a cloth, waiting for it to be dressed
+  blip: { pitch: mid, timbre: wood }
+  note_by: claude
+  zh_by: claude
+
+start:
+  - { if: [game.has_crate, not game.returned_crate], go: crate }   # the garage's crate (the author, 2026-11-16): he sees it first
+  - { if: met_before, go: greet_again }
+  - { go: greet }
+
+boxes:
+
+  greet:
+    lines:
+      - id: dlg-lhtwc-1982-071   # was -060 ("once the doctor's in"): about three doctor lines in the scene, not nine
+        zh: "我喺醬園割親隻手，等緊入換藥室包紮。"
+        en: "Cut my hand at the yard. Waiting my turn for the dressing room."
+        sl: [SL-SOY-011, SL-SOY-049, SL-LHTWC-035]
+        note_by: claude
+      - id: dlg-lhtwc-1982-076   # the hint to the garage (the author, 2026-11-16: she says she left it; no crate with her
+        if: not game.has_crate   # until the player brings it). Dramatised, no facts
+        zh: "入嚟嗰陣，我將箱吉樽擺低咗喺車房嗰邊。一隻手擔唔到。"
+        en: "I left a crate of empties out by the garage on my way in. Couldn't carry it one-handed."
+        sl: []
+        note_by: claude
+    set: [game.crate_asked]   # the worker has spoken of the crate (2026-11-24): the draft pick-up at the garage waits for this (scene items.crate.act)
+    go: menu
+
+  greet_again:
+    lines:
+      - id: dlg-lhtwc-1982-072   # was -061 ("Still no doctor.")
+        zh: "仲等緊。你都係？"
+        en: "Still waiting. You too?"
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-077   # the hint again, until the crate is taken
+        if: not game.has_crate
+        zh: "箱吉樽應該仲喺車房嗰邊。我走得急，擺低咗喺度。"
+        en: "That crate will still be out by the garage. I left it there in a hurry."
+        sl: []
+        note_by: claude
+    set: [game.crate_asked]
+    go: menu
+
+  crate:              # the player brings the crate of empties found in the garage (scene file items: crate). Claude's wording,
+    lines:            # dramatised, no facts: no source describes the yards' bottles or crates (SL-SOY-061). The flag
+                      # game.returned_crate is read again at Shek Tsai Leng (docs/stl_scene_brief.md, addendum 2026-11-16)
+      - id: dlg-lhtwc-1982-073
+        zh: "你拎咗個箱返嚟！唔該晒你。"
+        en: "You brought the crate! Thanks for doing that."
+        sl: []
+        lens_note: "Invented: the crate and its empties are the game's. No source we have describes how the yards' sauce was bottled or carried in 1982."   # lens, 2026-11-24; SL-SOY-061 covers production, not bottles or crates (claim check 2026-11-25, the author: "yes apply all nine")
+        note_by: claude
+        cue: { sound: crate_set_glass }   # the crate set down at his feet as the box opens (it appears there then: game.returned_crate):
+                                          # the wood on the floor, the bottles settling; once, as the box opens only once (2026-11-28,
+                                          # the author: "good for the new sounds"; sound.js crate_set_glass, generated; ?crateset=0)
+      - id: dlg-lhtwc-1982-074
+        zh: "擺低喺我側邊啦。包好隻手我就擔返去。"
+        en: "Put it down by me. I'll carry it back once my hand's seen to."
+        sl: []
+        note_by: claude
+      # dlg-lhtwc-1982-075 ("That crate's older than you are") cut (the author, 2026-11-27: "its cheesy. cut it. maybe she
+      # just thanks me, and the chinese says thank you leng jai"); the id is retired, never re-used
+      - id: dlg-lhtwc-1982-277   # zh 靚仔 ("leng jai") as the grandmother's (dlg-lhtwc-1982-172); en plain, as hers are
+        zh: "多謝你呀，靚仔。"
+        en: "Thank you."
+        sl: []
+        note_by: claude
+        cue: { event: { set_flag: game.crate_handed }, at: end }   # the task-done chime (discovery), as the planting's (the author, 2026-11-27)
+    set: [game.returned_crate]   # set as the box opens (he has seen it); the garage's read and Shek Tsai Leng test it
+    go: menu
+
+  menu:
+    lines:
+      - id: dlg-lhtwc-1982-062
+        zh: "你唔係醬園嘅人。想知啲乜？"
+        en: "You're not from the yards. What do you want to know?"
+        sl: []
+    choices:   # topics stay and can be heard again (the author, 2026-11-24: "what if the player missed something?")
+      - { text: "Why are the yards out here?", zh: "點解醬園會喺呢度？", go: why_here }
+      - { text: "What do you make?", zh: "你哋做啲乜？", go: make }
+      - { text: "How is it made?", zh: "點樣整㗎？", go: how }
+      - { text: "Take care of that hand.", zh: "小心隻手呀。", go: bye }
+
+  why_here:
+    lines:
+      - id: dlg-lhtwc-1982-063
+        zh: "整醬要地方，一行行醬缸要曬太陽。市區啲地太貴喇。"
+        en: "Sauce needs space: rows of vats out in the sun. In town the land got too expensive."
+        sl: [SL-SOY-001, SL-SOY-002]
+      - id: dlg-lhtwc-1982-249   # her day (the author, 2026-11-24). The weighted lids are seen in 2025 (SL-SOY-026, the old-style
+                                 # vats); that they were weighted the same way in 1982 is inferred. Typhoon nights: dramatised
+        zh: "一掛風球，我哋就要走出去，逐個缸蓋壓返個木框。"
+        en: "When the typhoon signals go up, we're out there weighting every lid with a wooden frame."
+        sl: [SL-SOY-026, SL-SOY-049]
+        note_by: claude
+      - id: dlg-lhtwc-1982-064   # 2026-11-24: in her voice ("my yard": one of the four that bought together, SL-SOY-018)
+        zh: "我哋醬園一九六一年同另外三間一齊搬嚟，夾錢喺煙寮買咗幅農地，再分嚟用。"
+        en: "My yard came out here with three others in 1961. They bought farmland at Yin Liu together and carved it up."   # years in full (villager_kit.md), 2026-11-24 review
+        sl: [SL-SOY-018, SL-SOY-039]
+        note_by: claude
+      - id: dlg-lhtwc-1982-284   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): A, the character says more, sourced
+        lens: true
+        answers: dlg-lhtwc-1982-064
+        zh: "嗰陣荃灣要發展做新市鎮，調源要搵過地方，我哋就同佢哋夾份。"
+        en: "Tsuen Wan was being made a new town then, so Tiu Yuen had to find new ground, and we went in with them."
+        sl: [SL-SOY-018]
+        src: "ETNET 2025, Tiu Yuen's shop history"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-1982-285   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-lhtwc-1982-064
+        speaker: record
+        kind: backs
+        tier: sourced
+        zh: "二〇二五年一篇老舖紀錄寫，調源同另外三間醬園一九六一年合資買入煙寮農地。佢係邊一間，冇紀錄講：佢係幾個人合成嘅角色。"
+        en: "A shop history of 2025 has Tiu Yuen and three other makers buying farmland at Yin Liu together in 1961. Which yard is hers, no source says: she is a composite."
+        sl: [SL-SOY-018, SL-SOY-039]
+        src: "ETNET 2025 and 2023, Hong Kong old shops records"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-1982-065
+        zh: "入嚟條路又窄又多彎，不過貨車都入得。"
+        en: "The road in is narrow and all bends, but the lorries still get through."
+        sl: [SL-SOY-009]
+    set: [heard_why]
+    notebook: nb-yards-came
+    go: menu
+
+  make:
+    lines:
+      - id: dlg-lhtwc-1982-066
+        zh: "豉油、麵豉、辣椒醬、蠔油，乜都有，都係人人鍾意嘅嘢。"
+        en: "Soy sauce, bean paste, chilli sauce, oyster sauce, all sorts of things people like."
+        sl: [SL-SOY-021]
+      - id: dlg-lhtwc-1982-067   # 2026-11-24: her bench (dramatised); how she cut the hand stays untold
+        zh: "仲有糖薑，我就係做糖薑嗰邊。大部分運去歐洲：英國、荷蘭、德國。"
+        en: "And crystallised ginger, that's my bench. Most of it ships to Europe: Britain, Holland, Germany."
+        sl: [SL-SOY-022]
+        note_by: claude
+      - id: dlg-lhtwc-1982-248   # the pressure on the yards in 1982 is the mainland's cheaper ginger, not the government (the author,
+                                 # 2026-11-24). SL-SOY-062: after reform and opening (from 1978) sales fell step by step; ginger
+                                 # stopped in the late 1980s (SL-SOY-023). "The boss says": hearsay, no year claimed
+        zh: "不過一季少過一季。老闆話大陸嗰邊而家做得平過我哋。"
+        en: "Fewer orders every season though. The boss says over the border they make it cheaper now."
+        sl: [SL-SOY-062, SL-SOY-023]
+        note_by: claude
+    set: [heard_make]
+    notebook: nb-yards-made
+    go: menu
+
+  how:
+    lines:
+      - id: dlg-lhtwc-1982-068
+        zh: "講唔清楚，不如畀你睇吓。"
+        en: "Easier to show you than tell you."
+        sl: []
+        lens_note: "No source describes how the Kwu Tung yards made their sauce in 1982 (SL-SOY-061). The film that follows is a reconstruction."   # lens, 2026-11-24
+        cue: { event: { play_video: cs-soy-factory }, at: end }
+      - id: dlg-lhtwc-1982-069
+        zh: "總之，醬園就係咁。"
+        en: "Anyway. That's the yards."
+        sl: []
+    set: [heard_how]
+    go: menu
+
+  bye:
+    lines:
+      - id: dlg-lhtwc-1982-070
+        zh: "慢慢行。"
+        en: "Go easy."
+        sl: []
+    set: [met_before]
+    end: true
+
+notebook:
+  nb-yards-came:
+    title: Why the yards came
+    summary: Sauce yards needed open ground; priced out of the city, firms bought farmland at Yin Liu together in 1961.
+    sl: [SL-SOY-001, SL-SOY-002, SL-SOY-018]
+  nb-yards-made:
+    title: What the yards made
+    summary: Soy sauce, bean paste, chilli and oyster sauce, and crystallised ginger for Europe. Once China opened up, cheaper mainland ginger took the market; Tiu Yuen's ginger sales fell until it stopped making it in the late 1980s.
+    sl: [SL-SOY-021, SL-SOY-022, SL-SOY-062, SL-SOY-023]
+    note_by: claude

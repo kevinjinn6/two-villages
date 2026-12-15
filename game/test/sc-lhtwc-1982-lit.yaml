@@ -1,0 +1,254 @@
+# The 1982 Lady Ho Tung scene with BAKED LIGHTING (Prompt F, 2026-11-12): the same cast, dialogue, doors and walk area
+# as sc-lhtwc-1982-play (included), in the baked export of tools/blender/prompt_f_bake.py. Open with
+# game/test/?scene=sc-lhtwc-1982-lit   (G toggles the atmosphere off/on for slower machines)
+# Lighting, sky, fog, bloom, grade, sun shafts, dust and wind are the ANALOGUE tier (a drawing choice). The bake of
+# 2026-11-15 13:19 uses the morning sun the author chose on 2026-11-12 (21 Dec 1982 ~09:30 HKT, az 135.05, el 28.0;
+# scene_light.json): a chosen hour, analogue. (The 12:41 sun of DOP1000-1982, the sourced one, was the earlier bakes'.)
+
+include:
+  - sc-lhtwc-1982-play.yaml
+
+scene:
+  id: sc-lhtwc-1982-play          # the same scene id: flags, the door rule and the dialogue are shared with the preview
+  title: Lady Ho Tung Welfare Centre, December 1982
+  epoch: 1982-12
+  dialogue_folder: ../../story/dialogue/
+  environment: game/assets/scenes/sc-lhtwc-1982/sc-lhtwc-1982.glb   # local only (gitignored); scene_light.json, lm/, sky beside it
+  start_marker: spot_player_start_1982
+  start_title: Lady Ho Tung Welfare Centre, December 1982
+  start_note: "The nurse and the grandmother are their built models; the other
+    villagers are placeholder figures until their animations exist. G: atmosphere on/off."
+
+xr_start:                 # WHERE A HEADSET SESSION BEGINS (XR startup repair, 2026-11-30; note_by: claude; test_scene xrStartPose). The start
+                          # marker (spot_player_start_1982, E 828249 N 840386) is 6 m outside the lawn's walk area (bounds 1982-12, whose north
+                          # apex is N 840380): a keyboard walks in from it, but on the Quest a head's sway there called the old woman back at
+                          # once. A fresh start in a headset begins here instead: 4 m inside the apex on the lawn (floor 14.53 mPD, 0.4 m clear
+                          # all round), the entrance 28 m ahead (a 28.1 m walk to it). Only a fresh default start; arrivals and resumed places
+                          # are kept unless outside the walk area. Facing: towards door_entrance, set once at the placement
+  '1982-12': { E: 828249, N: 840376, face_to: door_entrance }
+
+xr_merge:                 # THE HEADSET'S STATIC SURFACES IN FEWER DRAWS (Quest rendering pass, 2026-11-30; note_by: claude; xr.js xrMerge).
+                          # Only these meshes' primitives, and only where their headset materials draw alike, within a cell_m grid
+                          # cell: the walls, roofs, floors and fixed fittings, the village roofs, the site walls. Never the doors
+                          # (Door_MB, bk_lht_doors: they open), the people, the items, the trees or cards. ?xrmerge=0 to compare
+  meshes: [bk_lht_shell, bk_lht_shell_wallprops, bk_lht_FloorInt, bk_lht_Tiles, bk_lht_Wood_furniture, bk_village, bk_site, bk_forecourt]
+  cell_m: 12
+
+entrance_film:            # (2026-11-24, the author: "both ends at the front door") cs-lhtwc-entrance: plays once, on the step
+                          # in through the front door (door_entrance) in 1982. The player is glided to the doorway view
+                          # (start_pose), the film fades in over it, goes in to the clock and the board and back, and fades
+                          # out onto the same view. Test: ?film=now. (Was cs-lhtwc-waiting-push, 2026-11-21: anywhere in the
+                          # rooms, ending at the hall centre.)
+  video: cs-lhtwc-entrance
+  epoch: '1982-12'
+  flag: game.seen_cs_entrance          # a new flag: testers who saw the old film see this one
+  at: door_entrance
+  radius_m: 1.6
+  start_pose: [245.8881, 16.9000, 1082.5887, 3.0597, 0, 60]
+  end_pose:   [245.8881, 16.9000, 1082.5887, 3.0597, 0, 60]
+  glide_s: 0.5
+  xfade_in_s: 0.5
+  xfade_s: 1.0
+  duck_s: 11.5
+  card_after_s: 4                      # (the author, 2026-11-24) the scene's name card (story/scenes/sc-lhtwc-1982.yaml
+                                       # arrival_title) goes up as the film fades out, held 4 s; also after a skip
+
+deferred_cast:           # (2026-11-26, the author: spread out the first load; the entrance film hides what is inside) the people who are only
+                         # inside the welfare centre are not fetched with the scene (~23 MB, after every other download): they load in the
+                         # background after the first frame and the film waits for them (test_scene.js startDeferred). They load up front
+                         # instead when the film cannot hide them: seen already, ?film=off, a start inside the rooms. ?nodefer: all up front
+  characters: [ch-nurse, ch-farmer, ch-pond-worker, ch-soy-worker, ch-crowd-a, ch-crowd-b, ch-crowd-c, ch-crowd-d]
+  lock:                  # the west verandah's door into the hall (the way in the film is not played from): shut until the film has played, by an
+                         # invisible box across the doorway (baked open, so no model change, no re-bake). Plan frame EPSG:2326
+    box: { E: [828236.9, 828239.0], N: [840341.9, 840343.5] }
+    toast: This door is bolted. The way in is the front door.
+    toast_zh: 側門上了閂，請由正門進入。       # note_by: claude, awaiting the author's wording
+
+seat_fit:                 # A SEATED PERSON MOVED IN THEIR OWN SEAT (Quest r3, 2026-11-30; note_by: claude; the author: a woman in the waiting room
+                          # cut through the bench, recording at ~67.5 s). test_scene.js Figure.loadModel: forward_m along the way they face,
+                          # up_m; the bench, the room and the marker untouched. Measured with tools/seat_fit_check.py and from behind
+                          # (work/checks/2026-11-30/xr_quest_r3/seat_shots): ch-crowd-c (the woman in the cardigan) reached 0.31 m behind her
+                          # spot, the backrest's face is 0.22 m behind it: 0.12 m forward clears it, her feet stay on the floor
+  ch-crowd-c: { forward_m: 0.12 }
+haze:                     # the atmosphere's fog replaces the preview haze (kept for the ground skirt's reach)
+  near_m: 35
+  far_m: 160
+
+pass_through:             # (game/src/collider.js) baked leaves the player snagged on: drawn, not collided (the author, 2026-11-16)
+  - { mesh: '^bk_lht_doors', plan: [8.8, 11.0, -1.25, -0.35], y: [15.25, 17.8],
+      why: "the north entrance (Door_MB_02 L/R, the way to the nurse): the model's leaves at 85 / 69 deg left a 0.3 m lane just inside" }
+  - { mesh: '^bk_lht_doors', plan: [9.7, 10.75, -4.75, -4.2], y: [15.25, 17.7],
+      why: "Door_MB_21, the hall to the consultation room (the soy sauce worker): the model's leaf stands 80 deg open into the 0.7 m doorway" }
+  - { mesh: '^bk_lht_Wood_furniture', plan: [10.7, 11.75, -4.9, -3.45], y: [15.25, 16.35],
+      why: "the chair legs and seats just inside that door (knee height, under the hip ray): until the next bake moves them out of the lane" }
+  - { mesh: '^bk_lht_(Wood_furniture|FloorInt)', plan: [10.8, 12.0, -4.55, -3.75], y: [15.4, 18.0],
+      why: "TEMPORARY (the author, 2026-11-16: walk-through now, the desk moved at the next bake): the model's vinyl-topped desk,
+            its chairs and the screen stand right behind that door; a lane through them to the soy sauce worker (the floor kept)" }
+atmosphere:               # game/src/atmosphere.js; tuned against the Blender stills (work/blender/renders/sc-lhtwc-1982/)
+  # the baked ground (2026-11-15, the author: "we need to fix the ground, it doesn't look good"): the terrain's bake has ground
+  # albedos of ~0.02-0.05 and its shade fell to black; gain 2.5 = a dry-soil albedo (~0.1), lift raises only the darkest
+  # (the woodland floor); grain: the fine soil near the eye. Compared at gain 1 / 2.5 / 3.5 (?tgain= ?tlift= ?grain=)
+  # the buildings' backs in the woodland's shade (2026-11-16, the author: still a little dark): a floor on lightmapped surfaces
+  # outdoors (atmosphere.js wall_floor). Rooms excluded: rectangles 8 cm inside each block's OUTER wall faces (plan a, b; the
+  # model's MB_ExtWalls, BG_ExtWalls; the latrine has no playable inside), so the inner faces count as indoors, the outer outdoors; less
+  # the Bungalow's open courtyard (BG_CourtyardTiles, 8 cm past its walls' faces). ?wfloor= to compare
+  wall_floor: { irr: 0.08, top_y: 19.35, interiors: [[0.08, 19.58, -12.2, -0.08], [26.03, 38.56, -13.83, 0.08]],
+                open: [[25.5, 35.08, -10.43, -3.35], [-1.0, 1.80, -12.3, -4.9], [17.48, 20.6, -12.3, -4.9]], glimpse_stops: 2,
+                spill_m: [0.25, 0.7],   # (2026-11-24, the author: the south doors and windows still black) seen from outdoors, what stands in an outside wall's thickness or just inside it (door leaves, fanlight bars, opened leaves) takes the wall's own floor: whole to 0.25 m in, none from 0.7 m; ?wspill=0 to compare (atmosphere.js)
+                cover: { irr: 0.2, rects: [[-1.0, 20.6, -15.0, -12.21], [-1.0, 1.80, -12.3, -4.9], [17.48, 20.6, -12.3, -4.9]] } }   # cover: the Main Block's south and side verandahs (the author, 2026-11-17: "the one wall still black"; its back wall baked ~0, the floor 0.08 left it dark brown); ?wcover= to compare. Side verandahs' rectangles reach 6 cm past the core walls' faces (a 1.736 / 17.54; they stopped 4 cm short, so those faces counted as rooms: the author, 2026-11-17, a west wall face still dark)
+                # rooms seen from outdoors lifted 2 stops (the author, 2026-11-16: black through the doors); ?glimpse= to compare
+  # open-air but roofed (the author, 2026-11-16: the walkway washed out at indoor exposure): the walkway and the Main
+  # Block's south and side verandahs (HIA plan: core walls at a 1.736 / 17.54, south wall b -11.84, columns -13.64) keep
+  # the outdoor exposure; the side verandahs are also 'open' for wall_floor above (not rooms)
+  outdoor_cover: [[19.6, 26.0, -7.3, -4.9], [-1.0, 20.6, -15.0, -12.25], [-1.0, 1.70, -12.3, -4.9], [17.58, 20.6, -12.3, -4.9],
+                  [19.66, 20.9, -15.0, 0.9], [-1.0, 0.0, -15.0, 0.9], [-1.0, 20.9, 0.0, 0.9]]   # + the eaves outside the walls (E, W, N)
+  terrain: { gain: 2.5, lift: 0.07 }   # lift: the shade's floor (dim soil tone x 0.07), 2026-11-15: tree shade behind the Bungalow read black
+  grain: { amp: 0.3 }
+  # the forecourt's concrete near the eye (the author, 2026-11-21: 'not sharp'): its baked colour was ~15 px a metre (a share
+  # of the roads' 2048 atlas); a grain tile multiplied in on that material. On the soft atlas the author chose 0.8 on a 1.2 m
+  # tile; since the same day the concrete ships its own colour image (~100 px a metre, prompt_f_bake OWN_ALBEDO_1982) and the
+  # grain is 0.4 (the author: 0.8 buried the new cracks). ?sgrain=0 off, ?sgrain=amp,tile_m. work/checks/2026-11-21/forecourt_grain/
+  surface_grain: { match: 'x_alb_bk_forecourt_paving', amp: 0.4, scale_m: 1.2, near_m: 3, far_m: 30 }
+  # low mist lying on the ground, round the grass and the trunks (the author, 2026-11-17, after Kokiri Forest; game/src/
+  # groundmist.js): cards on open ground within half of centre (game metres), size and height ranges, opacity, fades;
+  # ?mist=0 off, ?mist=0.35 to compare. Off in the present (no fog there)
+  ground_mist: { count: 15, min_gap_m: 14, centre: [254, 1072], half: [38, 34], size_m: [7, 14], height_m: [0.3, 0.6], opacity: 0.10, light_rgb: [0.95, 0.93, 0.88], near_fade_m: [3, 9], far_fade_m: [70, 130], sway_m: 1.5, wind_deg: 225, ground: 'terrain|lawn|grass' }   # 2026-11-17 the author: subtler, not on paving (was 220 cards, 1.2-2.6 m, 0.22); then 50, fainter, staying put; then 0.18, a side-to-side glide; then "still too high ... only 10 throughout ... 0.10 ... random and low, not a puffball": 10 patches at least 16 m apart, 0.3-0.6 m high
+  fog: { near_m: 5, far_m: 150 }   # the author, 2026-11-17: more fog (a December 09:30 morning mist, no bake needed; compared 30-300 / 10-220 / 5-150 / 0-110: ?fog=near,far). Earlier: opened from 28-165 m now the distant backdrop stands beyond the 110 m edge (bake handoff section 7): the horizon no longer a pale band
+  # passing clouds (analogue), as the author's Blender set-up: a noise plane between sun and ground, its W animated:
+  # clear fraction, the sun a cloud takes, wind towards SW, how fast the clouds re-form (the beams were removed 2026-11-13)
+  # thin / detail (overnight 2026-11-13, the author: partial shade, not all dark or all light): a cloud's edge takes 35 % of
+  # the dimming, its core all of it; a finer sample breaks the edges into dapples; the edge ramp wider (soft 0.05 -> 0.10).
+  # ?cloudvar=0 in the URL gives the old shade back for comparing
+  clouds: { size_m: 600, cover: 0.50, soft: 0.10, dark: 0.82, thin: 0.35, detail: 0.35, wind_mps: 8, wind_deg: 225, evolve: 0.03, start_s: 4,   # the author, 2026-11-13: more frequent, more cover, more dramatic (shade 54 %, a cloud every ~29 s, the first ~7 s in)
+            sky: { opacity: 0.0, soften_hdri: 0.15 } }   # no drawn clouds in the sky (the author, 2026-11-13: the 600 m tile read as repeating, and at 0.25 still fake); the HDRI's own sky mostly unsoftened; the moving ground shadows stay (was opacity 0.85, soften 0.45)
+  # light shafts under the trees (overnight 2026-11-13, the author: the Ocarina of Time remake's woods; analogue): thin
+  # slanted strips from the crowns' undersides round the lawn down to the ground, only where the sun is out at that tree;
+  # crowns from the glb (hero trees, impostor cards), never typed. ?shafts=0 turns them off
+  # OFF in both eras (the author, 2026-11-13 ~11:00, after the overnight review: the woodland looked worse; back to the
+  # 11-12 sun rays at 0.45 in 1982, none in the present). Settings kept for a later try: set on: true
+  forest_shafts: { on: false, count: 10, intensity: 0.16, width_m: 0.30, colour: [1.0, 0.9, 0.72], range_m: [8, 45], spacing_m: 5, max_len_m: 22 }
+  backdrop: { radius_m: 140, haze_extra: 0.06 }   # the panorama ring (backdrop_1982.json beside the glb, named in scene_light.json)
+  bloom: { strength: 0.32, radius: 0.55, threshold: 0.92 }
+  # DETAIL NORMALS (2026-12-04, as Shek Tsai Leng's; the author: "lets start with this for the desktop"; note_by: claude): millimetre
+  # relief per material family on the baked surfaces (the welfare centre's render and dado walls, its doors' paint, quarry tile and
+  # roof pans, the huts' sheet, planks and rust). game/src/detailnormals.js; families from detail_fam/ beside the glb
+  # (tools/blender/detail_family_map.py on sc-lhtwc-1982-baked.blend); layers game/assets/textures/detail/ (CC0 and the author's
+  # own photo). A surface's relief, not a dated thing: no 1982 rule is touched. Desktop only (not on ?xr). Analogue. ?dn=0 to compare
+  detail_normals:
+    near_m: 2.5
+    far_m: 12
+    pix_m: [0.004, 0.011]
+    bias: 0.4
+    sky: 0.5
+    families:
+      sheet:    { tile_m: 1.25, normal: 1.4, albedo: 0.3, rough: 0.5 }
+      render:   { tile_m: 2.0,  normal: 1.3, albedo: 0.25, rough: 0.3 }
+      steel:    { tile_m: 1.0,  normal: 2.2, albedo: 0.8, rough: 0.5 }
+      timber:   { tile_m: 0.5,  normal: 0.5, albedo: 0.3, rough: 0.3 }
+      concrete: { tile_m: 2.0,  normal: 0.8, albedo: 0.25, rough: 0.3 }
+      tile:     { tile_m: 1.0,  normal: 4.0, albedo: 0.0, rough: 0.2 }
+      rust:     { tile_m: [1.412, 1.91], normal: 0.45, albedo: 0.6, rough: 0.5 }
+  grade: { contrast: 1.06, saturation: 1.05, warmth: 0.05, warmth_in: 0.03, lift: 0.025, gamma: 0.98, gain: 1.0, vignette: 0.15, grain: 0.035, greens: 0.04, blues: 0.0 }   # 1982: warm, fine grain; 2026-11-16 (the review): saturation 0.96 -> 1.05 (interiors were one beige wash), warmth_in 0.08 -> 0.03, vignette 0.24 -> 0.15
+  rays: { strength: 0.45, decay: 0.965, density: 0.85, threshold: 0.35, tint: [1.0, 0.86, 0.62] }   # sun rays through the clouds and the leaves
+  exposure_ev: { out: 0.4, in: 4.2 }   # stops, as the Blender stills (prompt_f_lhtwc.py ERA exposure)
+  adapt_s: 0.9
+  shafts: { intensity: 0.55, colour: [1.0, 0.86, 0.66] }
+  dust: { indoor: 450, outdoor: 320, shaft_each: 70, size: 0.035, colour: [1.0, 0.93, 0.8] }
+  wind: { strength: 0.5, speed: 0.75 }   # half strength, slower, as the present (the author, 2026-11-18: "you can do 1982 sway the same half strength"; was 1.0, 1.0)
+  impostor_clip: { bq_Tree_Olea-europaea_A_summer: 0.42 }   # the present's banyan crown without its own trunk (only in the present model; keep in step with sc-lhtwc-present-lit)
+  # the surfaces' reflections (game/src/atmosphere.js SPEC_GLSL, 2026-11-19): static probes of the baked scene, one per room
+  # (box measured from the walk's walls at load, plan frame) and one outdoors; 1.3 m over each floor. ?spec=0 to compare
+  # soft foliage edges (atmosphere.js foliageEdges): off here, on in the present. The author, 2026-11-21: keep OFF in 1982,
+  # preserving the current canopy density (ON made the crowns thinner and lighter; work/gfx_pass_2026-11-20/review/1_foliage_1982*.jpg)
+  foliage_a2c: false
+  hero_shadows: select   # hero trees cast runtime shadows only where a lit receiver (people, props, walk routes) can be (test_scene selectHeroShadows, 2026-11-21)
+  probes:
+    rooms:
+      - { name: waiting_hall, at: [242.6, 16.6, 1084.6] }     # the benches, and on its south wall the nurse's desk and the glazed dado (spot_nurse, hs_dado_tiles)
+      - { name: consultation, at: [248.3, 16.6, 1085.6] }     # the soy sauce worker, the fireplace (hs_fireplace_b)
+      - { name: bungalow, at: [271.4, 16.6, 1086.1] }         # the Bungalow's east room (plan a 35.5, b -2; hs_garage_crate)
+    outdoor: { at: [246.0, 16.8, 1075.0] }                    # the forecourt before the north entrance
+  characters: { sun: 1.0, sky: 1.0, indoor_sky: 0.035, indoor_sun: 0.0, room_probe: 0.9 }   # gfx pass: indoors the room probe (k 0.9) gives the window light; a small neutral fill (indoor_sky 0.035, was 0.07; 0 left the seated patients' lower bodies dark brown from the floor-only bounce, 2026-11-21)   # indoors: matched to the rooms' baked light (was 0.32 and the full sun: the people glowed; the author, 2026-11-12)
+  # after the time jump (atmosphere.js setEra; merged over the above). The author, 2026-11-13: the present is still
+  # bright afternoon, 1 Aug 16:00 HKT, the first stop of the present's day (gardens 16:00 -> Shek Tsai Leng ~17:15 ->
+  # Ho Sheung Heung ~18:15 golden -> Lot 279 ~18:45, just before sunset); a present-day look; NO fog, NO floating
+  # particles, no sun rays. The sun's direction is computed for a chosen hour (analogue tier, not a dated source); the
+  # same sun as make_scene_lhtwc_present.py PRESENT_SUN and prompt_f_lhtwc.py ERA['present']. Until the present has a
+  # bake of its own, the sky dome stays the 1982 one.
+  eras:
+    present:
+      sun: { azimuth_deg: 274.7, elevation_deg: 40.7, strength: 3.6, rgb: [1.0, 0.93, 0.83] }   # haze B (the author, 2026-11-16)
+      wind: { strength: 0.5, speed: 0.75 }   # the trees' sway in the present (the author, 2026-11-18: "a little too much"); keep in step with sc-lhtwc-present-lit
+      fog: { off: true }
+      dust: { off: true }
+      rays: { strength: 0 }
+      bloom: { strength: 0.18, radius: 0.5, threshold: 0.95 }   # only real highlights: glass, water
+      # present-day: crisp and clean, no film grain, little vignette (1982: warm, a little faded, fine grain)
+      grade: { contrast: 1.06, saturation: 1.04, warmth: 0.025, warmth_in: 0.02, lift: 0.015, gamma: 1.0, gain: 1.0, vignette: 0.12, grain: 0.0, greens: 0.12, blues: 0.15 }   # present (2026-11-16, the review): greens +12 %, blues -15 %, contrast 1.10 -> 1.06 with a little lift (the shade not crushed), warm highlights
+      exposure_ev: { out: 0.4, in: 1.2 }   # 'in' = under the verandah: the building is shut, no interior is played
+      # the passing clouds and the sun streaming through them (the author's Blender set-up; not the rays, which stay off),
+      # quiet: the FIRST 1982 setting (d066418, 2026-11-12: 66 % clear, a cloud takes 75 % of the sun, 2.4 km tile, slow
+      # re-forming), so it isn't obvious (the author, 2026-11-13). Wind towards the NE: the summer's south-west monsoon
+      # (1982 blows towards the SW). They come in slowly: the sky is clear at the jump; the clouds gather from 20 s over 90 s
+      # overnight 2026-11-13 (the author: the sun-and-cloud effect in the present too, the gardens especially; clouds "not
+      # obvious"): summer afternoon cumulus, broken and bright-edged: more variation (thin 0.30, detail 0.45, soft 0.09),
+      # not more darkness (dark stays 0.75)
+      clouds: { size_m: 2400, cover: 0.66, soft: 0.09, dark: 0.75, thin: 0.30, detail: 0.45, wind_mps: 9, wind_deg: 45, evolve: 0.015, fade_delay_s: 20, fade_in_s: 90 }
+      # the 16:00 sun is lower and further west than 1982's 09:30: longer, more slanted, warmer shafts; more of them, the
+      # gardens being thick with plants (round the gardens and the eco pond); no motes in the present
+      forest_shafts: { on: false, count: 12, intensity: 0.18, width_m: 0.34, colour: [1.0, 0.84, 0.60], range_m: [4, 50], spacing_m: 4.5, max_len_m: 26 }
+
+groundcover:              # the lawn's grass and, beyond it, the rough ground's long winter-dry grass and the woodland's leaf litter (cards, analogue): ported from the mockup sc-lhtwc-1982-grass (the author, 2026-11-15 'do it'; ported 2026-11-16)
+  set: game/assets/groundcover/gc-lawn-1982/   # local only (gitignored): tools/blender/groundcover_cards.py --set gc-lawn-1982
+  grows_on: '^bk_lawn_grass|^bk_terrain_near'    # the lawn and the near terrain (0-65 m)
+  cover_map:              # tools/make_cover_map_1982.py: R where cover may grow (0 on tracks, yards, roofs, plots, ponds;
+                          # 0.3 under tree cover), G long grass (the rough ground) vs short (the lawn); ?covermap=0 drops it
+    url: game/assets/scenes/sc-lhtwc-1982/cover_1982.png
+    bounds_EN: [828138.0, 840243.0, 828362.0, 840467.0]
+  brush: { long: brush_dry }   # the sound of walking through it (the author, 2026-11-28: "grass keep round 1 ... apply"; test_scene.js
+                          # brushAt, sound.js brush_dry): only in the long winter-dry grass of the rough ground (the cover map's G), one
+                          # soft dry sound a stride. Not on the mown lawn, not on the leaf litter. Generated, analogue. ?brush=0 leaves it out
+  radius_m: 26            # round the player (was 22 on the lawn alone); ?cover=0 leaves it out
+  spacing_m: 0.2
+  tint: [0.45, 0.42, 0.36]   # matched to the baked lawn's tone
+  shade_power: 1.0
+  shade_floor: 0.25       # under dense canopy the cards kept almost no light (black litter); the sky still lights the floor
+  mix:                    # the lawn: mown ryegrass; a medium green grass in both zones bridges the lawn's edge; the rough ground:
+                          # long winter-dry grass at 70 % of the first mockup (the author, 2026-11-15, as for the lawn grass), less bright
+    - { id: lawn_cut, zone: short, weight: 1.0, cover: 1, scale: [0.63, 0.91], top_from_deg: 28 }
+    - { id: lawn_cut_d, zone: short, weight: 0.8, cover: 1, scale: [0.63, 0.91], top_from_deg: 28 }
+    - { id: grass_a, zone: short, weight: 0.5, cover: 0.6, patch_m: 4, scale: [0.56, 0.84], top_from_deg: 28 }
+    - { id: dry_a, zone: short, weight: 0.3, cover: 0.38, patch_m: 9, scale: [0.56, 0.8], top_from_deg: 28 }
+    - { id: grass_b, weight: 0.5, cover: 0.8, patch_m: 5, scale: [0.7, 1.1], top_from_deg: 34, bright: 1.3 }    # either zone: the bridge
+    - { id: dry_a, zone: long, weight: 1.0, cover: 1, scale: [1.1, 1.8], top_from_deg: 40, bright: 1.8 }        # ~0.25-0.4 m
+    - { id: dry_d, zone: long, weight: 1.0, cover: 0.7, patch_m: 6, scale: [1.05, 1.95], top_from_deg: 40, bright: 1.8 }
+    - { id: grass_b, zone: long, weight: 0.6, cover: 1, scale: [1.0, 1.55], top_from_deg: 40, bright: 1.6 }
+    # leaf litter under the tree cover (the author, 2026-11-15; cover map B): fallen-leaf clumps lying flat, a few tufts stay
+    - { id: litter_a, zone: litter, weight: 2.0, cover: 1, scale: [0.8, 1.2], top_from_deg: 0, bright: 1.6 }
+    - { id: litter_b, zone: litter, weight: 1.2, cover: 1, scale: [0.8, 1.2], top_from_deg: 0, bright: 1.6 }
+
+# tools/game_check.py's screenshots (the game-check skill), the author's reports of 2026-11-17: the frosted panes from
+# outside, the south verandah's back wall, the west side verandah's face
+wildlife:                 # ONLY REALISTIC ANIMALS (the author, 2026-11-24): tree sparrows from a CC BY 4.0 specimen scan (credits.json);
+                          # the generated birds are gone. game/src/wildlife.js (2026-11-24): December 1982 has birds only (the dry season's cool: no butterflies,
+                          # dragonflies or cicadas). Tree sparrows (the 1982 bird bed is sparrows, MVI_5226) and spotted doves, both
+                          # long resident; generated after the author's photos of the Hong Kong Park boards (IMG_8749/8750), analogue;
+                          # places and numbers inferred. On the front lawn round the grandmother: they go up as you walk to her
+  - { kind: bird, species: tree_sparrow, n: 7, flock: true, avoid_cover: true, area: { marker: spot_grandmother_1982, r: 14 } }   # the scanned tree sparrow (CC BY 4.0), on bare ground near her
+
+check_views:
+  - { name: demo_exterior, pose: "263,16.8,1079.6,1.42,0.03,55" }        # 2026-11-20: the demo's matching exterior view, the same pose in both eras (each its own light)
+  - { name: front_windows, pose: "263,16.8,1079.6,1.42,0.03,55" }
+  - { name: south_verandah, pose: "251,16.7,1100.5,0.45,-0.05,60" }
+  - { name: west_verandah, pose: "228,16.8,1090,-1.5708,0.05,70" }
+  - { name: forecourt_join, pose: "255,17.2,1068,-2.6,-0.3,70" }        # 2026-11-18 (the author: 'where material meets ... open yard and ground')
+  - { name: bungalow_floor, pose: "271.4,17.0,1085.6,-1.5708,-0.6,60" }        # 2026-11-19 (the author: the floor by the crate blurred; albedo 4096)
+  - { name: crate_room_wall, pose: "272.3,16.9,1088.5,-0.3,0.25,75" }       # 2026-11-29 (the author: the tree "still shows through the wall in the soy sauce crate room"; the east wing north of the key map's notch: no leaves over the wall, cornice or window)
+
+# markers the page moves until the next 1982 export carries them (test_scene.js markers_move; runtime patch l82-villager-spot):
+# the old villager's stool back against the hall's north wall and 0.6 m further from the door (the author, 2026-11-30: "adjust
+# the old villager in 1982 scene closer to the wall so the player can walk past him without being blocked"): he sat 1 m into
+# the hall, 1.5 m from the door, on the way in (walks from the door to the west and south-west stopped 0.55 m from him). Frame
+# (a 7.7, b -0.72), was (8.4, -1.0); the source: make_scene_lhtwc.py INTERIOR and move_markers_1982.py
+markers_move:
+  spot_entrance_villager_1982: { E: 828243.79, N: 840347.46, why: "against the north wall, clear of the way in (2026-11-30)" }

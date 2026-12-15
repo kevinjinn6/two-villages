@@ -1,0 +1,543 @@
+{
+ "scene": "sc-stl-present",
+ "epoch": "present",
+ "sun": {
+  "azimuth_deg": 280.4,
+  "elevation_deg": 23.5,
+  "strength": 4.2,
+  "rgb": [
+   1.0,
+   0.86,
+   0.7
+  ],
+  "when": "2024-08-01 17:15 HKT"
+ },
+ "encode": 0.42,
+ "lm_log": [
+  14.0,
+  -10.0
+ ],
+ "sky": "sky_present.jpg",
+ "fog_rgb_linear": [
+  0.5288719726127418,
+  0.5537268097439028,
+  0.630154445380982
+ ],
+ "exposure_ev": {
+  "out": 0.8,
+  "in": 0.6
+ },
+ "view_transform": "AgX (Blender) / AgXToneMapping (three r160)",
+ "tier": "analogue: lighting, sky and the hour are drawing choices (the sun is computed for the chosen hour, not a dated source)",
+ "credit": "Sky: Poly Haven (CC0), Kloofendal 48d Partly Cloudy (Pure Sky). Contains data from the Lands Department (and CEDD where applicable), HKSAR Government, obtained via the CSDI Portal (portal.csdi.gov.hk). The HKSAR Government owns the intellectual property rights in the data and in all copies of it. Traced, resampled and combined by Kevin Jinn; the Government is not responsible for this reconstruction. Data used: LandsD 3D spatial data (terrain 2-SE-10A and building models). Models (CC BY 4.0): Poly Haven (CC0 1.0): dirt; positions read off LandsD 3D Visualisation Map textures (csdi-open-data, credit LandsD); \"Low Poly 2013 Toyota HiAce\" by Alvin.Woodly (Sketchfab uid f83b4ed4d8534efb81def77b6c1b642d), CC BY 4.0; rear door opened, load added, badges and plate blanked; \"RUSTY TRUCK\" by randombug (Sketchfab uid 0e44906698d74142a58cd90addbba927), CC BY 4.0; lettering and number plates painted out of the texture; \"Hong Kong Taxi\" by Goedude (Sketchfab, uid b4e5ecc01a6e41e9a383302e728c8535, published 2022-09-11), CC Attribution 4.0; recoloured green (New Territories), reduced, plates blanked; \"Industrial cart (middlepoly)\" by Zuckergelee (knorke), Sketchfab uid 8bc88c3dbd8e46a590f6f742acde004a, CC BY 4.0 (the licence is recorded in the file); scaled; \"Isuzu Cargo Base Truck\" by VückyZ (Sketchfab uid 6f5765ef13294287b5d14df4ba64d5bf), CC BY 4.0; cab repainted, goods body, cage, roof and load added; \"Old Bicycle\" by Tidominer (Sketchfab uid 17ab00cb733443a2b552a2b620a68087), CC BY 4.0; own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven; CC0 model, Poly Haven old_tyre.",
+ "source_blend": "…/blender/sc-stl-present-baked.blend",
+ "blender": "5.2.2 LTS",
+ "note": "present-day scenes set c. 2024, built from 2026 fieldwork; 2024-08-01 17:15 HKT, a chosen hour (analogue); plants are impostor cards of the botaniq stand-ins rendered under that sun",
+ "backdrop": "backdrop_present.json",
+ "credits": [
+  {
+   "object": "bk_stl_ground_soft",
+   "credit": "Poly Haven (CC0 1.0): dirt",
+   "rights": ""
+  },
+  {
+   "object": "bk_stl_facades_v2",
+   "credit": "positions read off LandsD 3D Visualisation Map textures (csdi-open-data, credit LandsD)",
+   "rights": ""
+  },
+  {
+   "object": "veh_van",
+   "credit": "\"Low Poly 2013 Toyota HiAce\" by Alvin.Woodly (Sketchfab uid f83b4ed4d8534efb81def77b6c1b642d), CC BY 4.0; rear door opened, load added, badges and plate blanked",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "veh_rusty_truck",
+   "credit": "\"RUSTY TRUCK\" by randombug (Sketchfab uid 0e44906698d74142a58cd90addbba927), CC BY 4.0; lettering and number plates painted out of the texture",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "veh_taxi",
+   "credit": "\"Hong Kong Taxi\" by Goedude (Sketchfab, uid b4e5ecc01a6e41e9a383302e728c8535, published 2022-09-11), CC Attribution 4.0; recoloured green (New Territories), reduced, plates blanked",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "prop_cart_0",
+   "credit": "\"Industrial cart (middlepoly)\" by Zuckergelee (knorke), Sketchfab uid 8bc88c3dbd8e46a590f6f742acde004a, CC BY 4.0 (the licence is recorded in the file); scaled",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "prop_cart_1",
+   "credit": "\"Industrial cart (middlepoly)\" by Zuckergelee (knorke), Sketchfab uid 8bc88c3dbd8e46a590f6f742acde004a, CC BY 4.0 (the licence is recorded in the file); scaled",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "prop_cart_2",
+   "credit": "\"Industrial cart (middlepoly)\" by Zuckergelee (knorke), Sketchfab uid 8bc88c3dbd8e46a590f6f742acde004a, CC BY 4.0 (the licence is recorded in the file); scaled",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "prop_cart_3",
+   "credit": "\"Industrial cart (middlepoly)\" by Zuckergelee (knorke), Sketchfab uid 8bc88c3dbd8e46a590f6f742acde004a, CC BY 4.0 (the licence is recorded in the file); scaled",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "veh_truck",
+   "credit": "\"Isuzu Cargo Base Truck\" by VückyZ (Sketchfab uid 6f5765ef13294287b5d14df4ba64d5bf), CC BY 4.0; cab repainted, goods body, cage, roof and load added",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "bk_stl_vehicles",
+   "credit": "\"Old Bicycle\" by Tidominer (Sketchfab uid 17ab00cb733443a2b552a2b620a68087), CC BY 4.0",
+   "rights": "open-licence (CC BY 4.0), credit required"
+  },
+  {
+   "object": "es_y1_west_line_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_y1_west_line_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_moveout_hand_trucks_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_moveout_hand_trucks_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_moveout_hand_trucks_2",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_lane_junk_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_lane_junk_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_square_west_rim_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_square_west_rim_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_square_east_rim_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_square_east_rim_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_square_east_rim_2",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_square_east_rim_3",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_square_south_rim_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_square_south_rim_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_belt_gap_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_belt_gap_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_lane_north_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_lane_north_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_walkway_north_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_walkway_north_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_road_south_of_taxi_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_road_south_of_taxi_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_works_cabin_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_works_piles_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_hoarding_banner_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_road_drain_lamps_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_refuse_point_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_refuse_point_1",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_y1_leaners_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "es_junction_leaners_0",
+   "credit": "own model (Blender, tools/blender/make_edgestops_stl.py, note_by: claude, 2026-11-25) after the runtime edge stops; CC0 textures: ambientCG, Poly Haven",
+   "rights": "own-work; textures open-licence (CC0)"
+  },
+  {
+   "object": "bk_stl_softprops_a",
+   "credit": "CC0 model, Poly Haven old_tyre",
+   "rights": "open-licence (CC0)"
+  }
+ ],
+ "states": {
+  "b": {
+   "hide": [
+    "bk_stl_clutter_moving_out_lane",
+    "bk_stl_softprops_a",
+    "bk_stl_state_a_only",
+    "bk_stl_vats_y1_gone_b",
+    "es_lane_junk_0",
+    "es_lane_junk_1",
+    "es_moveout_hand_trucks_0",
+    "es_moveout_hand_trucks_1",
+    "es_moveout_hand_trucks_2",
+    "es_y1_west_line_0",
+    "es_y1_west_line_1",
+    "kit_soycrate_000"
+   ],
+   "show": [
+    "bk_stl_facades_v2_b",
+    "bk_stl_state_b",
+    "stl_y1_wall_gate"
+   ]
+  },
+  "a": {
+   "hide": [
+    "bk_stl_facades_v2_b",
+    "bk_stl_state_b",
+    "stl_y1_wall_gate"
+   ]
+  }
+ },
+ "separate_nodes": [
+  "es_belt_gap_0",
+  "es_belt_gap_1",
+  "es_hoarding_banner_0",
+  "es_junction_leaners_0",
+  "es_lane_junk_0",
+  "es_lane_junk_1",
+  "es_lane_north_0",
+  "es_lane_north_1",
+  "es_moveout_hand_trucks_0",
+  "es_moveout_hand_trucks_1",
+  "es_moveout_hand_trucks_2",
+  "es_refuse_point_0",
+  "es_refuse_point_1",
+  "es_road_drain_lamps_0",
+  "es_road_south_of_taxi_0",
+  "es_road_south_of_taxi_1",
+  "es_square_east_rim_0",
+  "es_square_east_rim_1",
+  "es_square_east_rim_2",
+  "es_square_east_rim_3",
+  "es_square_south_rim_0",
+  "es_square_south_rim_1",
+  "es_square_west_rim_0",
+  "es_square_west_rim_1",
+  "es_walkway_north_0",
+  "es_walkway_north_1",
+  "es_works_cabin_0",
+  "es_works_piles_0",
+  "es_y1_leaners_0",
+  "es_y1_west_line_0",
+  "es_y1_west_line_1",
+  "kit_soycrate_000",
+  "prop_cart_0",
+  "prop_cart_1",
+  "prop_cart_2",
+  "prop_cart_3",
+  "veh_rusty_truck",
+  "veh_taxi",
+  "veh_truck",
+  "veh_van"
+ ],
+ "scene_config": "tools/blender/prompt_f_bake_stl.py (note_by: claude, 2026-11-16)",
+ "shadow_masks": {
+  "veh_truck": {
+   "map": "lm/shadow_mask_veh_truck.png",
+   "x0": 623.82,
+   "south_z": 805.412,
+   "size_m": 11.0,
+   "y_max": 11.626,
+   "nodes": [
+    "veh_truck"
+   ],
+   "on_while": {
+    "node": "veh_truck",
+    "at_marker": "path_truck_004",
+    "within_m": 0.3,
+    "note": "only while the truck stands at its stop (it is baked there); off while it drives"
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "veh_taxi": {
+   "map": "lm/shadow_mask_veh_taxi.png",
+   "x0": 628.203,
+   "south_z": 799.779,
+   "size_m": 8.0,
+   "y_max": 11.06,
+   "nodes": [
+    "veh_taxi"
+   ],
+   "on_while": {
+    "node": "veh_taxi",
+    "visible": true
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "veh_van": {
+   "map": "lm/shadow_mask_veh_van.png",
+   "x0": 595.376,
+   "south_z": 805.504,
+   "size_m": 9.0,
+   "y_max": 12.26,
+   "nodes": [
+    "veh_van"
+   ],
+   "on_while": {
+    "node": "veh_van",
+    "visible": true
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "kit_soycrate": {
+   "map": "lm/shadow_mask_kit_soycrate.png",
+   "x0": 661.188,
+   "south_z": 759.944,
+   "size_m": 3.0,
+   "y_max": 8.77,
+   "nodes": [
+    "kit_soycrate_000"
+   ],
+   "on_while": {
+    "node": "kit_soycrate_000",
+    "visible": true,
+    "note": "off once the player has picked the crate up"
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "moving_out_lane": {
+   "map": "lm/shadow_mask_moving_out_lane.png",
+   "x0": 658.818,
+   "south_z": 763.739,
+   "size_m": 4.0,
+   "y_max": 8.779,
+   "nodes": [
+    "bk_stl_clutter_moving_out_lane"
+   ],
+   "on_while": {
+    "node": "bk_stl_clutter_moving_out_lane",
+    "state": "a",
+    "note": "the boxes' contact shadows: off in state b (they are gone)"
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "vats_y1_gone_b": {
+   "map": "lm/shadow_mask_vats_y1_gone_b.png",
+   "x0": 667.214,
+   "south_z": 799.843,
+   "size_m": 28.0,
+   "y_max": 8.804,
+   "nodes": [
+    "bk_stl_vats_y1_gone_b"
+   ],
+   "on_while": {
+    "node": "bk_stl_vats_y1_gone_b",
+    "state": "a",
+    "note": "off in state b (the vats are gone)"
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "edgestops_y1": {
+   "map": "lm/shadow_mask_edgestops_y1.png",
+   "x0": 671.741,
+   "south_z": 772.246,
+   "size_m": 8.0,
+   "y_max": 8.196,
+   "nodes": [
+    "es_y1_west_line_0",
+    "es_y1_west_line_1"
+   ],
+   "on_while": {
+    "node": "es_y1_west_line_0",
+    "state": "a",
+    "note": "the yard stock along the Y1 west line: off in state b (the wall stands again)"
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "moveout_hand_trucks_0": {
+   "map": "lm/shadow_mask_moveout_hand_trucks_0.png",
+   "x0": 661.119,
+   "south_z": 759.134,
+   "size_m": 5.0,
+   "y_max": 8.771,
+   "nodes": [
+    "es_moveout_hand_trucks_0"
+   ],
+   "on_while": {
+    "node": "es_moveout_hand_trucks_0",
+    "state": "a",
+    "note": "the movers' sack trucks: off in state b (gone with the movers)"
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "moveout_hand_trucks_1": {
+   "map": "lm/shadow_mask_moveout_hand_trucks_1.png",
+   "x0": 646.835,
+   "south_z": 787.045,
+   "size_m": 7.0,
+   "y_max": 10.39,
+   "nodes": [
+    "es_moveout_hand_trucks_1"
+   ],
+   "on_while": {
+    "node": "es_moveout_hand_trucks_1",
+    "state": "a",
+    "note": "the movers' sack trucks: off in state b (gone with the movers)"
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  },
+  "moveout_hand_trucks_2": {
+   "map": "lm/shadow_mask_moveout_hand_trucks_2.png",
+   "x0": 628.899,
+   "south_z": 790.903,
+   "size_m": 11.0,
+   "y_max": 10.693,
+   "nodes": [
+    "es_moveout_hand_trucks_2"
+   ],
+   "on_while": {
+    "node": "es_moveout_hand_trucks_2",
+    "state": "a",
+    "note": "the movers' sack trucks: off in state b (gone with the movers)"
+   },
+   "tier": "analogue (the contact shadow of a drawn / stand-in object under the chosen hour's sun)",
+   "note": "sun(with) / sun(without) on the ground; the base bake has no shadow of these nodes: lay the mask on while on_while holds"
+  }
+ },
+ "atmosphere": {
+  "density_per_m": 0.0011,
+  "anisotropy": 0.55,
+  "colour": [
+   0.95,
+   0.84,
+   0.7
+  ],
+  "sun_colour": [
+   1.0,
+   0.86,
+   0.7
+  ],
+  "sun_w": 4.2,
+  "note": "light warm haze, late sun; halved from the first trial (0.0022 hid the Lot 279 towers at ~380 m)",
+  "grade": {
+   "saturation": 0.86,
+   "cool_saturation": 0.8,
+   "black_lift": 0.035,
+   "contrast": 0.92,
+   "shadow_tint": [
+    0.96,
+    1.0,
+    1.04
+   ],
+   "highlight_tint": [
+    1.03,
+    1.0,
+    0.95
+   ],
+   "vignette": 0.2,
+   "grain": 0.006
+  },
+  "source": "tools/blender/make_scene_stl_present.py STL_ATMO",
+  "tier": "analogue (lighting and grade are drawing choices)"
+ },
+ "provisional": [
+  "sky.sky_ratio",
+  "sky.sky_tint",
+  "sky.sky_desat",
+  "exposure",
+  "lm_floor",
+  "atmosphere (haze: read from STL_ATMO at export)"
+ ]
+}

@@ -1,0 +1,1549 @@
+{
+ "note": "Shek Tsai Leng edge stops (tools/stl_edgestops_layout.py, note_by: claude, 2026-11-25): what says why the walk area ends on open ground. Positions EPSG:2326; b = bearing of the long side (its back to the right). Runtime models, no bake. Epoch present; shown in both states. Dropped 2026-12-04 (the geometry pass; note_by: claude): the red barrier stack at E 828621.1 and the helmet on it stood in a house shell; the scene file's members were deleted by stl_fix_geometry_pass_2026_12_04.py. Restored 2026-12-04 (the author's notes: \"do we need to delete the barrier stacked in wall? can we just bring it to the left so it is outside the wall but still being a barrier? that was well modelled and the hard hat is well detailed\"; note_by: claude): the red barrier (seed 563694) and its helmet (seed 453359) stand as a return of the line along the house's wall foot, its north end at the line, 5 cm off the wall, front to the road (E 828621.16, N 840613.98, b 195.8); the line itself cannot take them further east, where the walker, the truck and the cyclists cross (E 828621.8-623.2). Scene file: tools/blender/stl_fix_author_notes_2026_12_04.py.",
+ "epoch": "present",
+ "made_by": "tools/stl_edgestops_layout.py",
+ "kinds": {
+  "barrier_stack": {
+   "tier": "analogue",
+   "source": "own model after the author's photos of the NDA's works (Castle Peak Road, Yin Kong, 2026-07-19: IMG_4931-4942, 4948; one tier: IMG_4878, Ho Sheung Heung Road IMG_5758): stacking water-filled barriers, two tiers; no maker's name. The CEDD label (IMG_8499) and apology board (IMG_8497) own drawings (tools/make_edgestops_decals.py), the board's phone, description and dates illegible; seen in 2026, not at Shek Tsai Leng. CEDD's works in the Remaining Phase from mid-2024: SL-STL-054",
+   "sl": [
+    "SL-STL-054"
+   ]
+  },
+  "drain_lamps": {
+   "tier": "analogue",
+   "source": "own model after the author's photo IMG_9090 and video IMG_9091 (Long Valley, 2026-08-01 18:36: amber road lamps broken in a drain, one still flashing): seen in 2026 near Ho Sheung Heung, placed here (a staged detail)"
+  },
+  "bin660": {
+   "tier": "analogue",
+   "source": "own model after the author's photos IMG_5721, 5722 (Ho Sheung Heung village road, 2026-08-01): 660-litre communal refuse bins, the collecting department's lettering and its public 1823 enquiry line (own drawing, tools/make_edgestops_decals.py); this refuse point's place a drawing choice"
+  },
+  "bamboo_heap": {
+   "tier": "analogue",
+   "source": "own model after the author's photos IMG_5721, 5722, IMG_9043 (Ho Sheung Heung, 2026-08-01): weathered scaffold bamboo heaped by the bins"
+  },
+  "guard_cabin": {
+   "tier": "analogue",
+   "source": "own model after the author's photos IMG_4938, 4950, 4951 (the NDA's works at Yin Kong, 2026-07-19): a blue works guard cabin with a solar lamp; no name. Its place beyond the barriers a drawing choice; CEDD's works from mid-2024: SL-STL-054",
+   "sl": [
+    "SL-STL-054"
+   ]
+  },
+  "sheet_piles": {
+   "tier": "analogue",
+   "source": "own model after the author's photos IMG_5748 (Long Valley, 2026-08-01) and IMG_4869, 4877 (Sheung Yue works, 2026-07-19): Larssen steel sheet piles stacked on timber, rusted; their place beyond the barriers a drawing choice; CEDD's works from mid-2024: SL-STL-054",
+   "sl": [
+    "SL-STL-054"
+   ]
+  },
+  "noise_banner": {
+   "tier": "analogue",
+   "source": "own model and print after the author's photos IMG_4945, 4946 (the NDA's works at Yin Kong, 2026-07-19): a grey-white PVC banner, 'NOISE BARRIER' and 'CK2009 隔音屏障' rows repeated down it as the photos show (round 2, 2026-12-04, the author: \"copy same style exactly\": the contract number copied as printed, no contractor names), 6.2 x 1.95 m, sagging between its ties, creased, a corner folded; on the hoarding facing the Lot 279 works (inferred)"
+  },
+  "tube_barrier": {
+   "tier": "analogue",
+   "source": "own model after the author's photos (Long Valley works by Ho Sheung Heung, 2026-08-01: IMG_5758, 5759, 5763, 5764): a white and salmon tube pedestrian barrier on rubber feet, a permit in its sleeve (unreadable)"
+  },
+  "hoarding": {
+   "tier": "analogue",
+   "source": "own model: a plain painted steel site hoarding panel on posts and struts; no logo, no text. Its place (the edge facing the Lot 279 works) inferred"
+  },
+  "pallet_crates": {
+   "tier": "inferred",
+   "source": "own model: empty plastic crates on a wooden pallet, the yard's move-out stock; no source row for crates here: a drawing choice",
+   "sl": []
+  },
+  "jars": {
+   "tier": "inferred",
+   "source": "own model: glazed earthenware sauce jars set upside down to drain, waiting to go; the yards' glazed earthenware (vats and lids): SL-SOY-036, SL-SOY-026; these jars and their place a drawing choice",
+   "sl": [
+    "SL-SOY-036",
+    "SL-SOY-026"
+   ]
+  },
+  "tarp_stack": {
+   "tier": "analogue",
+   "source": "own model: a stack under a roped tarp, move-out stock"
+  },
+  "bamboo_fence": {
+   "tier": "analogue",
+   "source": "own model: bamboo poles lashed with green netting, as round village plots (the author's 2026 fieldwork, Hang Tau)"
+  },
+  "corrugated": {
+   "tier": "analogue",
+   "source": "own model: old corrugated iron sheets propped up, rusted"
+  },
+  "sofa": {
+   "tier": "dramatised",
+   "source": "own model: a sofa left behind by the leavers (a staged detail)"
+  },
+  "mattress": {
+   "tier": "dramatised",
+   "source": "own model: a mattress left on its side (a staged detail)"
+  },
+  "bags": {
+   "tier": "dramatised",
+   "source": "own model: bagged rubbish left by the leavers (a staged detail)"
+  },
+  "bin": {
+   "tier": "analogue",
+   "source": "own model: a 240-litre wheelie bin"
+  },
+  "hand_truck": {
+   "tier": "analogue",
+   "source": "own model: a sack truck, the movers' kind (dramatised use; in place of the 17 Nov bake's block-outs)"
+  },
+  "cone": {
+   "tier": "analogue",
+   "source": "own model after the author's photo IMG_7995: a traffic cone on a heavy rubber base, plain sleeve (the photo's logo left out)"
+  },
+  "helmet": {
+   "tier": "analogue",
+   "source": "own model after the author's photos IMG_7992-7994: a yellow safety helmet, dirty and scuffed, a peeled sticker patch, the grey cradle (dramatised: left by a worker)"
+  },
+  "sign": {
+   "tier": "analogue",
+   "source": "own model after the author's photos IMG_7826, IMG_7996-7998: generic roadworks signage, 'PEDESTRIANS <- 行人' (on a barrier wall in Kwu Tung too: IMG_4955)"
+  },
+  "lean_window": {
+   "tier": "analogue",
+   "source": "own model after the author's photo IMG_5720 (Ho Sheung Heung, 2026-08-01): an old aluminium sliding window, leaned on a wall with others; its place a drawing choice"
+  },
+  "lean_door": {
+   "tier": "analogue",
+   "source": "own model after the author's photo IMG_5720 (Ho Sheung Heung, 2026-08-01): an old timber door, its paint peeling, leaned on a wall; its place a drawing choice"
+  },
+  "lean_glass": {
+   "tier": "analogue",
+   "source": "own model after the author's photo IMG_5720 (Ho Sheung Heung, 2026-08-01): a loose glass pane leaned on a wall; its place a drawing choice"
+  },
+  "lean_sheet": {
+   "tier": "analogue",
+   "source": "own model after the author's photo IMG_5720 (Ho Sheung Heung, 2026-08-01): a corrugated sheet, white-painted and streaked, rusted or dull zinc, leaned on a wall; its place a drawing choice"
+  },
+  "drum": {
+   "tier": "analogue",
+   "source": "own model after the author's photo IMG_5720 (Ho Sheung Heung, 2026-08-01): a blue 200-litre plastic drum; its place a drawing choice"
+  },
+  "carton": {
+   "tier": "analogue",
+   "source": "own model after the author's photo IMG_5720 (Ho Sheung Heung, 2026-08-01): a crushed carton at the pile's foot"
+  },
+  "spare_vat": {
+   "tier": "inferred",
+   "source": "the scene's own glazed vat and coated lid (in the bake the scene's vat objects; at runtime lathes of their profiles): spare vats and lids of the yard's stock, upturned, upright, leaning, stacked; the yards' glazed earthenware: SL-SOY-036, SL-SOY-026; their place a drawing choice",
+   "sl": [
+    "SL-SOY-036",
+    "SL-SOY-026"
+   ]
+  }
+ },
+ "groups": [
+  {
+   "name": "road_south_of_taxi",
+   "why": "the road beyond is closed for the works: a wall of stacking water barriers with CEDD labels across it, a gap on the walkers' line",
+   "y_hint": 11.8,
+   "items": [
+    {
+     "k": "barrier_stack",
+     "E": 828618.33,
+     "N": 840614.64,
+     "b": 94.0,
+     "colour": "red",
+     "seed": 219347,
+     "tiers": 2,
+     "sticker": {
+      "x": -0.12
+     }
+    },
+    {
+     "k": "barrier_stack",
+     "E": 828619.87,
+     "N": 840614.43,
+     "b": 88.8,
+     "colour": "white",
+     "seed": 477195,
+     "tiers": 2,
+     "sticker": {
+      "x": 0.1
+     }
+    },
+    {
+     "k": "barrier_stack",
+     "E": 828621.16,
+     "N": 840613.98,
+     "b": 195.8,
+     "colour": "red",
+     "seed": 563694,
+     "tiers": 1,
+     "lamp": -0.11,
+     "moved": "2026-12-04 (the author's notes): from E 828621.1 N 840614.55 b 101.6, where it stood half in the house's wall"
+    },
+    {
+     "k": "barrier_stack",
+     "E": 828623.97,
+     "N": 840614.62,
+     "b": 77.1,
+     "colour": "white",
+     "seed": 832130,
+     "tiers": 1,
+     "lamp": -0.34
+    },
+    {
+     "k": "barrier_stack",
+     "E": 828625.47,
+     "N": 840614.64,
+     "b": 89.6,
+     "colour": "red",
+     "seed": 812736,
+     "tiers": 2,
+     "board": true
+    },
+    {
+     "k": "barrier_stack",
+     "E": 828627.0,
+     "N": 840614.49,
+     "b": 92.8,
+     "colour": "white",
+     "seed": 851334,
+     "tiers": 2,
+     "sticker": {
+      "x": -0.05
+     },
+     "lamp": -0.26
+    },
+    {
+     "k": "tube_barrier",
+     "E": 828625.6,
+     "N": 840615.12,
+     "b": 90.4,
+     "L": 2.0,
+     "seed": 782813,
+     "permit": 0.62,
+     "sign": {
+      "x": -0.35,
+      "arrow": "right"
+     }
+    },
+    {
+     "k": "cone",
+     "E": 828627.95,
+     "N": 840614.6,
+     "b": 116.8,
+     "seed": 820692
+    },
+    {
+     "k": "cone",
+     "E": 828627.35,
+     "N": 840613.05,
+     "b": 211.0,
+     "seed": 649115
+    },
+    {
+     "k": "helmet",
+     "E": 828621.19,
+     "N": 840613.73,
+     "b": 66.5,
+     "lift": 1.0,
+     "seed": 453359,
+     "moved": "2026-12-04 (the author's notes): with its barrier, from E 828621.35 N 840614.6 b 332.3"
+    }
+   ]
+  },
+  {
+   "name": "square_west_rim",
+   "why": "faces the Lot 279 works: plain site hoarding panels, no logo, no text",
+   "y_hint": 11.2,
+   "items": [
+    {
+     "k": "hoarding",
+     "E": 828559.31,
+     "N": 840626.51,
+     "b": 190.3,
+     "seed": 548817,
+     "h": 2.37
+    },
+    {
+     "k": "hoarding",
+     "E": 828559.53,
+     "N": 840627.72,
+     "b": 190.8,
+     "seed": 437780,
+     "h": 2.44
+    },
+    {
+     "k": "hoarding",
+     "E": 828559.78,
+     "N": 840628.92,
+     "b": 191.9,
+     "seed": 706081,
+     "h": 2.35
+    },
+    {
+     "k": "hoarding",
+     "E": 828559.98,
+     "N": 840630.13,
+     "b": 192.0,
+     "seed": 508551,
+     "h": 2.3
+    },
+    {
+     "k": "hoarding",
+     "E": 828560.23,
+     "N": 840631.34,
+     "b": 191.4,
+     "seed": 777188,
+     "h": 2.43
+    },
+    {
+     "k": "hoarding",
+     "E": 828560.44,
+     "N": 840632.51,
+     "b": 191.9,
+     "seed": 1041441,
+     "h": 2.42
+    },
+    {
+     "k": "helmet",
+     "E": 828560.3,
+     "N": 840628.75,
+     "b": 35.0,
+     "plinth": true,
+     "seed": 76111
+    }
+   ]
+  },
+  {
+   "name": "square_east_rim",
+   "why": "the yard's move-out stock waiting for the lorry, by the road: crates on pallets, upturned jars, tarped stacks",
+   "y_hint": 11.9,
+   "items": [
+    {
+     "k": "tarp_stack",
+     "E": 828606.38,
+     "N": 840614.19,
+     "b": 80.7,
+     "seed": 183344,
+     "colour": "blue"
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828604.93,
+     "N": 840614.57,
+     "b": 53.0,
+     "seed": 164837,
+     "layers": 3
+    },
+    {
+     "k": "jars",
+     "E": 828604.44,
+     "N": 840613.53,
+     "b": 5.0,
+     "seed": 835828,
+     "n": 5
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828604.57,
+     "N": 840612.11,
+     "b": 5.3,
+     "seed": 997523,
+     "layers": 2
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828604.62,
+     "N": 840610.71,
+     "b": 2.2,
+     "seed": 457778,
+     "layers": 4
+    },
+    {
+     "k": "tarp_stack",
+     "E": 828604.73,
+     "N": 840609.0,
+     "b": -5.0,
+     "seed": 596602,
+     "colour": "green"
+    },
+    {
+     "k": "jars",
+     "E": 828604.4,
+     "N": 840607.55,
+     "b": 11.4,
+     "seed": 385942,
+     "n": 4
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828604.62,
+     "N": 840605.94,
+     "b": 2.6,
+     "seed": 305698,
+     "layers": 3
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828604.46,
+     "N": 840604.67,
+     "b": -6.6,
+     "seed": 831030,
+     "layers": 2
+    },
+    {
+     "k": "jars",
+     "E": 828604.49,
+     "N": 840602.85,
+     "b": -7.0,
+     "seed": 824123,
+     "n": 6
+    },
+    {
+     "k": "tarp_stack",
+     "E": 828604.48,
+     "N": 840601.18,
+     "b": -0.9,
+     "seed": 683901,
+     "colour": "stripes"
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828604.41,
+     "N": 840599.69,
+     "b": -2.0,
+     "seed": 76657,
+     "layers": 3
+    },
+    {
+     "k": "jars",
+     "E": 828604.23,
+     "N": 840597.98,
+     "b": -9.6,
+     "seed": 825956,
+     "n": 3
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828604.32,
+     "N": 840596.72,
+     "b": -8.8,
+     "seed": 988902,
+     "layers": 2
+    },
+    {
+     "k": "tarp_stack",
+     "E": 828604.4,
+     "N": 840595.32,
+     "b": 9.3,
+     "seed": 719150,
+     "colour": "blue"
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828606.97,
+     "N": 840612.79,
+     "b": 75.0,
+     "seed": 360003,
+     "layers": 5
+    },
+    {
+     "k": "jars",
+     "E": 828605.9,
+     "N": 840613.69,
+     "b": 20.0,
+     "seed": 116824,
+     "n": 4
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828605.6,
+     "N": 840610.4,
+     "b": 15.1,
+     "seed": 31025,
+     "layers": 5
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828605.72,
+     "N": 840608.86,
+     "b": 9.0,
+     "seed": 947213,
+     "layers": 5
+    },
+    {
+     "k": "jars",
+     "E": 828605.56,
+     "N": 840606.87,
+     "b": 22.7,
+     "seed": 497692,
+     "n": 4
+    },
+    {
+     "k": "jars",
+     "E": 828605.81,
+     "N": 840603.51,
+     "b": -3.8,
+     "seed": 926723,
+     "n": 4
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828605.49,
+     "N": 840599.85,
+     "b": -16.4,
+     "seed": 215237,
+     "layers": 5
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828605.73,
+     "N": 840597.69,
+     "b": -4.8,
+     "seed": 242870,
+     "layers": 4
+    },
+    {
+     "k": "jars",
+     "E": 828605.55,
+     "N": 840594.92,
+     "b": 10.5,
+     "seed": 764491,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "name": "square_south_rim",
+   "why": "the grass plot beyond: a bamboo-pole fence with green netting",
+   "y_hint": 12.0,
+   "items": [
+    {
+     "k": "jars",
+     "E": 828595.47,
+     "N": 840591.56,
+     "b": 84.4,
+     "seed": 901117,
+     "n": 5
+    },
+    {
+     "k": "pallet_crates",
+     "E": 828593.89,
+     "N": 840591.33,
+     "b": 88.4,
+     "seed": 51076,
+     "layers": 3
+    },
+    {
+     "k": "jars",
+     "E": 828595.12,
+     "N": 840590.58,
+     "b": 78.9,
+     "seed": 431749,
+     "n": 3
+    },
+    {
+     "k": "jars",
+     "E": 828594.3,
+     "N": 840590.25,
+     "b": 100.2,
+     "seed": 361216,
+     "n": 3
+    },
+    {
+     "k": "bamboo_fence",
+     "posts": [
+      [
+       828593.11,
+       840591.76
+      ],
+      [
+       828591.42,
+       840591.63
+      ],
+      [
+       828589.31,
+       840591.53
+      ],
+      [
+       828587.36,
+       840591.48
+      ],
+      [
+       828585.66,
+       840591.44
+      ],
+      [
+       828584.1,
+       840591.37
+      ],
+      [
+       828582.28,
+       840591.24
+      ],
+      [
+       828580.58,
+       840591.22
+      ],
+      [
+       828578.5,
+       840591.13
+      ],
+      [
+       828576.61,
+       840590.98
+      ],
+      [
+       828574.77,
+       840590.91
+      ],
+      [
+       828573.23,
+       840590.94
+      ],
+      [
+       828571.24,
+       840591.13
+      ],
+      [
+       828569.32,
+       840592.04
+      ],
+      [
+       828568.13,
+       840593.61
+      ],
+      [
+       828566.79,
+       840595.3
+      ],
+      [
+       828565.95,
+       840596.75
+      ],
+      [
+       828565.18,
+       840598.05
+      ],
+      [
+       828564.01,
+       840599.75
+      ],
+      [
+       828562.87,
+       840601.57
+      ],
+      [
+       828562.02,
+       840603.0
+      ],
+      [
+       828561.07,
+       840604.47
+      ],
+      [
+       828560.28,
+       840605.94
+      ],
+      [
+       828559.14,
+       840607.6
+      ],
+      [
+       828558.11,
+       840609.25
+      ],
+      [
+       828557.19,
+       840610.73
+      ],
+      [
+       828556.41,
+       840612.1
+      ]
+     ],
+     "seed": 715748,
+     "h": 1.45,
+     "torn": [
+      0.42,
+      0.77
+     ]
+    }
+   ]
+  },
+  {
+   "name": "belt_gap",
+   "why": "open ground beyond the tree belt: old corrugated sheets and a netting fence",
+   "y_hint": 9.0,
+   "items": [
+    {
+     "k": "corrugated",
+     "E": 828641.31,
+     "N": 840655.89,
+     "b": 264.1,
+     "seed": 965543
+    },
+    {
+     "k": "corrugated",
+     "E": 828642.07,
+     "N": 840655.85,
+     "b": 276.2,
+     "seed": 1000293
+    },
+    {
+     "k": "corrugated",
+     "E": 828642.76,
+     "N": 840655.9,
+     "b": 264.1,
+     "seed": 993960
+    },
+    {
+     "k": "corrugated",
+     "E": 828643.41,
+     "N": 840655.89,
+     "b": 276.6,
+     "seed": 730300
+    },
+    {
+     "k": "corrugated",
+     "E": 828644.2,
+     "N": 840655.84,
+     "b": 297.4,
+     "seed": 456029
+    },
+    {
+     "k": "corrugated",
+     "E": 828644.86,
+     "N": 840655.45,
+     "b": 305.5,
+     "seed": 559840
+    },
+    {
+     "k": "corrugated",
+     "E": 828645.4,
+     "N": 840655.15,
+     "b": 300.7,
+     "seed": 446732
+    },
+    {
+     "k": "bamboo_fence",
+     "posts": [
+      [
+       828646.38,
+       840654.89
+      ],
+      [
+       828648.02,
+       840654.95
+      ],
+      [
+       828649.17,
+       840655.45
+      ],
+      [
+       828649.66,
+       840657.07
+      ],
+      [
+       828650.0,
+       840658.98
+      ],
+      [
+       828650.57,
+       840660.97
+      ],
+      [
+       828651.57,
+       840662.37
+      ],
+      [
+       828652.51,
+       840664.08
+      ],
+      [
+       828652.9,
+       840664.56
+      ]
+     ],
+     "seed": 582987,
+     "h": 1.4,
+     "torn": []
+    }
+   ]
+  },
+  {
+   "name": "lane_north",
+   "why": "between the houses: what the leavers left, a sofa, a mattress on its side, bagged rubbish, a bin (and in the gap south of the bend)",
+   "y_hint": 8.2,
+   "items": [
+    {
+     "k": "bags",
+     "E": 828654.58,
+     "N": 840700.38,
+     "b": 268.5,
+     "seed": 166942,
+     "n": 3
+    },
+    {
+     "k": "sofa",
+     "E": 828656.1,
+     "N": 840700.22,
+     "b": 274.6,
+     "seed": 217654,
+     "colour": "brown"
+    },
+    {
+     "k": "mattress",
+     "E": 828658.32,
+     "N": 840699.67,
+     "b": 298.9,
+     "seed": 133824
+    },
+    {
+     "k": "bin",
+     "E": 828653.35,
+     "N": 840641.05,
+     "b": 95.0,
+     "seed": 786173
+    },
+    {
+     "k": "bags",
+     "E": 828654.45,
+     "N": 840640.95,
+     "b": 80.0,
+     "seed": 60153,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "y1_west_line",
+   "why": "the yard's own ground: the strip north of its vats walkable a few metres in, then the yard's stock across it (state a; the wall stands again in b)",
+   "y_hint": 7.9,
+   "states": [
+    "a"
+   ],
+   "items": [
+    {
+     "k": "spare_vat",
+     "pose": "down",
+     "E": 828673.3,
+     "N": 840657.15,
+     "b": 17.0,
+     "seed": 79474
+    },
+    {
+     "k": "spare_vat",
+     "pose": "up_lid",
+     "E": 828674.05,
+     "N": 840658.2,
+     "b": 0.0,
+     "seed": 50689
+    },
+    {
+     "k": "spare_vat",
+     "pose": "lid_lean",
+     "E": 828673.05,
+     "N": 840658.85,
+     "b": 200.0,
+     "seed": 348968
+    },
+    {
+     "k": "tarp_stack",
+     "colour": "green",
+     "E": 828673.75,
+     "N": 840659.95,
+     "b": 12.0,
+     "seed": 1025879
+    },
+    {
+     "k": "pallet_crates",
+     "layers": 2,
+     "E": 828674.15,
+     "N": 840661.35,
+     "b": 31.0,
+     "seed": 988956
+    },
+    {
+     "k": "spare_vat",
+     "pose": "down",
+     "E": 828673.2,
+     "N": 840662.35,
+     "b": 0.0,
+     "seed": 671472
+    },
+    {
+     "k": "jars",
+     "n": 3,
+     "E": 828673.0,
+     "N": 840663.55,
+     "b": 168.0,
+     "seed": 168711
+    },
+    {
+     "k": "spare_vat",
+     "pose": "up_lid",
+     "E": 828673.95,
+     "N": 840664.55,
+     "b": 0.0,
+     "seed": 974191
+    },
+    {
+     "k": "spare_vat",
+     "pose": "lid_stack",
+     "n": 4,
+     "E": 828675.35,
+     "N": 840660.9,
+     "b": 0.0,
+     "seed": 453924
+    },
+    {
+     "k": "spare_vat",
+     "pose": "down",
+     "E": 828676.1,
+     "N": 840662.6,
+     "b": 0.0,
+     "seed": 695712
+    },
+    {
+     "k": "pallet_crates",
+     "layers": 3,
+     "E": 828675.6,
+     "N": 840664.25,
+     "b": -8.0,
+     "seed": 563231
+    },
+    {
+     "k": "spare_vat",
+     "pose": "up_lid",
+     "E": 828677.45,
+     "N": 840663.75,
+     "b": 0.0,
+     "seed": 695756
+    },
+    {
+     "k": "spare_vat",
+     "pose": "lid_lean",
+     "E": 828676.85,
+     "N": 840659.55,
+     "b": 95.0,
+     "seed": 241759
+    }
+   ]
+  },
+  {
+   "name": "moveout_hand_trucks",
+   "why": "the movers' sack trucks (in place of the bake's block-outs)",
+   "y_hint": 9.0,
+   "states": [
+    "a"
+   ],
+   "items": [
+    {
+     "k": "hand_truck",
+     "E": 828662.3,
+     "N": 840673.6,
+     "b": 90.0,
+     "seed": 321135,
+     "was": "kit_trolley_003"
+    },
+    {
+     "k": "hand_truck",
+     "E": 828649.78,
+     "N": 840646.42,
+     "b": 272.3,
+     "seed": 1015071,
+     "was": "kit_trolley_234"
+    },
+    {
+     "k": "hand_truck",
+     "E": 828648.06,
+     "N": 840647.01,
+     "b": 266.7,
+     "seed": 101667,
+     "was": "kit_trolley_237"
+    },
+    {
+     "k": "hand_truck",
+     "E": 828648.92,
+     "N": 840646.71,
+     "b": 269.5,
+     "seed": 65710,
+     "was": "kit_trolley_238"
+    },
+    {
+     "k": "hand_truck",
+     "E": 828634.85,
+     "N": 840644.53,
+     "b": 298.8,
+     "seed": 986109,
+     "was": "kit_trolley_250"
+    },
+    {
+     "k": "hand_truck",
+     "E": 828630.1,
+     "N": 840645.33,
+     "b": 292.3,
+     "seed": 984269,
+     "was": "kit_trolley_261"
+    }
+   ]
+  },
+  {
+   "name": "walkway_north",
+   "why": "the grass north of the walkway and the square is a fenced plot under the trees: a bamboo fence with green netting",
+   "y_hint": 10.0,
+   "items": [
+    {
+     "k": "bamboo_fence",
+     "posts": [
+      [
+       828578.0,
+       840647.86
+      ],
+      [
+       828580.23,
+       840647.68
+      ],
+      [
+       828581.73,
+       840646.53
+      ],
+      [
+       828583.41,
+       840645.23
+      ],
+      [
+       828585.44,
+       840645.0
+      ],
+      [
+       828587.22,
+       840645.12
+      ],
+      [
+       828589.04,
+       840645.57
+      ],
+      [
+       828590.69,
+       840645.47
+      ],
+      [
+       828592.47,
+       840644.83
+      ],
+      [
+       828594.0,
+       840646.03
+      ],
+      [
+       828596.02,
+       840645.27
+      ],
+      [
+       828597.3,
+       840646.62
+      ],
+      [
+       828598.0,
+       840647.3
+      ]
+     ],
+     "seed": 155963,
+     "h": 1.35,
+     "torn": [
+      0.55
+     ]
+    },
+    {
+     "k": "bamboo_fence",
+     "posts": [
+      [
+       828614.0,
+       840645.55
+      ],
+      [
+       828615.08,
+       840646.93
+      ],
+      [
+       828616.3,
+       840648.1
+      ],
+      [
+       828618.28,
+       840648.51
+      ],
+      [
+       828620.36,
+       840647.75
+      ],
+      [
+       828621.82,
+       840646.94
+      ],
+      [
+       828623.17,
+       840648.05
+      ],
+      [
+       828624.73,
+       840649.1
+      ],
+      [
+       828626.0,
+       840649.12
+      ]
+     ],
+     "seed": 723125,
+     "h": 1.35,
+     "torn": []
+    }
+   ]
+  },
+  {
+   "name": "road_drain_lamps",
+   "why": "two road lamps fallen off the barriers into the drain, smashed, one LED still blinking",
+   "y_hint": 11.8,
+   "items": [
+    {
+     "k": "drain_lamps",
+     "E": 828626.65,
+     "N": 840616.05,
+     "b": 91.3,
+     "L": 1.5,
+     "open": 1,
+     "seed": 1009304
+    }
+   ]
+  },
+  {
+   "name": "refuse_point",
+   "why": "the village's refuse point at the junction: the communal bins and a heap of scaffold bamboo",
+   "y_hint": 12.0,
+   "items": [
+    {
+     "k": "bamboo_heap",
+     "E": 828619.2,
+     "N": 840645.2,
+     "b": 270.5,
+     "L": 3.6,
+     "D": 0.7,
+     "n": 80,
+     "seed": 613992
+    },
+    {
+     "k": "bin660",
+     "E": 828621.75,
+     "N": 840645.82,
+     "b": 267.9,
+     "ajar": false,
+     "seed": 535414
+    },
+    {
+     "k": "bin660",
+     "E": 828623.1,
+     "N": 840645.79,
+     "b": 270.2,
+     "ajar": true,
+     "seed": 593000
+    },
+    {
+     "k": "bin660",
+     "E": 828624.45,
+     "N": 840645.9,
+     "b": 268.1,
+     "ajar": false,
+     "seed": 167409
+    }
+   ]
+  },
+  {
+   "name": "works_cabin",
+   "why": "beyond the barriers, the works: a guard cabin by the closed road",
+   "y_hint": 11.6,
+   "items": [
+    {
+     "k": "guard_cabin",
+     "E": 828626.0,
+     "N": 840610.2,
+     "b": 20.6,
+     "seed": 87814
+    }
+   ]
+  },
+  {
+   "name": "works_piles",
+   "why": "beyond the barriers, the works' steel sheet piles stacked on timber, rusting",
+   "y_hint": 11.4,
+   "items": [
+    {
+     "k": "sheet_piles",
+     "E": 828624.95,
+     "N": 840605.0,
+     "b": 20.9,
+     "L": 6.0,
+     "rows": 5,
+     "seed": 655770
+    }
+   ]
+  },
+  {
+   "name": "hoarding_banner",
+   "why": "the works' NOISE BARRIER banner on the hoarding that faces Lot 279",
+   "y_hint": 11.2,
+   "items": [
+    {
+     "k": "noise_banner",
+     "E": 828559.88,
+     "N": 840629.53,
+     "b": 190.7,
+     "W": 6.2,
+     "H": 1.95,
+     "y0": 0.25,
+     "seed": 761388,
+     "moved": "2026-12-04 (the author's notes, round 2): turned 1.2 degrees onto the hoarding's own line (its first and last panel, b 190.7), so the larger banner keeps off the panels end to end"
+    }
+   ]
+  },
+  {
+   "name": "lane_junk",
+   "why": "against the lane's bare gable: what a household cleared out, old aluminium windows, glass, doors and corrugated sheets (IMG_5720)",
+   "y_hint": 8.6,
+   "items": [
+    {
+     "k": "lean_sheet",
+     "E": 828656.17,
+     "N": 840660.45,
+     "b": 334.8,
+     "seed": 1003986,
+     "tilt": 0.26,
+     "yaw": -1.5,
+     "finish": "white",
+     "H": 2.15
+    },
+    {
+     "k": "lean_sheet",
+     "E": 828655.91,
+     "N": 840660.99,
+     "b": 331.2,
+     "seed": 319744,
+     "tilt": 0.23,
+     "yaw": -2.8,
+     "finish": "white",
+     "H": 1.95,
+     "layer": 1
+    },
+    {
+     "k": "lean_glass",
+     "E": 828655.56,
+     "N": 840661.71,
+     "b": 337.2,
+     "seed": 253112,
+     "tilt": 0.184,
+     "yaw": -3.2,
+     "W": 1.2,
+     "H": 1.5
+    },
+    {
+     "k": "lean_window",
+     "E": 828655.17,
+     "N": 840662.52,
+     "b": 334.8,
+     "seed": 452360,
+     "tilt": 0.21,
+     "yaw": -3.3,
+     "W": 1.0,
+     "H": 1.75,
+     "frame": "silver",
+     "glass": [
+      "frosted",
+      "clear"
+     ]
+    },
+    {
+     "k": "lean_window",
+     "E": 828655.08,
+     "N": 840662.7,
+     "b": 333.9,
+     "seed": 702355,
+     "tilt": 0.224,
+     "yaw": 2.6,
+     "W": 0.9,
+     "H": 1.5,
+     "frame": "white",
+     "glass": [
+      "clear",
+      "none"
+     ],
+     "layer": 1
+    },
+    {
+     "k": "lean_door",
+     "E": 828654.71,
+     "N": 840663.46,
+     "b": 336.8,
+     "seed": 110485,
+     "tilt": 0.208,
+     "yaw": -0.5,
+     "colour": 5995106,
+     "style": "panel",
+     "peel": 0.55
+    },
+    {
+     "k": "lean_window",
+     "E": 828654.64,
+     "N": 840663.6,
+     "b": 336.3,
+     "seed": 675071,
+     "tilt": 0.205,
+     "yaw": 0.5,
+     "W": 0.95,
+     "H": 1.6,
+     "frame": "silver",
+     "glass": [
+      "none",
+      "frosted"
+     ],
+     "layer": 1
+    },
+    {
+     "k": "lean_window",
+     "E": 828654.32,
+     "N": 840664.27,
+     "b": 332.3,
+     "seed": 450515,
+     "tilt": 0.221,
+     "yaw": -0.7,
+     "W": 0.95,
+     "H": 1.9,
+     "frame": "silver",
+     "glass": [
+      "clear",
+      "clear"
+     ]
+    },
+    {
+     "k": "lean_glass",
+     "E": 828654.25,
+     "N": 840664.41,
+     "b": 333.2,
+     "seed": 619491,
+     "tilt": 0.257,
+     "yaw": -2.0,
+     "W": 0.85,
+     "H": 1.45,
+     "frosted": true,
+     "layer": 1
+    },
+    {
+     "k": "lean_sheet",
+     "E": 828653.9,
+     "N": 840665.13,
+     "b": 332.0,
+     "seed": 393944,
+     "tilt": 0.171,
+     "yaw": 1.4,
+     "finish": "white",
+     "H": 2.2
+    },
+    {
+     "k": "lean_door",
+     "E": 828653.64,
+     "N": 840665.67,
+     "b": 333.8,
+     "seed": 390473,
+     "tilt": 0.244,
+     "yaw": -2.8,
+     "colour": 13813934,
+     "style": "flush",
+     "peel": 0.3
+    },
+    {
+     "k": "lean_window",
+     "E": 828653.34,
+     "N": 840666.3,
+     "b": 332.9,
+     "seed": 129956,
+     "tilt": 0.18,
+     "yaw": 1.1,
+     "W": 0.6,
+     "H": 1.9,
+     "frame": "white",
+     "glass": [
+      "none",
+      "none"
+     ]
+    },
+    {
+     "k": "lean_window",
+     "E": 828653.29,
+     "N": 840666.39,
+     "b": 336.4,
+     "seed": 155310,
+     "tilt": 0.188,
+     "yaw": -2.2,
+     "W": 0.6,
+     "H": 1.85,
+     "frame": "silver",
+     "glass": [
+      "none",
+      "none"
+     ],
+     "layer": 1
+    },
+    {
+     "k": "lean_window",
+     "E": 828653.25,
+     "N": 840666.48,
+     "b": 334.1,
+     "seed": 362894,
+     "tilt": 0.253,
+     "yaw": -0.3,
+     "W": 0.55,
+     "H": 1.8,
+     "frame": "white",
+     "glass": [
+      "none",
+      "none"
+     ],
+     "layer": 2
+    },
+    {
+     "k": "bags",
+     "E": 828654.6,
+     "N": 840661.97,
+     "b": 347.0,
+     "seed": 278884,
+     "n": 2,
+     "albedo": 0.15
+    },
+    {
+     "k": "carton",
+     "E": 828653.75,
+     "N": 840663.61,
+     "b": 458.2,
+     "seed": 391752
+    }
+   ]
+  },
+  {
+   "name": "y1_leaners",
+   "why": "the soy yard's own cast-offs against its store wall: sheets, an old door, a window frame, a drum",
+   "y_hint": 8.0,
+   "items": [
+    {
+     "k": "lean_sheet",
+     "E": 828671.35,
+     "N": 840665.49,
+     "b": 274.4,
+     "seed": 586960,
+     "tilt": 0.231,
+     "yaw": -1.4,
+     "finish": "rust",
+     "H": 2.25
+    },
+    {
+     "k": "lean_door",
+     "E": 828670.65,
+     "N": 840665.51,
+     "b": 273.6,
+     "seed": 144972,
+     "tilt": 0.194,
+     "yaw": -1.9,
+     "colour": 5205898,
+     "style": "panel",
+     "peel": 0.5
+    },
+    {
+     "k": "lean_window",
+     "E": 828669.75,
+     "N": 840665.54,
+     "b": 270.2,
+     "seed": 778317,
+     "tilt": 0.241,
+     "yaw": -1.1,
+     "W": 1.1,
+     "H": 1.3,
+     "frame": "bronze",
+     "glass": [
+      "clear",
+      "frosted"
+     ]
+    },
+    {
+     "k": "lean_sheet",
+     "E": 828669.6,
+     "N": 840665.54,
+     "b": 269.4,
+     "seed": 160043,
+     "tilt": 0.2,
+     "yaw": 3.7,
+     "finish": "zinc",
+     "H": 1.8,
+     "layer": 1
+    },
+    {
+     "k": "lean_sheet",
+     "E": 828668.65,
+     "N": 840665.57,
+     "b": 273.5,
+     "seed": 183266,
+     "tilt": 0.18,
+     "yaw": -2.6,
+     "finish": "white",
+     "H": 2.0
+    },
+    {
+     "k": "drum",
+     "E": 828670.08,
+     "N": 840664.78,
+     "b": 436.9,
+     "seed": 662848
+    }
+   ]
+  },
+  {
+   "name": "junction_leaners",
+   "why": "in the front yard by the junction: corrugated sheets and an old door against the house",
+   "y_hint": 10.4,
+   "items": [
+    {
+     "k": "lean_sheet",
+     "E": 828635.97,
+     "N": 840644.9,
+     "b": 334.7,
+     "seed": 810210,
+     "tilt": 0.236,
+     "yaw": 1.8,
+     "finish": "rust",
+     "H": 1.9
+    },
+    {
+     "k": "lean_sheet",
+     "E": 828635.77,
+     "N": 840645.36,
+     "b": 339.1,
+     "seed": 812946,
+     "tilt": 0.222,
+     "yaw": -2.2,
+     "finish": "white",
+     "H": 2.05,
+     "layer": 1
+    },
+    {
+     "k": "lean_door",
+     "E": 828635.5,
+     "N": 840646.01,
+     "b": 335.9,
+     "seed": 389692,
+     "tilt": 0.17,
+     "yaw": 3.6,
+     "colour": 5070655,
+     "style": "flush",
+     "peel": 0.6
+    }
+   ]
+  }
+ ]
+}

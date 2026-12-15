@@ -1,0 +1,189 @@
+{
+ "families": {
+  "0": "none",
+  "1": "sheet",
+  "2": "render",
+  "3": "steel",
+  "4": "timber",
+  "5": "concrete",
+  "6": "tile",
+  "7": "rust"
+ },
+ "made": "2026-12-04 20:59",
+ "source": "sc-lhtwc-1982-baked.blend (export)",
+ "scale": 30,
+ "groups": {
+  "bk_forecourt_paving": {
+   "uv_area": 0.47792,
+   "uv_centre": [
+    0.436901,
+    0.581233
+   ],
+   "map": null,
+   "area_by_family": {
+    "0": 1746.01
+   },
+   "sig_skip": "faichun"
+  },
+  "bk_lawn_grass": {
+   "uv_area": 0.583408,
+   "uv_centre": [
+    0.510411,
+    0.571043
+   ],
+   "map": null,
+   "area_by_family": {
+    "0": 903.09
+   },
+   "sig_skip": "faichun"
+  },
+  "bk_lht_FloorInt": {
+   "uv_area": 0.709116,
+   "uv_centre": [
+    0.482975,
+    0.502733
+   ],
+   "map": null,
+   "area_by_family": {
+    "0": 616.36
+   },
+   "sig_skip": "faichun"
+  },
+  "bk_lht_Tiles": {
+   "uv_area": 0.839341,
+   "uv_centre": [
+    0.45225,
+    0.559192
+   ],
+   "map": "bk_lht_Tiles_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "6": 694.06
+   },
+   "texel_share": {
+    "0": 0.1385,
+    "6": 0.8615
+   },
+   "triangles": 34,
+   "sig_skip": "faichun"
+  },
+  "bk_lht_Wood_furniture": {
+   "uv_area": 0.591955,
+   "uv_centre": [
+    0.46334,
+    0.574211
+   ],
+   "map": "bk_lht_Wood_furniture_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 66.99,
+    "4": 318.86
+   },
+   "texel_share": {
+    "0": 0.3025,
+    "4": 0.6975
+   },
+   "triangles": 5820,
+   "sig_skip": "faichun"
+  },
+  "bk_lht_doors": {
+   "uv_area": 0.48891,
+   "uv_centre": [
+    0.485354,
+    0.491088
+   ],
+   "map": "bk_lht_doors_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 27.05,
+    "4": 214.08
+   },
+   "texel_share": {
+    "0": 0.155,
+    "4": 0.845
+   },
+   "triangles": 7272,
+   "sig_skip": "faichun"
+  },
+  "bk_lht_shell": {
+   "uv_area": 0.545066,
+   "uv_centre": [
+    0.44073,
+    0.558195
+   ],
+   "map": "bk_lht_shell_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 201.26,
+    "2": 3150.39,
+    "3": 95.78,
+    "4": 328.65,
+    "5": 1045.75,
+    "6": 640.32
+   },
+   "texel_share": {
+    "0": 0.1018,
+    "2": 0.4303,
+    "3": 0.0253,
+    "4": 0.2841,
+    "5": 0.0969,
+    "6": 0.0616
+   },
+   "triangles": 153091,
+   "sig_skip": "faichun"
+  },
+  "bk_site": {
+   "uv_area": 0.701069,
+   "uv_centre": [
+    0.515703,
+    0.48001
+   ],
+   "map": "bk_site_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "1": 5094.55,
+    "2": 3904.64,
+    "4": 783.16,
+    "5": 1608.16,
+    "7": 1229.4
+   },
+   "texel_share": {
+    "0": 0.2032,
+    "1": 0.328,
+    "2": 0.2371,
+    "4": 0.0458,
+    "5": 0.1049,
+    "7": 0.081
+   },
+   "triangles": 2108,
+   "sig_skip": "faichun"
+  },
+  "bk_village": {
+   "uv_area": 0.785937,
+   "uv_centre": [
+    0.481515,
+    0.517668
+   ],
+   "map": "bk_village_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 219.06,
+    "1": 1339.13,
+    "2": 2276.53,
+    "3": 98.13,
+    "4": 1159.71,
+    "5": 134.68
+   },
+   "texel_share": {
+    "0": 0.1231,
+    "1": 0.2173,
+    "2": 0.3803,
+    "3": 0.0292,
+    "4": 0.1962,
+    "5": 0.054
+   },
+   "triangles": 5292,
+   "sig_skip": "faichun"
+  }
+ }
+}

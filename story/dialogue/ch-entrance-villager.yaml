@@ -1,0 +1,258 @@
+# The old villager by the main door, December 1982. From story/drafts/dialogue_1982_draft.md (Prompt C,
+# 2026-11-11), with the author's edits ("the Hau Clan"; "The Hau of Ho Sheung Heung"). The thesis voice: incomers on
+# marginal land, without title, beside a clan that kept its land and its rights. The building company stays allusive
+# (the author). Cantonese (zh): Claude's draft, to be checked.
+#
+# 2026-11-12 story pass (the author's answers to the review, 5D1 and decision 7):
+# - His father was a landless hired labourer on the Ho Tung family's fields, housed in their row at Yin Liu
+#   (SL-FARM-004/-005), so "never owned any" holds. He stays the grey-haired man with the stick.
+# - Two opening boxes: a payoff line about someone the player met (one of three, by who was met), then a short menu.
+#   At most 6 boxes on the critical path: open (2) + one topic (2) + menu (1) + bye (1).
+# - The hut number is the through-line ("A number means they know we're here"); 1982 never names the clearance.
+# - The Hau land is told only in "owns" (and the farmer's rent topic); Lady Ho Tung's gift only on the portrait reads;
+#   the floods are the pond worker's now.
+# - His goodbye (the box that sets met_before) turns the view to the exit door, he points, and it opens.
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-entrance-villager
+  name: { en: Old villager, zh: 老村民 }
+  epoch: 1982-12
+  tier: dramatised
+  basis: composite; history from Hase 2024 and the other rows cited per line
+  scene: sc-lhtwc-1982
+  spot: spot_entrance_villager_1982
+  model: game/assets/characters/ch-entrance-villager.glb   # Prompt H (v3); standing, stick planted; clips idle, rest, talk, look_up, shake_head
+  idle: on a stool by the door, a walking stick across the knees
+  blip: { pitch: low, timbre: soft }
+  note_by: claude
+  zh_by: claude
+
+start:
+  - { if: [met_before, heard_came, heard_huts, heard_owns], go: greet_done }   # 2026-11-24 review: -096 only once he has told it all
+  - { if: met_before, go: greet_again }
+  - { if: { not: { at_least: 2, of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before] } }, go: too_soon }
+  - { go: open }
+
+boxes:
+
+  too_soon:           # the hook: his promise
+    no_escape: true   # Esc counts as having met him: the nurse then called your number to a door still locked (the author, 2026-11-16)
+    lines:
+      - id: dlg-lhtwc-1982-110   # was -080 ("Waiting for the doctor?")
+        zh: "等緊叫號呀？同其他人傾吓先。傾完返嚟，我話你知呢度點樣嚟。"
+        en: "Waiting your turn? Talk to the others first, they are probably in line ahead of you."
+        sl: []
+    end: true
+
+  open:               # 2 boxes: one payoff line (exactly one holds once 2 of the 3 patients are met), then the menu
+    no_escape: not met_before   # his history, once two patients are met, is heard out the first time: no Esc until he has said goodbye (the author, 2026-11-16); leave by "Thank you. I'll go."
+    lines:
+      - id: dlg-lhtwc-1982-111   # met the farmer and the pond worker, not the soy worker
+        if: { all: [ch-pond-worker.met_before, not ch-soy-worker.met_before] }
+        zh: "你見過嗰個養魚佬喇？揹住個濕籮嗰個。佢想趁天未黑返去睇魚。"
+        en: "You met the pond man, with the wet basket? He'll want to be back at his fish before dark."
+        sl: []
+      - id: dlg-lhtwc-1982-112   # met the pond worker and the soy worker, not the farmer
+        if: { all: [ch-soy-worker.met_before, not ch-farmer.met_before] }
+        zh: "你見過醬園嗰個阿嬸喇？隻手包住嗰個。聽日佢都係要返工，手傷唔傷都冇分別。"
+        en: "You met the worker from the sauce yard, with the injured hand? She'll be back at the yard tomorrow, cut or not."
+        sl: []
+      - id: dlg-lhtwc-1982-113   # met the farmer and the soy worker (or all three)
+        if: { all: [ch-farmer.met_before, ch-soy-worker.met_before] }
+        zh: "你同嗰個耕田阿嬸坐過喇？天未光就起身摘菜，而家喺度坐咗成朝。"
+        en: "You sat with the farmer, then. Usually she is up before dawn for her vegetables, and here all morning instead."
+        sl: []
+      - id: dlg-lhtwc-1982-114   # 2026-11-24: his day first (the author: "talk about their day, especially the old villager")
+        zh: "又係個心口。我嚟得多，護士未見我個樣就認得我把咳聲。想問乜就問啦。"
+        en: "My chest again. I'll be fine though. Ask what you like."
+        sl: []
+        note_by: claude
+        cue: { anim: nod }
+    choices:
+      - { text: "Are you from here?", zh: "呢度點樣嚟㗎？", go: came }
+      - { text: "And the huts?", zh: "啲寮屋呢？", go: huts }
+      - { text: "Who owns the land?", zh: "啲地係邊個嘅？", go: owns }
+      - { text: "Goodbye.", zh: "多謝，我走喇。", go: bye }
+
+  came:
+    no_escape: not met_before
+    lines:
+      - id: dlg-lhtwc-1982-115   # his father: a landless hired man (decision 7); the family detail is dramatised
+        zh: "我老竇係何東爵士田度嘅長工，一世都冇過一寸自己嘅地。我朝朝都仲行過煙寮我哋以前住嗰排屋。"
+        en: "My father was a hired man on Sir Robert Ho Tung's fields, and never owned a foot of land. I still walk past the row at Yin Liu where we lived, every morning."
+        sl: [SL-FARM-004, SL-FARM-005]
+        lens_note: "Sourced: the Ho Tung family hired labourers for its Kwu Tung farmland and housed them in a row at Yin Liu (SL-FARM-004, SL-FARM-005). Invented: his father and his morning walk."   # lens, 2026-11-24
+        note_by: claude 2026-11-24 (his daily walk added; the walk is dramatised)
+      - id: dlg-lhtwc-1982-084   # 2026-11-24: his own hut goes up in these years (dramatised; squatting spread inland, SL-EST-032)
+        zh: "一九五七到六二年大陸鬧饑荒，好多人走落嚟。我就係嗰陣喺山邊搭咗間寮屋，冇幾耐寮屋就一路起到幾里外。"
+        en: "People poured over the border from China in the famine years, 1957 to 1962. I put my hut up on the hill then, and soon there were huts for kilometers."
+        sl: [SL-EST-030, SL-EST-032]
+        note_by: claude
+        cue: [{ camera: ch-entrance-villager }, { anim: look_up }]
+    set: [heard_came]
+    notebook: [nb-labourers, nb-famine-years]
+    go: menu
+
+  huts:
+    no_escape: not met_before
+    lines:
+      - id: dlg-lhtwc-1982-085
+        zh: "呢頭有間建築公司，攞晒馬路邊啲地，起咗街市、屋同醬園。邊個喺後面話事，個個心照。"
+        en: "A building company from round here took the land along the road and put up the market, the houses and the yards. Everyone knew who ran it."
+        sl: [SL-EST-041, SL-EST-035, SL-EST-036]
+      - id: dlg-lhtwc-1982-260   # cross-reference restored from the draft (dialogue_1982_draft.md, history 8), 2026-11-24 review:
+        if: ch-soy-worker.heard_why   # only if the soy worker told why the yards came
+        zh: "啲醬園就係貪呢度地平，市區太貴先搬嚟。"
+        en: "The sauce yards came for the cheap land, when the town got too pricey."
+        sl: [SL-SOY-002]
+        note_by: claude
+      - id: dlg-lhtwc-1982-090
+        zh: "今年夏天房屋署嚟度晒每間寮屋，連我間都度埋，逐間編號。而家你再起新嘢，佢哋即刻拆。"
+        en: "This summer the Housing Department measured every hut, mine too, and gave each one a number. Build anything new now and they will come tear it down."
+        sl: [SL-TEN-025, SL-TEN-027, SL-TEN-030, SL-TEN-032, SL-TEN-052]
+    set: [heard_huts]
+    notebook: [nb-builders, nb-hut-numbers]
+    choices:          # the pushback, in a 1982 voice (replaces "Didn't people lose their land?")
+      - { text: "Could they make you leave?", zh: "佢哋會唔會趕你走？", go: leave }
+      - { text: "I see.", zh: "明白。", go: menu }
+
+  leave:
+    no_escape: not met_before
+    lines:
+      - id: dlg-lhtwc-1982-116
+        zh: "走？走去邊？佢哋嚟過，連我間屋幾多幅牆都寫低晒。"
+        en: "Leave? Where would we go? Kwu Tung has been my home since I was a child."
+        sl: [SL-TEN-025, SL-TEN-030]
+      - id: dlg-lhtwc-1982-250   # the 1997 question as it stood in Dec 1982 (the author asked, 2026-11-24): the lease and the talks,
+                                 # never the outcome (the Joint Declaration is 1984, on the anachronism list)
+        zh: "而家個個都講緊租約。新界本來係租嘅，由一八九八年起租九十九年，之後點，冇人知。"
+        en: "And now it's all talk of the lease. The New Territories were only leased to the British for ninety-nine years only, and nobody knows what comes after when China takes it back."
+        sl: [SL-TEN-054, SL-TEN-056, SL-TEN-055]
+        note_by: claude
+      - id: dlg-lhtwc-1982-117   # dramatic irony; an opinion, no claim. Never names what comes later
+        zh: "有個號碼，即係政府知道我哋喺度。"
+        en: "A number means the government knows we're here."
+        sl: []
+        cue: { anim: nod }
+    set: [heard_leave]
+    notebook: [nb-the-lease]
+    go: menu
+
+  owns:
+    no_escape: not met_before
+    lines:
+      - id: dlg-lhtwc-1982-094
+        zh: "河上鄉嘅侯家守住佢哋啲祖地。一九七二年起，佢哋每個仔一世人都可以攞一幅地起屋。"
+        en: "The Hau of Ho Sheung Heung keep their old land, and since 1972 each of their sons can claim a house plot, once in his life."
+        sl: [SL-EST-008, SL-TEN-012, SL-TEN-013, SL-TEN-044, SL-TEN-037, SL-TEN-039, SL-TEN-050]
+        note_by: author (edited); claude 2026-11-24 ("by right" -> the once-in-a-lifetime grant, Hayes 2006 p. 109; the author approved)
+      - id: dlg-lhtwc-1982-286   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): A, the character says more, sourced
+        lens: true
+        answers: dlg-lhtwc-1982-094
+        zh: "不過淨係仔先得，仲要上溯到一八九八年嘅村民。"
+        en: "Sons only, mind, and only if their line goes back to a villager of 1898."
+        sl: [SL-TEN-039, SL-TEN-037]
+        src: "LegCo Secretariat 2016, Small House Policy"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-1982-287   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-lhtwc-1982-094
+        speaker: record
+        kind: backs
+        tier: sourced
+        zh: "由一九七二年十二月起，按政府政策，一八九八年村民嘅男系後人，一生可以申請一次建屋。係政策，唔係條例。"
+        en: "From December 1972, by government policy, a man in the male line from a villager of 1898 may apply once to build. A policy, not an ordinance."
+        sl: [SL-TEN-037, SL-TEN-039, SL-TEN-072]
+        src: "LegCo Secretariat 2016, Research Essentials: Small House Policy"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-1982-095
+        zh: "我呢？得一個寮屋編號，同賣塊地畀我嗰個人寫嘅一張紙。就係咁多。"
+        en: "Me, I've a hut number, and a paper from the man who sold me the ground. That's all."
+        note_by: claude 2026-11-24 (in his own person; "the ground", since he put the hut up himself, -084)
+        sl: [SL-TEN-027, SL-TEN-030, SL-TEN-023, SL-TEN-035, SL-TEN-053]
+      - id: dlg-lhtwc-1982-259   # cross-reference restored from the draft (dialogue_1982_draft.md, history 7), 2026-11-24 review:
+        if: ch-farmer.heard_rent   # only if the farmer told the player she rents
+        zh: "長櫈嗰個耕田阿嬸都係同侯家租地。燕崗嗰邊，好多一九六零年代嚟嘅人都係咁。"
+        en: "Your farmer on the bench rents from the Hau. Over at Yin Kong, plenty who came in the 1960s did the same."   # the rows are Yin Kong's, not Kwu Tung's (claim check 2026-11-25, the author: "yes apply all nine")
+        sl: [SL-FARM-040, SL-TEN-013]
+        note_by: claude
+    set: [heard_owns]
+    notebook: [nb-hills, nb-who-owns]
+    go: menu
+
+  menu:
+    no_escape: not met_before
+    lines:
+      - id: dlg-lhtwc-1982-091
+        zh: "大概就係咁。"
+        en: "That's the long and short of it."
+        sl: []
+    choices:   # topics stay and can be heard again (the author, 2026-11-24: "what if the player missed something?"; the menus shrank for an hour)
+      - { text: "Are you from here?", zh: "呢度點樣嚟㗎？", go: came }
+      - { text: "And the huts?", zh: "啲寮屋呢？", go: huts }
+      - { text: "Who owns the land?", zh: "啲地係邊個嘅？", go: owns }
+      - { text: "Goodbye.", zh: "多謝，我走喇。", go: bye }
+
+  greet_again:        # a repeat visit with something still untold (2026-11-24 review: -096 said "heard my whole life"
+    lines:            # even to a player who had said goodbye at once)
+      - id: dlg-lhtwc-1982-258
+        zh: "又返嚟？坐低陣啦。"
+        en: "Back again? Sit a minute, then. Keep an old man company."
+        sl: []
+        note_by: claude
+    go: menu
+
+  greet_done:         # a repeat visit once all three topics are told: he says so, and tells it again if asked
+    lines:
+      - id: dlg-lhtwc-1982-096
+        zh: "又返嚟？我成世嘅事你都聽晒啦。"
+        en: "Back again? Keep an old man company."
+        sl: []
+    go: menu
+
+  bye:                # his last box: met_before is set as it opens; the view turns to the exit door, he points, it opens
+    no_escape: true   # one line: his goodbye opens the door (its cue must run)
+    lines:
+      - id: dlg-lhtwc-1982-118   # was -097
+        zh: "去啦，你要行嘅路仲長過我。沿住走廊行，嗰度，度門開咗喇。"
+        en: "Go on, then, you've further to go than I have. Down the corridor, there: the door's open."
+        sl: []
+        cue: [{ camera: door_exit }, { anim: point }, { event: open_door }]
+    set: [met_before]
+    end: true
+
+notebook:
+  nb-the-lease:
+    title: The lease
+    summary: The New Territories were leased to Britain in 1898, for ninety-nine years. In 1982 Britain and China opened talks on what would follow.
+    sl: [SL-TEN-054, SL-TEN-056, SL-TEN-055]
+    note_by: claude
+  nb-labourers:
+    title: The Ho Tung labourers
+    summary: The Ho Tung family bought farmland round Kwu Tung and hired labourers to work it. Sir Robert housed them in a row of seven houses, Yin Liu Village, in place by 1929.
+    sl: [SL-FARM-004, SL-FARM-005, SL-EST-023]
+    note_by: claude
+  nb-hills:
+    title: Hill land and clan land
+    summary: Kwu Tung's hills were poor land; most of the good fields by the Sheung Yue River had belonged to the Hau for centuries, or else to the Man clan.
+    sl: [SL-EST-008, SL-FARM-001]
+  nb-famine-years:
+    title: The famine years
+    summary: Refugees from the 1957-62 famine in China settled here; by the 1960s squatter huts spread for miles.
+    sl: [SL-EST-030, SL-EST-032]
+  nb-builders:
+    title: Who built it
+    summary: Local construction companies took the land by the road around 1958-60 and built the market, houses and yards; accounts differ on how the land was got.
+    sl: [SL-EST-041, SL-TEN-016, SL-TEN-019]
+  nb-hut-numbers:
+    title: Hut numbers
+    summary: In June 1982 the Housing Department surveyed every squatter structure; from July new ones were pulled down at once.
+    sl: [SL-TEN-025, SL-TEN-027, SL-TEN-032]
+  nb-who-owns:
+    title: Who owns the land
+    summary: The Hau kept their land and, from December 1972, each son of 18 or over could claim one house site in his lifetime; incomers had a survey number and a white deed.
+    sl: [SL-TEN-037, SL-TEN-039, SL-TEN-050, SL-TEN-023]

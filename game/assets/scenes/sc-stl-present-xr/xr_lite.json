@@ -1,0 +1,947 @@
+{
+ "scene": "sc-stl-present",
+ "out": "game/assets/scenes/sc-stl-present-xr",
+ "tex_max": 1024,
+ "lm_max": 2048,
+ "rough_max": 512,
+ "glb": {
+  "images": 419,
+  "resampled": 95,
+  "gpu_mb_before": 2788,
+  "gpu_mb_after": 1210,
+  "file_mb_before": 77.2,
+  "file_mb_after": 49.9
+ },
+ "lightmaps": {
+  "n": 67,
+  "gpu_mb_before": 2310,
+  "gpu_mb_after": 1035
+ },
+ "lm_sizes": [
+  [
+   "bk_stl_buildings_far_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_buildings_far_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_buildings_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_buildings_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_clutter_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_clutter_moving_out_lane_lm.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_clutter_moving_out_lane_sun.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_clutter_moving_out_square_lm.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_clutter_moving_out_square_sun.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_clutter_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_edges_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_edges_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_edgestops_a_lm.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_edgestops_a_sun.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_edgestops_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_edgestops_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_facades_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_facades_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_facades_v2_b_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_facades_v2_b_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_facades_v2_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_facades_v2_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_ground_hard_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_ground_hard_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_ground_soft_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_ground_soft_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_lane_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_lane_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_shoulders_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_shoulders_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_softprops_a_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_softprops_a_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_softprops_lm.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_softprops_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_state_a_only_lm.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_state_a_only_sun.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_state_b_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_state_b_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_van_lm.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_van_sun.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_vats_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_vats_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_vats_y1_gone_b_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_vats_y1_gone_b_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_vats_y1_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_vats_y1_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_vehicles_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_vehicles_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_stl_weeds_lm.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_weeds_sun.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_y1_late_lm.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_stl_y1_late_sun.webp",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "bk_terrain_far_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "bk_terrain_near_sun.webp",
+   [
+    4096,
+    4096
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "shadow_mask_edgestops_y1.png",
+   [
+    512,
+    512
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  [
+   "shadow_mask_kit_soycrate.png",
+   [
+    256,
+    256
+   ],
+   [
+    256,
+    256
+   ]
+  ],
+  [
+   "shadow_mask_moveout_hand_trucks_0.png",
+   [
+    256,
+    256
+   ],
+   [
+    256,
+    256
+   ]
+  ],
+  [
+   "shadow_mask_moveout_hand_trucks_1.png",
+   [
+    512,
+    512
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  [
+   "shadow_mask_moveout_hand_trucks_2.png",
+   [
+    512,
+    512
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  [
+   "shadow_mask_moving_out_lane.png",
+   [
+    512,
+    512
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  [
+   "shadow_mask_moving_out_square.png",
+   [
+    512,
+    512
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  [
+   "shadow_mask_vats_y1_gone_b.png",
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "shadow_mask_veh_taxi.png",
+   [
+    512,
+    512
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  [
+   "shadow_mask_veh_truck.png",
+   [
+    512,
+    512
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  [
+   "shadow_mask_veh_van.png",
+   [
+    512,
+    512
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  [
+   "stl_y1_wall_gate_lm.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ],
+  [
+   "stl_y1_wall_gate_sun.webp",
+   [
+    2048,
+    2048
+   ],
+   [
+    2048,
+    2048
+   ]
+  ]
+ ],
+ "made": "2026-12-07T17:57",
+ "source_fingerprint": "c87e7bfde51b81aba904c83e5a6cd820d50b02a74c03a63620374050c3d31c0e",
+ "source_files": {
+  "backdrop_present.json": "4c24dcc89338490174a1110a11811b2c0e14303fa7a01c9b2b68a12293efa6fd",
+  "backdrop_present.webp": "56a3afab351663231ee17f0bf865952d18485bd8f5709b5b6dd1dbd5fd5a0dd3",
+  "card_light.json": "97ac8ab13a213acd0c7fe7e741d0d21960c5dffd785268db4183b76f715af317",
+  "cover_present.json": "06bb306668fe1fc2353cb1b8343538f0251560e33cf1b6c138ad006f89471c92",
+  "cover_present.png": "c756df01e0368db83003569120b70895550d8c50ed8b603ae16b1c1bc0b5be46",
+  "detail_fam/bk_stl_buildings_fam.webp": "6a21897e237fdb75befdd94bdaa582adc171e0ad94b38bf45544c05335b7af6f",
+  "detail_fam/bk_stl_buildings_far_fam.webp": "dc2872eda0e1ccecc6238cdf91b2cdd1a7b71bfd86ae69636bdd31c75018f544",
+  "detail_fam/bk_stl_clutter_fam.webp": "60db9081399c969c7d94f2644c9f47d52c1ee88fc19adb81c3154a3816d591a0",
+  "detail_fam/bk_stl_clutter_moving_out_lane_fam.webp": "1389aa98fd92174555fd1df91b4faba2f3cfa03ddde01e152bc38e56ff4ff89f",
+  "detail_fam/bk_stl_clutter_moving_out_square_fam.webp": "9f682baf30a6196a1afafa356c9a4cf9e30384d2459f33e64fd81b9627ea2c35",
+  "detail_fam/bk_stl_edgestops_a_fam.webp": "2ff1d55530252a9e21f7f9010b907b69a47a3fe7bfd66921afc78830dce87d42",
+  "detail_fam/bk_stl_edgestops_fam.webp": "50f7025faf579987ecef2f449e8048d017096800c976e7383b99f0265fa03eec",
+  "detail_fam/bk_stl_facades_fam.webp": "59265fc9c1792bf70ea3a956df80e0bf4af53642bab7736275ea6476691a4a0b",
+  "detail_fam/bk_stl_facades_v2_b_fam.webp": "48a1da0d681ba3a66d834f6041cb969759178b88a911ab3fa7af71ed4ac997fa",
+  "detail_fam/bk_stl_facades_v2_fam.webp": "97299dbf6f9e74fb10ff987efb938c379bf3078d677ee26d4bf7c713f1b1dcdc",
+  "detail_fam/bk_stl_ground_hard_fam.webp": "02ef1bc360d6695bc1aa1a8cd094a5ea14939f9e6f6f5aa8eee745c38b841c75",
+  "detail_fam/bk_stl_lane_fam.webp": "f144305d6f019792fab119e3877e56c5919aa03e621ac9694404b45db3f5ab94",
+  "detail_fam/bk_stl_softprops_a_fam.webp": "790a2775faa1c65bf2c14e58a9379d5914fcb480d04f9f7100c7224837efaca8",
+  "detail_fam/bk_stl_softprops_fam.webp": "afb797a17326b699f5fa65ecbca0fcbb3f5ef29dd002f2f3da396cbd717c78e7",
+  "detail_fam/bk_stl_state_a_only_fam.webp": "5c153379530e05303f17ea5706f2f514d9065faead33dee44f299e20359d2ba6",
+  "detail_fam/bk_stl_state_b_fam.webp": "79761ec9a323b3e9209901b4686cbb6c5097ec66a0d017d8cbc49fe6e1678a63",
+  "detail_fam/bk_stl_vats_fam.webp": "3dd9876b361fd7f4e7fe788e123840fc6fd6b50adfc57bd2604a2977b3a0a899",
+  "detail_fam/bk_stl_vats_y1_fam.webp": "84cb7c6ff633b5defe2b47fb04e42113b925bb3573c3c54689ae5f19623d3f65",
+  "detail_fam/bk_stl_vats_y1_gone_b_fam.webp": "19bcf5f9cd1d9aa6e591b8a16f146ed5523d1c500b71c2fc3f2b95915be41c2c",
+  "detail_fam/bk_stl_y1_late_fam.webp": "78ed08351b554ccc8e7b7359045732f5b0e18a92070f3cc04427f00593166b79",
+  "detail_fam/detail_fam.json": "82c513e8d170391768910aca04bb8ef35d48de040db7d8016803f4891a94e870",
+  "detail_fam/stl_y1_wall_gate_fam.webp": "2c08eb89f77ce6ff72fda07c81a419de4061fa34718444627e0e9984291f403b",
+  "lm/bk_stl_buildings_far_lm.webp": "18fa087853bb5521b9c07771e0e0daf4bf0900133706d1825482bfcfbc34dbf2",
+  "lm/bk_stl_buildings_far_sun.webp": "f95f57ebfa983eb2d3d802f40d777d1a88e7ec0cb9f8196e01c54965746068b9",
+  "lm/bk_stl_buildings_lm.webp": "5d0698dcdc4866d373285c258647d7295f341f683c1b3d2a543a61d5047bec26",
+  "lm/bk_stl_buildings_sun.webp": "44f4dd0db6383c89b2a494c0e62098e4a620b887bbb8949f404f4d60a3743fda",
+  "lm/bk_stl_clutter_lm.webp": "42117699632b47caa67e605a790e91b6512fff60be25be422acd361a1731872a",
+  "lm/bk_stl_clutter_moving_out_lane_lm.webp": "cf1ced9e40d6ed49b3f759af70ff419ea1ede3c50d8d881c5e54227a44d7027b",
+  "lm/bk_stl_clutter_moving_out_lane_sun.webp": "b4687884f0cb02ecfc1a04f46e6e69c7e0f896cd4aa760f8197f8fae31d75e80",
+  "lm/bk_stl_clutter_moving_out_square_lm.webp": "7efcbb8e2ce738499f0a482c8de9d7d69bdd9c30f2710692a06d8aead0328470",
+  "lm/bk_stl_clutter_moving_out_square_sun.webp": "8f8f5265b292ce762fe6b82dc3144f2dbd4b63e788426b49e30a094d855482b2",
+  "lm/bk_stl_clutter_sun.webp": "1af22ba5d5a7cc0871f4956080ceb84c2e5ef8e11b029aeb924f354130d23ae6",
+  "lm/bk_stl_edges_lm.webp": "f1a686fd43c373d61c7c18501c059765d4eba2e8e15fc399b19789abfbd7763b",
+  "lm/bk_stl_edges_sun.webp": "0c8f92e23aecdf9144017aed5c251e58b496c8821973d448ad68b0443e903df3",
+  "lm/bk_stl_edgestops_a_lm.webp": "45e9a984d3d34cee9eb0d6d9c37ac02a6fa7a86f3274de7bd262d2aec22396ad",
+  "lm/bk_stl_edgestops_a_sun.webp": "ace6ffce82b732b0468dcc04b4c9f1dea61d8e577e8526837f64a28ff44e5248",
+  "lm/bk_stl_edgestops_lm.webp": "54020f2e0d835a97ddca60649b241a738a9d42982458cf86fa2b31c3abf7a06d",
+  "lm/bk_stl_edgestops_sun.webp": "145a11971a0aa7d26ed40bea71ab009753e7a274ef7130830312b0c57d62d439",
+  "lm/bk_stl_facades_lm.webp": "46ada898e9af378cdf7f7860e6cb417009593e1d8b79f7a419ed8c2bacc60c76",
+  "lm/bk_stl_facades_sun.webp": "0feb8cc59d7b611015e6b681948d38f450db4bbbab5a7f5211261eab6796c435",
+  "lm/bk_stl_facades_v2_b_lm.webp": "d705110f08128d259c70bccbae85e4f55aec3421ec81eaf0c5d6b1a2b6b3b8d0",
+  "lm/bk_stl_facades_v2_b_sun.webp": "83986a75aa11468df9b0d72d32c21ab6cdfb7224e9fe42fd7f6ca16eecc002f8",
+  "lm/bk_stl_facades_v2_lm.webp": "85fecf85303f375680fd1df56c54a457f7a4634db9a51cc304b849aba619517f",
+  "lm/bk_stl_facades_v2_sun.webp": "fe660326c2f62917a59209216ec786cc5ef20d5a4417949dcef0e1c7c274d3af",
+  "lm/bk_stl_ground_hard_lm.webp": "ccc578d8f9626c858da277cebde752172812b61ed297cb40e5bd6a3b80c645b7",
+  "lm/bk_stl_ground_hard_sun.webp": "8f0538e56c8c18541f2f82f5aa6c6832a656ad35a8494b91963ec1844e0a897a",
+  "lm/bk_stl_ground_soft_lm.webp": "652a20649587cb947c6f8af1ffee6ede38df6a4257fdcdf07121833716005056",
+  "lm/bk_stl_ground_soft_sun.webp": "22004b198580fc17cf5535835cefddde61dc7508316d132744918c8bbe1c7f68",
+  "lm/bk_stl_lane_lm.webp": "578e3d446b58d518ffaa16b0cd56402af156a814cfdf4aae9b3da1402d21f901",
+  "lm/bk_stl_lane_sun.webp": "bbac1a9be8c612ac2b0c7ac370115ec5c64b5548961b17d2f7dd20686e1265a2",
+  "lm/bk_stl_shoulders_lm.webp": "77054903956fbaaf5cdd2ed9448d28dfa247420a87b821901d5cfa40584a13c3",
+  "lm/bk_stl_shoulders_sun.webp": "102e3d2fd64c0373f1ceb2b3a1056764183d3cc792643fa1148360da04e59f65",
+  "lm/bk_stl_softprops_a_lm.webp": "cf26391c48f1d14a38a7263205c70785a7ffdef2b6e399a8ada52000e8d93b4f",
+  "lm/bk_stl_softprops_a_sun.webp": "445ff970f9c6163bdb327388ace2099117b2d27187c4bdafd2dd33491e632da6",
+  "lm/bk_stl_softprops_lm.webp": "82d84bf0ffe73f5dda096c89c5998225e9a766a7d6ac816034fa0d5c5308d338",
+  "lm/bk_stl_softprops_sun.webp": "5723570fb5bb710bcebdcb65399f571e07803c87d66411dcf3b648601557fe3a",
+  "lm/bk_stl_state_a_only_lm.webp": "695480a1465a6a57b351a6154dc6dfdf4b38ade4d3404435d20ac2d1c612d568",
+  "lm/bk_stl_state_a_only_sun.webp": "2b79910e00b869e2b6ef249dc0bf4b30bce6a76208a2f1278df8953ffb189b80",
+  "lm/bk_stl_state_b_lm.webp": "3fdbc4e8be77ad7108dd96e31a7c1ba22c95099b8dd174c163a3aa8c94eee801",
+  "lm/bk_stl_state_b_sun.webp": "d581131a32dc66579dcecedca1cac08a3982ae3c40915a4bbbb31eef46df62e6",
+  "lm/bk_stl_van_lm.webp": "3ef536f8d283c62c27e81e38c45ec8f868d18de08e46a7fdf863f65d512f8800",
+  "lm/bk_stl_van_sun.webp": "2bee1a10adc12fccd51cf6d1997cd9bc47f26efe7551ffcb0a6cfc9fb1d0feb8",
+  "lm/bk_stl_vats_lm.webp": "afaa339b0915efb99eee50d8e8c504363e976114c41574d3035b31f39c8af6bd",
+  "lm/bk_stl_vats_sun.webp": "644584c13cb28b0fb70767dc5e9916ef8286223844e64255901e4ba6122346ef",
+  "lm/bk_stl_vats_y1_gone_b_lm.webp": "520840d35736d4c87f8f0661beea3b3d07e16800a771e0d77ad895a55321dc45",
+  "lm/bk_stl_vats_y1_gone_b_sun.webp": "9fb100028a459975fc25758e85987f5038b910532e8c1e7cc15d76ce6d549d64",
+  "lm/bk_stl_vats_y1_lm.webp": "542de7c0891f7e2358d4f520d21804156637a9569913b91cf3f6e16b9fdfb132",
+  "lm/bk_stl_vats_y1_sun.webp": "06f276180bf90d5f4a7189e036ca371e4fde7abb1558b2b369bebf2264c5390c",
+  "lm/bk_stl_vehicles_lm.webp": "9d51df2614ef2f8f611e7a85531cf1396010c3ebcaa8fb398bc78945af94cc30",
+  "lm/bk_stl_vehicles_sun.webp": "39c8cd8e6153aeb2daf30a468732cf7e20bd27f0434db9ec22d951fde5939d60",
+  "lm/bk_stl_weeds_lm.webp": "355c71b2faa5791e09a4ae3861e791b297df530cac843d2021e2f48f772be9d3",
+  "lm/bk_stl_weeds_sun.webp": "dd3dbdad3e5f12c104e5c94d4d030a5b96dfbaedb8d626285874148a8ec449ce",
+  "lm/bk_stl_y1_late_lm.webp": "50394f16be3eaf775b6045148cbca24eead1d5c9776aba8f45d0d6d909ddb1f6",
+  "lm/bk_stl_y1_late_sun.webp": "b618bbaee1fef352bde52f5e743f5217a3e914422115dfc4dc76c0248e73e39f",
+  "lm/bk_terrain_far_sun.webp": "4884de8ecc2afa3925db33ccfba990c20e4218594362f9d0ebef95380480f7a6",
+  "lm/bk_terrain_near_sun.webp": "5b724e07bd71cf4d3bd6e3a9214e645584e0dd7865625ee575cde67dd18418bb",
+  "lm/shadow_mask_edgestops_y1.png": "36edce7e790b198fb621550f5d7a729e96e375ecc1fef052cd63405ab214cf76",
+  "lm/shadow_mask_kit_soycrate.png": "e8f5cb5e40d664f016dbe8ded299628def4be10531410383adcf82d044c60c71",
+  "lm/shadow_mask_moveout_hand_trucks_0.png": "9dda7daac88ead68bee5c129f6f01836b2daf46a7147c62bb6fca0fd066965d4",
+  "lm/shadow_mask_moveout_hand_trucks_1.png": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+  "lm/shadow_mask_moveout_hand_trucks_2.png": "50b5c256ebbcb7298bc962af268c7804367629f2c3c68653613315c96e7786c4",
+  "lm/shadow_mask_moving_out_lane.png": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+  "lm/shadow_mask_moving_out_square.png": "c1413ce6f03845b54a94eca7149736546ac8a2a1e08f266e3fc43cc0e4a681d6",
+  "lm/shadow_mask_vats_y1_gone_b.png": "a5dca7afec8d2759284087cd7a16272a8bd9ebf8622f745968dce0b3b7191ff0",
+  "lm/shadow_mask_veh_taxi.png": "c7c51ed22f505a2d55b997ef2b9d16e456e3ae814e73d4a4f584aa7c4ba48df2",
+  "lm/shadow_mask_veh_truck.png": "a314d2f17620432d3c292c8bae30ec94cf1ad75466245f8776c435cb5d124be4",
+  "lm/shadow_mask_veh_van.png": "ad6f420ea6474876cdbeb601ac69fb5185bb2d3295bccdecf833690a6474a8f3",
+  "lm/stl_y1_wall_gate_lm.webp": "825453b03bb8bbd41439973a1571b8db193e8bdde930e7f5a1ca98018c7e74ad",
+  "lm/stl_y1_wall_gate_sun.webp": "4db6877df0d71913b7c223f2ebf239daae6efaa013be0039ee4649c2d3ace7b5",
+  "sc-stl-present-sidecar.glb": "5c832bfc4b68b6f0902c75315a147376af508bb1c8dde368b9416f498f020aaa",
+  "sc-stl-present.glb": "d77324b5f09a6bf7d8ce92b1dd7c6b7bb26fbaaedd691b70c1c84d8938c379c5",
+  "scene_light.json": "708e212e6529b4d870037481fad3f6bcc406238f87cf665f6da07acf4c5bd63f",
+  "sky_present.jpg": "08ac44fff671eda7e807bc178e06aafd9e3d1f748b63385ccbaa670431bfce88",
+  "tree_edge_fill.json": "d1992db94bdc7cf4e6ef59129f822ee73064ab5b13de2e7c9477f2a32beb02fe"
+ },
+ "params": {
+  "tex_max": 1024,
+  "lm_max": 2048,
+  "rough_max": 512
+ },
+ "tool_sha256": "97a46704668cb5b73443773a041fe7658d7937bb0eeb7db163c74602c2832ddd",
+ "output_files": {
+  "backdrop_present.json": "4c24dcc89338490174a1110a11811b2c0e14303fa7a01c9b2b68a12293efa6fd",
+  "backdrop_present.webp": "56a3afab351663231ee17f0bf865952d18485bd8f5709b5b6dd1dbd5fd5a0dd3",
+  "card_light.json": "97ac8ab13a213acd0c7fe7e741d0d21960c5dffd785268db4183b76f715af317",
+  "cover_present.json": "06bb306668fe1fc2353cb1b8343538f0251560e33cf1b6c138ad006f89471c92",
+  "cover_present.png": "c756df01e0368db83003569120b70895550d8c50ed8b603ae16b1c1bc0b5be46",
+  "lm/bk_stl_buildings_far_lm.webp": "18fa087853bb5521b9c07771e0e0daf4bf0900133706d1825482bfcfbc34dbf2",
+  "lm/bk_stl_buildings_far_sun.webp": "f95f57ebfa983eb2d3d802f40d777d1a88e7ec0cb9f8196e01c54965746068b9",
+  "lm/bk_stl_buildings_lm.webp": "ad094fda39d88fabb756fbfb9594b38312efdb787a793ee3c497680daf7ea730",
+  "lm/bk_stl_buildings_sun.webp": "262df056634fa1ef0e1ba26a83cbc0d26bab63203a577926863b915ee6079a8b",
+  "lm/bk_stl_clutter_lm.webp": "bc2bb0c2b53b5b5597d80536bd63a6a3a570e19413c38acad217aff7036567e7",
+  "lm/bk_stl_clutter_moving_out_lane_lm.webp": "cf1ced9e40d6ed49b3f759af70ff419ea1ede3c50d8d881c5e54227a44d7027b",
+  "lm/bk_stl_clutter_moving_out_lane_sun.webp": "b4687884f0cb02ecfc1a04f46e6e69c7e0f896cd4aa760f8197f8fae31d75e80",
+  "lm/bk_stl_clutter_moving_out_square_lm.webp": "7efcbb8e2ce738499f0a482c8de9d7d69bdd9c30f2710692a06d8aead0328470",
+  "lm/bk_stl_clutter_moving_out_square_sun.webp": "8f8f5265b292ce762fe6b82dc3144f2dbd4b63e788426b49e30a094d855482b2",
+  "lm/bk_stl_clutter_sun.webp": "5ace2151356792d10c75f3cbae856f7e65a396e87887b21234061caa0ee65fcd",
+  "lm/bk_stl_edges_lm.webp": "f1a686fd43c373d61c7c18501c059765d4eba2e8e15fc399b19789abfbd7763b",
+  "lm/bk_stl_edges_sun.webp": "0c8f92e23aecdf9144017aed5c251e58b496c8821973d448ad68b0443e903df3",
+  "lm/bk_stl_edgestops_a_lm.webp": "45e9a984d3d34cee9eb0d6d9c37ac02a6fa7a86f3274de7bd262d2aec22396ad",
+  "lm/bk_stl_edgestops_a_sun.webp": "ace6ffce82b732b0468dcc04b4c9f1dea61d8e577e8526837f64a28ff44e5248",
+  "lm/bk_stl_edgestops_lm.webp": "98d272957b8de4194bebe626d57fe5e7493801d442a16e457a5efa67346e586b",
+  "lm/bk_stl_edgestops_sun.webp": "57e3bb7db18d2adb2e5955c6604c3ef55e2c5ba88f9db7c979e2a4c4b938cea4",
+  "lm/bk_stl_facades_lm.webp": "01d5c55f13079304728d813fe60d6d62ad09b9b090f3c0005d0dee5ce90e9bf1",
+  "lm/bk_stl_facades_sun.webp": "6f718730e943f5e6b7fcbb41d191c05cfe8a3a430ea5aae060e92d32fd393036",
+  "lm/bk_stl_facades_v2_b_lm.webp": "d705110f08128d259c70bccbae85e4f55aec3421ec81eaf0c5d6b1a2b6b3b8d0",
+  "lm/bk_stl_facades_v2_b_sun.webp": "83986a75aa11468df9b0d72d32c21ab6cdfb7224e9fe42fd7f6ca16eecc002f8",
+  "lm/bk_stl_facades_v2_lm.webp": "b8ee3470c806be157ba1953d994e7a218f34fc79eb9b50c0f8676c8d857d0ebe",
+  "lm/bk_stl_facades_v2_sun.webp": "86554cf833b7f90b9c789917a3a1d194eec5d648c5049b8c8adf85fb683ae3de",
+  "lm/bk_stl_ground_hard_lm.webp": "8ecb46c010c9585a4b9c7558dd771cf04f5590fa9cffeab9b031ae44c2d4e697",
+  "lm/bk_stl_ground_hard_sun.webp": "e47348fcb57522ee44bfd56ad56ad773bd3757f257a4923b72ee587a6c2054af",
+  "lm/bk_stl_ground_soft_lm.webp": "5fdf3a7113a858e848b1756575420f4b63dde14fd30e4cc5b48207a059eaa0e0",
+  "lm/bk_stl_ground_soft_sun.webp": "9632a66deffa2530949194b18295a7ca9f5b46acf8f147103f227cfe8b47700c",
+  "lm/bk_stl_lane_lm.webp": "578e3d446b58d518ffaa16b0cd56402af156a814cfdf4aae9b3da1402d21f901",
+  "lm/bk_stl_lane_sun.webp": "bbac1a9be8c612ac2b0c7ac370115ec5c64b5548961b17d2f7dd20686e1265a2",
+  "lm/bk_stl_shoulders_lm.webp": "79084a4ef39ecffecf3d55da73d3a43386dd96f5e52ff7746b56df4ff6dd9a5f",
+  "lm/bk_stl_shoulders_sun.webp": "1dff02e22fc903a372de2feb8e13c630eb64e58753748814f2086c59ea79a2db",
+  "lm/bk_stl_softprops_a_lm.webp": "cf26391c48f1d14a38a7263205c70785a7ffdef2b6e399a8ada52000e8d93b4f",
+  "lm/bk_stl_softprops_a_sun.webp": "445ff970f9c6163bdb327388ace2099117b2d27187c4bdafd2dd33491e632da6",
+  "lm/bk_stl_softprops_lm.webp": "6c076991953b54b3cf5e4e43289bb377fc5d975f11d84af375c807c5e2c066ec",
+  "lm/bk_stl_softprops_sun.webp": "deaad87bdb8b68af1421c4d1afb0578bc725fa88da7efe5867bab66019711f1d",
+  "lm/bk_stl_state_a_only_lm.webp": "695480a1465a6a57b351a6154dc6dfdf4b38ade4d3404435d20ac2d1c612d568",
+  "lm/bk_stl_state_a_only_sun.webp": "2b79910e00b869e2b6ef249dc0bf4b30bce6a76208a2f1278df8953ffb189b80",
+  "lm/bk_stl_state_b_lm.webp": "3fdbc4e8be77ad7108dd96e31a7c1ba22c95099b8dd174c163a3aa8c94eee801",
+  "lm/bk_stl_state_b_sun.webp": "d581131a32dc66579dcecedca1cac08a3982ae3c40915a4bbbb31eef46df62e6",
+  "lm/bk_stl_van_lm.webp": "3ef536f8d283c62c27e81e38c45ec8f868d18de08e46a7fdf863f65d512f8800",
+  "lm/bk_stl_van_sun.webp": "2bee1a10adc12fccd51cf6d1997cd9bc47f26efe7551ffcb0a6cfc9fb1d0feb8",
+  "lm/bk_stl_vats_lm.webp": "afaa339b0915efb99eee50d8e8c504363e976114c41574d3035b31f39c8af6bd",
+  "lm/bk_stl_vats_sun.webp": "644584c13cb28b0fb70767dc5e9916ef8286223844e64255901e4ba6122346ef",
+  "lm/bk_stl_vats_y1_gone_b_lm.webp": "520840d35736d4c87f8f0661beea3b3d07e16800a771e0d77ad895a55321dc45",
+  "lm/bk_stl_vats_y1_gone_b_sun.webp": "9fb100028a459975fc25758e85987f5038b910532e8c1e7cc15d76ce6d549d64",
+  "lm/bk_stl_vats_y1_lm.webp": "542de7c0891f7e2358d4f520d21804156637a9569913b91cf3f6e16b9fdfb132",
+  "lm/bk_stl_vats_y1_sun.webp": "06f276180bf90d5f4a7189e036ca371e4fde7abb1558b2b369bebf2264c5390c",
+  "lm/bk_stl_vehicles_lm.webp": "9d51df2614ef2f8f611e7a85531cf1396010c3ebcaa8fb398bc78945af94cc30",
+  "lm/bk_stl_vehicles_sun.webp": "39c8cd8e6153aeb2daf30a468732cf7e20bd27f0434db9ec22d951fde5939d60",
+  "lm/bk_stl_weeds_lm.webp": "355c71b2faa5791e09a4ae3861e791b297df530cac843d2021e2f48f772be9d3",
+  "lm/bk_stl_weeds_sun.webp": "dd3dbdad3e5f12c104e5c94d4d030a5b96dfbaedb8d626285874148a8ec449ce",
+  "lm/bk_stl_y1_late_lm.webp": "50394f16be3eaf775b6045148cbca24eead1d5c9776aba8f45d0d6d909ddb1f6",
+  "lm/bk_stl_y1_late_sun.webp": "b618bbaee1fef352bde52f5e743f5217a3e914422115dfc4dc76c0248e73e39f",
+  "lm/bk_terrain_far_sun.webp": "4884de8ecc2afa3925db33ccfba990c20e4218594362f9d0ebef95380480f7a6",
+  "lm/bk_terrain_near_sun.webp": "20b2ab69e95fd5f34e1880f7bbf7cb3dbd7c3668fdcee5472f9b8251d39cf6b6",
+  "lm/shadow_mask_edgestops_y1.png": "36edce7e790b198fb621550f5d7a729e96e375ecc1fef052cd63405ab214cf76",
+  "lm/shadow_mask_kit_soycrate.png": "e8f5cb5e40d664f016dbe8ded299628def4be10531410383adcf82d044c60c71",
+  "lm/shadow_mask_moveout_hand_trucks_0.png": "9dda7daac88ead68bee5c129f6f01836b2daf46a7147c62bb6fca0fd066965d4",
+  "lm/shadow_mask_moveout_hand_trucks_1.png": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+  "lm/shadow_mask_moveout_hand_trucks_2.png": "50b5c256ebbcb7298bc962af268c7804367629f2c3c68653613315c96e7786c4",
+  "lm/shadow_mask_moving_out_lane.png": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+  "lm/shadow_mask_moving_out_square.png": "c1413ce6f03845b54a94eca7149736546ac8a2a1e08f266e3fc43cc0e4a681d6",
+  "lm/shadow_mask_vats_y1_gone_b.png": "a5dca7afec8d2759284087cd7a16272a8bd9ebf8622f745968dce0b3b7191ff0",
+  "lm/shadow_mask_veh_taxi.png": "c7c51ed22f505a2d55b997ef2b9d16e456e3ae814e73d4a4f584aa7c4ba48df2",
+  "lm/shadow_mask_veh_truck.png": "a314d2f17620432d3c292c8bae30ec94cf1ad75466245f8776c435cb5d124be4",
+  "lm/shadow_mask_veh_van.png": "ad6f420ea6474876cdbeb601ac69fb5185bb2d3295bccdecf833690a6474a8f3",
+  "lm/stl_y1_wall_gate_lm.webp": "825453b03bb8bbd41439973a1571b8db193e8bdde930e7f5a1ca98018c7e74ad",
+  "lm/stl_y1_wall_gate_sun.webp": "4db6877df0d71913b7c223f2ebf239daae6efaa013be0039ee4649c2d3ace7b5",
+  "sc-stl-present-sidecar.glb": "f34c84070176d3dc94eaf0f131db5344889b1a615f50dd49cbbc8c1719347379",
+  "sc-stl-present.glb": "b8f62e0f97c73ff94c0503c892c788bf05dac32952eaed28e825e427a1cb3048",
+  "scene_light.json": "708e212e6529b4d870037481fad3f6bcc406238f87cf665f6da07acf4c5bd63f",
+  "sky_present.jpg": "08ac44fff671eda7e807bc178e06aafd9e3d1f748b63385ccbaa670431bfce88",
+  "tree_edge_fill.json": "d1992db94bdc7cf4e6ef59129f822ee73064ab5b13de2e7c9477f2a32beb02fe"
+ }
+}

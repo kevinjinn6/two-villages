@@ -1,0 +1,186 @@
+{
+ "families": {
+  "0": "none",
+  "1": "sheet",
+  "2": "render",
+  "3": "steel",
+  "4": "timber",
+  "5": "concrete",
+  "6": "tile",
+  "7": "rust"
+ },
+ "made": "2026-12-05 03:44",
+ "source": "sc-lhtwc-present-baked.blend (export)",
+ "scale": 30,
+ "groups": {
+  "bk_dress": {
+   "uv_area": 0.397247,
+   "uv_centre": [
+    0.522078,
+    0.547554
+   ],
+   "map": "bk_dress_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 231.02,
+    "1": 2.94,
+    "2": 233.62,
+    "3": 157.68,
+    "4": 308.24,
+    "5": 1.24,
+    "6": 371.36
+   },
+   "texel_share": {
+    "0": 0.3781,
+    "1": 0.004,
+    "2": 0.1111,
+    "3": 0.1557,
+    "4": 0.219,
+    "5": 0.0009,
+    "6": 0.1312
+   },
+   "triangles": 59054,
+   "sig_skip": "faichun"
+  },
+  "bk_forecourt_paving": {
+   "uv_area": 0.369713,
+   "uv_centre": [
+    0.490823,
+    0.517283
+   ],
+   "map": "bk_forecourt_paving_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 3533.47,
+    "3": 1.93,
+    "5": 582.68,
+    "6": 12.88
+   },
+   "texel_share": {
+    "0": 0.9407,
+    "3": 0.0001,
+    "5": 0.058,
+    "6": 0.0013
+   },
+   "triangles": 135401,
+   "sig_skip": "faichun"
+  },
+  "bk_lawn_grass": {
+   "uv_area": 0.57976,
+   "uv_centre": [
+    0.484078,
+    0.557745
+   ],
+   "map": null,
+   "area_by_family": {
+    "0": 89.4
+   },
+   "sig_skip": "faichun"
+  },
+  "bk_lht_interior": {
+   "uv_area": 0.574988,
+   "uv_centre": [
+    0.426508,
+    0.555616
+   ],
+   "map": "bk_lht_interior_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "2": 1012.93,
+    "6": 604.65
+   },
+   "texel_share": {
+    "0": 0.1015,
+    "2": 0.6717,
+    "6": 0.2268
+   },
+   "triangles": 6936,
+   "sig_skip": "faichun"
+  },
+  "bk_lht_shell": {
+   "uv_area": 0.657701,
+   "uv_centre": [
+    0.417586,
+    0.535787
+   ],
+   "map": "bk_lht_shell_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 552.71,
+    "2": 1886.96,
+    "4": 309.09,
+    "5": 1045.75,
+    "6": 606.02
+   },
+   "texel_share": {
+    "0": 0.1958,
+    "2": 0.3648,
+    "4": 0.1684,
+    "5": 0.1664,
+    "6": 0.1046
+   },
+   "triangles": 69033,
+   "sig_skip": "faichun"
+  },
+  "bk_roof_rolls": {
+   "uv_area": 0.381573,
+   "uv_centre": [
+    0.480108,
+    0.527889
+   ],
+   "map": null,
+   "area_by_family": {
+    "0": 576.26
+   },
+   "sig_skip": "faichun"
+  },
+  "bk_site": {
+   "uv_area": 0.5457,
+   "uv_centre": [
+    0.495667,
+    0.521263
+   ],
+   "map": "bk_site_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 18316.95,
+    "2": 1770.66
+   },
+   "texel_share": {
+    "0": 0.9118,
+    "2": 0.0882
+   },
+   "triangles": 4348,
+   "sig_skip": "faichun"
+  },
+  "bk_upright": {
+   "uv_area": 0.379438,
+   "uv_centre": [
+    0.532216,
+    0.586278
+   ],
+   "map": "bk_upright_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 647.38,
+    "1": 89.73,
+    "3": 51.72,
+    "4": 15.42,
+    "5": 378.42,
+    "6": 22.93,
+    "7": 80.51
+   },
+   "texel_share": {
+    "0": 0.6099,
+    "1": 0.1222,
+    "3": 0.043,
+    "4": 0.0102,
+    "5": 0.1403,
+    "6": 0.0103,
+    "7": 0.064
+   },
+   "triangles": 78521,
+   "sig_skip": "faichun"
+  }
+ }
+}

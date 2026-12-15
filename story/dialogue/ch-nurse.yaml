@@ -1,0 +1,157 @@
+# The nurse, reception, December 1982. From story/drafts/dialogue_1982_draft.md (Prompt C, 2026-11-11).
+# English: Claude's draft, reviewed by the author. Cantonese (zh): Claude's draft, to be checked by a native speaker.
+# 2026-11-12 story pass (the author's answers to the review): she gives a queue card (no. 44, a dramatised prop) with
+# the notebook, and later calls it (call_number, overheard), which sends the player to the east door. "Born in this
+# building" moved to the bench exchange and Lady Ho Tung's gift to the portrait reads (one fact, one owner). Door 8,
+# the Treatment Room, is shut: not_in_there plays when the player comes near it (scene file: overheard door8).
+
+character:
+  id: ch-nurse
+  name: { en: Nurse, zh: 護士 }
+  epoch: 1982-12
+  tier: dramatised
+  basis: dramatised; the centre's staff in 1982 are not recorded (SL-LHTWC-059)
+  scene: sc-lhtwc-1982
+  spot: spot_nurse_1982
+  model: game/assets/characters/ch-nurse.glb   # Prompt H; clips idle, talk, talk_emphatic, nod
+  idle: sorting record cards at a small table
+  blip: { pitch: high, timbre: soft }
+  note_by: claude
+  zh_by: claude
+
+start:
+  # the notebook first (XR repair, 2026-11-29; note_by: claude): greet sets met_before as it opens, and the notebook is handed
+  # over only at the end of -004, so a talk left early (Esc, B) met her without it and every later visit went to greet_again.
+  # Until game.has_notebook is set, a visit goes on from the hand-over (the same lines, said again); the give_notebook event
+  # and the notebook's pages are given once only (test_scene cue hook; Store.addPage by id). Old saves with met_before and no
+  # notebook take this route too
+  - { if: [met_before, not game.has_notebook], go: handover }
+  - { if: [met_before, game.planted_tree, not told_digging], go: digging }   # she noticed (2026-11-24), once
+  - { if: met_before, go: greet_again }
+  - { go: greet }
+
+boxes:
+
+  greet:
+    lines:
+      - id: dlg-lhtwc-1982-001
+        zh: "早晨。登記咗未呀？喺嗰邊登記，然後喺大堂坐低等。"
+        en: "Morning. Have you registered? Through there, then take a seat in the hall."
+        sl: [SL-LHTWC-035]
+    set: [met_before]
+    go: handover
+
+  handover:           # the card and the notebook (split from greet 2026-11-29: a visit that left before them comes back here)
+    lines:
+      - id: dlg-lhtwc-1982-100   # replaces -002 and -003 (the born-here sentence is the bench exchange's now)
+        zh: "醫生今日遲咗。呢張係你嘅籌，四十四號，到你嗰陣我會叫。"
+        en: "The doctor's running late. Here's your card, number forty-four; I'll call it when it's your turn."
+        sl: []
+        lens_note: "The centre's staff, hours and services in 1982 are in no source we have (SL-LHTWC-059). The nurse, the late doctor and card forty-four are invented."   # lens, 2026-11-24; (claim check 2026-11-25, the author: "yes apply all nine")
+      - id: dlg-lhtwc-1982-004
+        zh: "嚟，等嘅時候攞住呢本簿仔。人哋講乜就記低，佢哋好鍾意傾偈。"
+        en: "Here, take this notebook while you wait. Write down what people tell you, they like to talk."
+        sl: []
+        cue: { event: give_notebook, at: end }
+      # dlg-lhtwc-1982-276 (the glass's hand-over) retired 2026-11-25 (the author, 2026-11-25: "wait, no i like C best. no magnifying glass"; option C of work/mockup/lens_item/); ids are never re-used
+      # dlg-lhtwc-1982-247 ("Press N whenever you want a look") retired 2026-12-10 (the author: "the nurse telling you to open notebook with N
+      # ... doesnt apply in the vr now. what was the previous dialogue? we should use that"): the box ends with -004 as before 2026-11-17; ids are never re-used
+    notebook: nb-queue-card
+    review: true      # lens on at a later visit: the -100 record, if it was missed here with the lens off, is said then (lines only)
+    end: true
+
+  greet_again:        # the author, 2026-11-15: a second visit points the way. Before the door opens: to the old villager
+                      # (as her not_yet line); after: out the east door (-101 "Keep hold of your card" retired)
+    lines:
+      - id: dlg-lhtwc-1982-261   # 2026-11-24 review: before two patients are met the old villager sends you back ("talk to
+        if: [not ch-entrance-villager.met_before, { not: { at_least: 2, of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before] } }]   # the others first"), so she points to the hall instead
+        zh: "仲等緊呀？去大堂同其他人坐吓先，總有人陪你傾偈。"
+        en: "Still waiting? Sit with the others in the hall a while. Someone will keep you company."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-227
+        if: [not ch-entrance-villager.met_before, { at_least: 2, of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before] }]
+        zh: "仲等緊呀？去同門口嗰位老村民傾吓啦，佢成日都有嘢講㗎。"
+        en: "Still waiting? Go and talk to the old villager by the front door. He always has something to say."
+        sl: []
+        note_by: author (edited)
+      - id: dlg-lhtwc-1982-228
+        if: ch-entrance-villager.met_before
+        zh: "四十四號，原來你喺度。醫生仲未到，你由後面東邊嗰度門出去透吓氣先啦。"
+        en: "Forty-four, there you are. The doctor's still held up: get some air out the back, through the east door."
+        sl: []
+        cue: { camera: door_exit }   # the view turns to the east door as she says it (the author, 2026-11-17: show where to go)
+    end: true
+
+  digging:            # the world notices what the player did (2026-11-24, the author: "apply all"): once, after the planting.
+    lines:            # Dramatised, no facts
+      - id: dlg-lhtwc-1982-252
+        zh: "頭先喺走廊尾掘地嗰個係咪你呀？坐低先啦，四十四號，唔好暈低呀。"
+        en: "Was that you digging out by the walkway? Sit down before you faint, forty-four."
+        sl: []
+        note_by: claude
+    set: [told_digging]
+    go: greet_again
+
+  not_yet:            # the scene runs this when the player tries the exit door too early
+    lines:
+      - id: dlg-lhtwc-1982-102   # was -007 ("the doctor hasn't seen you yet")
+        zh: "唔好行嗰邊呀！等我叫你個號先。"
+        en: "Not that way! Wait till I call your number."
+        sl: []
+        cue: { camera: ch-nurse }
+      - id: dlg-lhtwc-1982-262   # 2026-11-24 review: as greet_again, the hall first until two patients are met
+        if: { not: { at_least: 2, of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before] } }
+        zh: "去大堂同其他人坐吓先。"
+        en: "Sit with the others in the hall a while first."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-008
+        if: { at_least: 2, of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before] }
+        zh: "同其他人坐吓先。門口嗰位老人家成日都有嘢講㗎。"
+        en: "Sit with the others a while. That old villager by the front door always has something to say."
+        sl: []
+        note_by: author
+    end: true
+
+  not_in_there:       # overheard (scene: overheard door8) when the player comes near the shut Treatment Room door
+    lines:
+      - id: dlg-lhtwc-1982-103
+        zh: "唔好入嗰間，嗰間係治療室。喺大堂等啦。"
+        en: "Not in there, that's the treatment room. Wait in the hall, please."
+        sl: [SL-LHTWC-018]   # names the Treatment Room; the rest is dramatised
+    end: true
+
+  call_number:        # overheard anywhere (scene: overheard call_number) once the old villager has said goodbye.
+    lines:            # Dramatised: no doctor's schedule is stated (SL-LHTWC-061 is 1974; 21 Dec 1982 was a Tuesday)
+      - id: dlg-lhtwc-1982-104
+        zh: "四十四號？四十四號！"
+        en: "Number forty-four? Forty-four!"
+        sl: []
+      - id: dlg-lhtwc-1982-105
+        zh: "醫生仲未到，唔好意思。你由後面東邊嗰度門出去透吓氣，等陣再返嚟。"
+        en: "Doctor's still held up, I'm sorry. Get some air out the back, through the east door, and come back in a while."
+        sl: []
+    end: true
+
+  call_again:         # overheard once (scene: overheard call_planted) when the young tree is planted after the door has
+                      # opened: the cue to move on (the author, 2026-11-15: after planting there was no cue). Dramatised
+    lines:
+      - id: dlg-lhtwc-1982-231
+        zh: "四十四號？四十四號仲喺唔喺度呀？"
+        en: "Forty-four? Is forty-four still here?"
+        sl: []
+      - id: dlg-lhtwc-1982-232
+        zh: "醫生仲未到。你由後面東邊嗰度門出去透吓氣啦，度門開咗。"
+        en: "Doctor's still held up. Get some air out the back, through the east door; it's open."
+        sl: []
+    end: true
+
+notebook:
+  nb-queue-card:
+    title: Your card
+    summary: The nurse gave you a queue card, number forty-four. She'll call it when it's your turn.
+    summary_present: Number forty-four. Nobody called it.   # once game.present is set (2026-11-24 review); Claude's wording
+    sl: []
+    tier: dramatised
+    note_by: claude

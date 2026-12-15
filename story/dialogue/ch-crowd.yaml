@@ -1,0 +1,94 @@
+# The crowd in the hall, December 1982: patients and family, not clickable. Overheard lines only: the scene plays
+# one of these boxes now and then when the player is in the hall (scene file: crowd). All dramatised, no claims;
+# crowd_1 needs only that the market stood in Dec 1982 (SL-EST-046). Cantonese (zh): Claude's draft, to be checked.
+# 2026-11-12 story pass: no name tab; crowd_2 and crowd_4 no longer talk about the doctor (crowd_4: queue numbers).
+
+character:
+  id: ch-crowd
+  name: { en: Patient, zh: 病人 }
+  name_tab: false         # no name tab over their lines: voices in the hall, not one person (review 5D6, the author 2026-11-12)
+  epoch: 1982-12
+  tier: dramatised
+  basis: dramatised; activity only
+  scene: sc-lhtwc-1982
+  spot: spot_crowd_1982
+  figure: none            # no single body: the voices are the figures below
+  # The crowd's bodies (review R10, 2026-11-12): not clickable, idle only. Each speaks the boxes it lists, over its
+  # head, when the player is near and looking; a box listed by two bodies is said turn about, line by line, in this
+  # list's order (crowd_1: C asks, B answers). Dramatised; their looks: docs/character_style_1982.md (ch-crowd).
+  figures:
+    - { id: ch-crowd-a, spot: spot_crowd_a_1982, model: game/assets/characters/ch-crowd-a.glb, boxes: [crowd_2] }       # the mother, baby on her back (standing)
+    - { id: ch-crowd-c, spot: spot_crowd_c_1982, model: game/assets/characters/ch-crowd-c.glb, boxes: [crowd_1, crowd_arrive] }   # the woman in the cardigan, asking B (seated); greets the player (crowd_arrive)
+    - { id: ch-crowd-b, spot: spot_crowd_b_1982, model: game/assets/characters/ch-crowd-b.glb, boxes: [crowd_3, crowd_1] }   # the older woman (seated); answers C
+    - { id: ch-crowd-d, spot: spot_crowd_d_1982, model: game/assets/characters/ch-crowd-d.glb, boxes: [crowd_4] }       # the schoolboy (standing)
+  blip: { pitch: mid, timbre: soft }
+  note_by: claude
+  zh_by: claude
+
+start:
+  - { go: crowd_1 }
+
+boxes:
+
+  crowd_1:
+    lines:
+      - id: dlg-lhtwc-1982-150
+        zh: "你等咗幾耐？"
+        en: "How long have you been waiting?"
+        sl: []
+      - id: dlg-lhtwc-1982-151
+        zh: "街市未開我就嚟咗。"
+        en: "Since before the market opened."
+        sl: [SL-EST-046]
+    end: true
+
+  crowd_2:
+    lines:
+      - id: dlg-lhtwc-1982-155   # was -152 ("The doctor will see you soon"): about three doctor lines in the scene, not nine
+        zh: "乖啦，就快叫到我哋。"
+        en: "Hush now. They'll call us soon."
+        sl: []
+        note_by: claude
+    end: true
+
+  crowd_3:
+    lines:
+      - id: dlg-lhtwc-1982-153
+        zh: "天一凍，我對膝頭就痛得犀利啲。"
+        en: "My knees are worse when it's cold."
+        sl: []
+      - id: dlg-lhtwc-1982-254   # a grumble that points at the pond worker's rain (1982's record, SL-FARM-061, his fact); no claim here
+        zh: "仲有我間屋，漏咗成半年水。"
+        en: "And my roof's been dripping half the year."
+        sl: []
+        note_by: claude
+    end: true
+
+  crowd_4:
+    lines:
+      - id: dlg-lhtwc-1982-156   # was -154 (a doctor line); now the queue numbers (the nurse's card, dramatised prop)
+        if: not ch-entrance-villager.met_before
+        zh: "佢畀咗你幾多號？我三十一號。"
+        en: "What number did she give you? I'm thirty-one."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-253   # once the nurse has called forty-four (her call_number follows the old villager's goodbye)
+        if: ch-entrance-villager.met_before
+        zh: "四十四號！係咪你呀？佢叫咗你好耐喇。"
+        en: "Forty-four! That's you, isn't it? She's been calling you."
+        sl: []
+        note_by: claude
+    end: true
+
+  crowd_arrive:       # heard once as the player first comes into the hall (scene: overheard arrive): tells the player they
+                      # are here as a patient, unwell (the author, 2026-11-15). Dramatised, no claims
+    lines:
+      - id: dlg-lhtwc-1982-229
+        zh: "噢，又多個病人。"
+        en: "Oh, another patient."
+        sl: []
+      - id: dlg-lhtwc-1982-230
+        zh: "睇你個樣青青白白嘅，坐低抖吓先啦。"
+        en: "You look pale, dear. Sit yourself down."
+        sl: []
+    end: true

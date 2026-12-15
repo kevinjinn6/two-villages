@@ -1,0 +1,158 @@
+# The fish pond worker, the hall bench, December 1982. From story/drafts/dialogue_1982_draft.md (Prompt C,
+# 2026-11-11). The weakest-sourced character: nothing says how the ponds near Kwu Tung were worked or who ran them
+# (SL-POND-010), so that topic is dropped (the author, 2026-11-11). Cantonese (zh): Claude's draft, to be checked.
+# 2026-11-12 story pass: "Were you born here?" became the floods (SL-FARM-033; the old villager no longer tells it);
+# bye no longer mentions the doctor.
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-pond-worker
+  name: { en: Fish pond worker, zh: 魚塘工人 }
+  epoch: 1982-12
+  tier: dramatised
+  basis: composite; the species from Yin Kong (SL-POND-002)
+  scene: sc-lhtwc-1982
+  spot: spot_pond_worker_1982
+  model: game/assets/characters/ch-pond-worker.glb   # Prompt H (v4); seated (fitted to the 0.45 m bench); clips idle, rest, talk, nod
+  idle: sitting on the bench, a wet bamboo fish basket on the floor by his right boot
+  blip: { pitch: mid, timbre: soft }
+  note_by: claude
+  zh_by: claude
+
+start:
+  - { if: met_before, go: greet_again }
+  - { go: greet }
+
+boxes:
+
+  greet:
+    lines:
+      - id: dlg-lhtwc-1982-040
+        zh: "小心個籮，濕㗎。我啱啱由魚塘過嚟。"
+        en: "Mind the basket, it's wet. Came straight from the pond."
+        sl: []
+    go: menu
+
+  greet_again:
+    lines:
+      - id: dlg-lhtwc-1982-041
+        zh: "又係你？啲魚唔會等我一世㗎。"
+        en: "Back again? The fish won't wait forever."
+        sl: []
+    go: menu
+
+  menu:
+    lines:
+      - id: dlg-lhtwc-1982-042
+        zh: "講啦，咩事？"
+        en: "Go on then, what is it?"
+        sl: []
+    choices:   # topics stay and can be heard again (the author, 2026-11-24: "what if the player missed something?"; the menus shrank for an hour)
+      - { text: "What do you raise?", zh: "你養乜魚？", go: fish }
+      - { text: "Do the ponds flood?", zh: "啲魚塘會唔會浸？", go: floods }
+      - { text: "Heard any news?", zh: "有冇聽到咩新聞？", go: snail }
+      - { text: "Goodbye.", zh: "再見。", go: bye }   # the author, 2026-11-15 (was "Sorry to bother you.")
+
+  fish:
+    lines:
+      - id: dlg-lhtwc-1982-043
+        zh: "鯇魚、大頭魚、鰱魚，仲有幾條烏頭。"
+        en: "Grass carp, bighead, silver carp, a few grey mullet."
+        sl: [SL-POND-002]
+      - id: dlg-lhtwc-1982-044
+        zh: "我哋都係用舊法，落糞養塘。"
+        en: "We feed the ponds with manure, the old way."
+        sl: [SL-POND-002]
+      - id: dlg-lhtwc-1982-054   # Hayes 2006: Tsiu Keng near Fanling, 1971, and Deep Bay, 1964-79; regional, never said of Kwu Tung's own ponds (SL-POND-010)
+        zh: "呢啲年好多舊禾田都挖咗做魚塘。好多時係我哋呢啲外來人挖，唔係嗰啲老鄉。"
+        en: "These last years, a lot of old rice fields have been dug out for fish. Often by folk like me, not the old families."
+        sl: [SL-POND-011, SL-POND-012]
+        note_by: claude
+      - id: dlg-lhtwc-1982-283   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-lhtwc-1982-054
+        speaker: record
+        kind: elsewhere
+        tier: sourced
+        zh: "一九七一年三月，許舒喺粉嶺附近嘅蕉徑見到啲田改做魚塘，「但唔係村民挖嘅」。佢寫嘅唔係呢度嘅魚塘。"
+        en: "In March 1971 James Hayes saw fields in the Tsiu Keng valley, near Fanling, being turned into fish ponds, \"but not by villagers\". He wasn't writing about here."
+        sl: [SL-POND-011]
+        src: "Hayes 2006, The Great Difference, pp. 138-139"
+        note_by: claude
+        zh_by: claude
+    set: [heard_fish]
+    notebook: nb-ponds
+    go: menu
+
+  floods:             # replaces "born" (2026-11-12): born-here is the bench exchange's alone. Yin Kong memory, hedged;
+    lines:            # no fish lost to floods is claimed (SL-POND-010: how the ponds were worked is not recorded)
+      - id: dlg-lhtwc-1982-048   # the river named (the author, 2026-11-27: "Sheung Yue River 雙魚河" in both eras; the Yin Kong
+                                 # book's "Kwu Tung River" is the same river, by the Ho Tung Bridge: SL-FARM-033 with SL-FARM-067)
+        zh: "以前一到雨季，雙魚河差唔多年年都漫上嚟。老人家話最犀利係一九六零年代，水浸到村口。"
+        en: "In the rainy season the Sheung Yue used to come over most years. The old folk say the worst was in the 1960s, water up to the village gate."
+        sl: [SL-FARM-033, SL-FARM-067]
+      - id: dlg-lhtwc-1982-049
+        zh: "政府一九五零年代起咗條水壩同水閘，水浸都冇搞掂，條河反而淤塞咗。"
+        en: "Government built a dam and a sluice back in the 1950s. Didn't stop the floods, but just silted the river up."
+        sl: [SL-FARM-033]
+      - id: dlg-lhtwc-1982-055   # 1982 rainfall record (Smart 2023 p. 198); the banks and his nights are dramatised
+        zh: "今年啲雨仲離譜，話係有紀錄以嚟最多。我成半數晚都要出去執塘基。"
+        en: "And this year's rain, the most since they started counting. Half my nights I've been out shoring up the banks."
+        sl: [SL-FARM-061]
+        note_by: claude
+    set: [heard_floods]
+    notebook: nb-floods
+    go: menu
+
+  snail:              # the apple snail thread (the author, 2026-11-15: "the fisherman can talk about it ... then it appears in
+                      # the present"; paid off at the present's paddy ring, hs_paddy_ring). Dec 1982 is strict: the snail
+                      # reached Hong Kong "in the early 1980s" (SL-FARM-051), year unknown, so this is a market RUMOUR of a
+                      # food snail, never a snail in the fields. It leans on SL-FARM-057 (brought to south-east Asia around
+                      # 1980 as food and a hoped-for gourmet export). The rumour itself, its teller and the carp joke are
+                      # dramatised (Claude's draft, 2026-11-15)
+    lines:
+      - id: dlg-lhtwc-1982-051
+        zh: "街市有條友成日喺度吹，話有種外國嚟嘅大田螺。"
+        en: "There's a fellow at the market going on about a big snail from abroad."
+        sl: [SL-FARM-057]
+        lens_note: "The apple snail reached Hong Kong in the early 1980s; our source gives no exact year (SL-FARM-051). This market rumour is invented."   # lens, 2026-11-24
+      - id: dlg-lhtwc-1982-052
+        zh: "佢話養嚟當餸，食唔晒仲可以運出外國，當矜貴嘢賣。有錢賺喎。"
+        en: "Raise them for the table, he says, and ship the rest overseas as a delicacy. Money in it."
+        sl: [SL-FARM-057]
+      - id: dlg-lhtwc-1982-053
+        zh: "田螺？我都係養返我啲鯇魚算數。"
+        en: "Snails! I'll stick to my carp."
+        sl: []
+    set: [game.heard_snail]
+    notebook: nb-snail
+    go: menu
+
+  bye:
+    lines:
+      - id: dlg-lhtwc-1982-050   # was -047 ("Tell the doctor to hurry"): the queue numbers instead
+        zh: "去啦。唔好畀佢哋跳咗你個號。"
+        en: "Go on. And don't let them skip your number."
+        sl: []
+    set: [met_before]
+    end: true
+
+notebook:
+  nb-ponds:
+    title: The fish ponds
+    summary: Village ponds near Long Valley raised grass carp, bighead, silver carp and grey mullet, fed with manure. In the 1960s and 70s many rice fields in the northern New Territories were dug into fish ponds, in places not by the old villages but by newcomers.
+    sl: [SL-POND-002, SL-POND-011, SL-POND-012]
+    note_by: claude
+  nb-floods:
+    title: The floods
+    summary: In Yin Kong's memory the Sheung Yue River flooded most rainy seasons in the early 1950s; the Government's dam and sluice of those years didn't stop it, and the worst flood came in the 1960s. 1982 itself was Hong Kong's wettest year since records began in 1884.
+    sl: [SL-FARM-033, SL-FARM-061, SL-FARM-067]
+    note_by: claude
+  nb-snail:            # re-titled after the jump (title_present): the rumour's snail is the apple snail at the paddy ring
+    title: A snail from abroad
+    title_present: The apple snail
+    summary: A man at the market is talking up a big snail from abroad, to raise for food and ship overseas as a delicacy. The fish pond worker will stick to carp.
+    sl: [SL-FARM-057]
+    tier: dramatised
+    note_by: claude

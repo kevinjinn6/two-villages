@@ -1,0 +1,451 @@
+# The Shek Tsai Leng resident, at her door on the lane, the present (set c. 2024: 1 Aug 2024, mid-move-out; built from
+# 2026 fieldwork). Prompt G step 2 (docs/villager_kit.md), a DRAFT for the author's approval (overnight 2026-11-24):
+# every line is Claude's wording (note_by: claude) and the Cantonese is Claude's draft (zh_by: claude), to be checked.
+#
+# Who she is (docs/stl_scene_brief.md s. 15; docs/stl_life_review_2026-11-15.md, cast row 1; docs/character_style_present.md):
+# a composite, an older woman, one of the last to leave, packing at her door with her dog lying in the lane. She owns
+# SL-STL-076 (no choice but to move; hoped to be rehoused together) and the new SL-STL-079 (what she will miss most);
+# the stool neighbours own SL-STL-059 (one fact, one owner). Her husband, her years in the house, her flat and the dog's
+# weight are dramatised; every fact inside a line cites its SL-id. Nothing after c. 2024 is stated as fact.
+#
+# The three tasks (brief s. 15.1): talking to her sets game.stl_task_talk (greet, as the box opens). She hands over the
+# box (cue give_item: stl_box). FOR THE AGENT WIRING THE SCENE: the scene file needs items.stl_box, e.g.
+#   stl_box: { flag: game.has_stl_box, name: { en: her crate, zh: 佢個箱 }, got: { id: <next free dlg-stl-present id>,
+#     title: { en: Old crate, zh: 舊木箱 }, en: "You got her crate! Pots and pans knock inside. Take it down to the van in the square.",
+#     zh: "你攞到佢個箱！入面啲煲煲罉罉撞嚟撞去。拎落空地架貨車度啦。", sl: [], tier: dramatised, note_by: claude, zh_by: claude } }
+# and the movers at spot_stl_van set game.stl_task_box when the player brings it (not set here: the box is taken at the van).
+# The crate is the 1982 garage's kind (brief s. 15.1a); the line for a player who carried that crate in 1982 tests
+# game.returned_crate (set by ch-soy-worker box crate). All three tasks done (with game.stl_task_trace from hs_002/hs_003):
+# box farewell. Lines dlg-stl-present-001..006 are the lens reads in game/test/sc-stl-present-lit.yaml; hers are 010-049
+# and 120-139; the neighbours' (ch-stl-neighbours.yaml) 050-099; the draft ordinary reads (docs/stl_reads_draft.yaml) 100-119.
+#
+# Second pass (2026-11-24, the author: the player must come away understanding the NDA): the NDA is spread across voices
+# (the map is in ch-stl-neighbours.yaml's header). She keeps squatter life, the 1982 number (box stay), compensation versus a home (box paid) and
+# where she goes; the stool pair own what the NDA is and why, and the clan villages; the mover the deadline and the numbers.
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-stl-resident
+  name: { en: Old resident, zh: 老街坊 }
+  epoch: present
+  tier: dramatised
+  basis: composite of sourced facts on Shek Tsai Leng and its 2024 clearance (SL-STL-*), cited per line
+  scene: sc-stl-present
+  spot: spot_stl_resident
+  model: game/assets/characters/ch-stl-resident.glb   # (wired 2026-11-25, the play agent; v10, main d0ef386: strand-card hair) clips: rest (kneeling to pack:
+                     # at her door while the player is far), idle (near), talk, point (017: past the corner), nod (013), shake_head (035),
+                     # wave (043, her goodbye), walk (state b: walking out with her dog after the goodbye; the upright walk, not walk_stoop)
+  idle: packing a red-white-blue bag at her door, her dog lying in the lane
+  blip: { pitch: mid, timbre: soft }
+  note_by: claude
+  zh_by: claude
+
+start:
+  - { if: [game.stl_task_talk, game.stl_task_box, game.stl_task_trace, game.stl_emptied_seen], go: farewell }   # all three tasks: the scene empties, she leaves
+                     # (2026-12-03: and the village emptied: the emptying now waits for the sauce worker's last talk, ms-stl-yard,
+                     # so between the third task and that talk she is still packing: greet_again, not her goodbye. note_by: claude)
+  - { if: game.stl_emptied_seen, go: farewell }   # (2026-12-02) emptied by the other way (the bamboo lid given, states.b.when): her goodbye too, not her first greeting
+  - { if: [game.has_stl_box, not game.stl_task_box], go: carrying }                     # the player has her box and hasn't reached the van
+  - { if: met_before, go: greet_again }
+  - { go: greet }
+
+boxes:
+
+  greet:
+    lines:
+      - id: dlg-stl-present-121   # (was 010, renumbered 2026-11-25: 007-010 are the ghost read's, test_scene.js GHOST_IDS) her sixty-odd years are dramatised (a 1957-58 house: SL-STL-011, SL-STL-020); that the elderly
+                                  # here had lived in the area sixty years and more is Hase's (SL-STL-036)
+        zh: "小心啲箱。喺呢間屋住咗六十幾年，而家要塞晒入一架車。"
+        en: "Mind the boxes. Sixty-odd years in this house, and it all has to fit in one van."
+        sl: [SL-STL-036]
+      - id: dlg-stl-present-011
+        zh: "唔使驚佢，佢唔會吠你。"
+        en: "Don't mind her. She won't bark at you."
+        sl: []
+      - id: dlg-stl-present-012
+        if: not game.has_stl_box
+        zh: "可唔可以幫我個忙？門口嗰個箱，要搬落架車度。"
+        en: "Could you do me a kindness? That box by the door needs to go down to the van."
+        sl: []
+    set: [met_before, game.stl_task_talk]   # task 1 (brief s. 15.1), set as the box opens
+    choices:
+      - { text: "Of course.", zh: "冇問題。", if: not game.has_stl_box, go: box }
+      - { text: "Why do you need help?", zh: "點解要幫手？", if: not game.has_stl_box, go: why_help }   # (the author, 2026-11-25)
+      - { text: "In a minute.", zh: "等陣先。", go: menu }
+
+  why_help:           # (the author, 2026-11-25: "just give the option to why she needs help that we could ask. but yes the man on stool
+                      # should tell us"): her short answer, then the why left to the stool neighbour (ch-stl-neighbours), then back to the
+                      # box. Claude's wording (note_by: claude), dramatised; the facts cite their rows
+    lines:
+      - id: dlg-stl-present-124
+        zh: "成條村都要清拆。地已經收返俾政府起新市鎮，我哋要喺九月底前搬走。"
+        en: "The whole village is being cleared. The land's gone back to the government for the new town, and we have to be out by the end of September."
+        sl: [SL-STL-076, SL-STL-046, SL-STL-034, SL-STL-056]
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-125
+        zh: "點解要清？你去問空地嗰個坐櫈嘅阿伯啦。我費事理喇。"
+        en: "Why? Ask the man on the stool down in the square. I can't be bothered anymore."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-126
+        zh: "所以呀，門口嗰個箱，拜託你喇。"
+        en: "So, that box by the door. Would you?"
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    choices:
+      - { text: "Of course.", zh: "冇問題。", if: not game.has_stl_box, go: box }
+      - { text: "In a minute.", zh: "等陣先。", go: menu }
+
+  box:                # task 2: she hands over the crate (scene items.stl_box). Dramatised, no facts: no source describes the
+    lines:            # yards' crates or bottles (SL-SOY-061), so neither crate line states their use as fact
+      - id: dlg-stl-present-013
+        zh: "唔該晒。唔重㗎，淨係我呢啲阿婆唔好拎啫。"
+        en: "Thank you. It's not heavy, just awkward for an old woman like me."
+        sl: []
+        cue: [{ anim: nod }, { event: { give_item: stl_box }, at: end }]   # (nod: agreement, 2026-11-25)
+      - id: dlg-stl-present-014   # the 1982 crate carried home (brief s. 15.1a; its draft line, as the brief gives it)
+        if: game.returned_crate
+        zh: "你拎得好似以前拎過咁。呢種箱，好耐以前係裝豉油樽㗎。"
+        en: "You hold it like you've carried one before. They were for the sauce bottles, once long ago."
+        sl: []
+        lens_note: "Invented: no source describes the Kwu Tung yards' bottles or crates (SL-SOY-061)."
+      - id: dlg-stl-present-015
+        if: not game.returned_crate
+        zh: "醬園啲舊箱嚟嘅。個個都幫我呢個阿婆。"
+        en: "It's an old crate from the yards. Everyone's helping an old lady like me."
+        sl: []
+        lens_note: "Invented: no source describes the Kwu Tung yards' bottles or crates (SL-SOY-061)."
+      - id: dlg-stl-present-016
+        zh: "架車喺空地嗰邊，嗰幾個師傅會幫你接。"
+        en: "The van's down in the square. The men there will take it from you."
+        sl: []
+    end: true
+
+  carrying:           # talked to while the box is in the player's hands
+    lines:
+      - id: dlg-stl-present-017
+        zh: "過咗轉角就係空地，架車喺嗰度。"
+        en: "Past the corner, into the square. The van's there."
+        sl: []
+        cue: [{ camera: path_movers_005 }, { anim: point }]   # (2026-11-25) she turns down the lane to the corner and points; the eye follows
+    go: menu
+
+  menu:
+    lines:
+      - id: dlg-stl-present-018
+        zh: "想問乜就問啦。我可以一路執一路講。"
+        en: "Ask, if you like. I can talk and pack."
+        sl: []
+    choices:   # topics stay and can be heard again (the author, 2026-11-24)
+      - { text: "Where will you go?", zh: "你搬去邊？", go: going }
+      - { text: "How long have you been here?", zh: "你喺度住咗幾耐？", go: village }   # (was "What was it like here?" / 以前呢度係點㗎？: a stranger's question; the player is a returning local, the author 2026-11-25)
+      - { text: "When do you have to leave?", zh: "你幾時要搬？", go: deadline }
+      - { text: "Goodbye.", zh: "再見。", go: bye }
+
+  going:              # where she goes: a transitional flat, as the leaflet describes for the Area 24 estate (SL-STL-057); which
+                      # flat, and that she goes now, are dramatised
+    lines:
+      - id: dlg-stl-present-019
+        zh: "暫時住一個舊屋邨。佢哋話幫我哋起嘅新屋邨，仲未起好。"
+        en: "A flat in an old estate, for now. The new estate they're building for us isn't ready."
+        sl: [SL-STL-057, SL-STL-042]
+      - id: dlg-stl-present-020
+        zh: "我本來想佢哋安排大家住埋一齊。我會好掛住條村啲街坊。"
+        en: "I'd hoped they'd put us all in one place. I'm going to miss the community in the village."
+        sl: [SL-STL-076]
+      - id: dlg-stl-present-021
+        zh: "呢度個個都認得我。政府要我哋走，真係可惜。"
+        en: "Here, everyone knows me. It's a shame the government needs us to go."
+        sl: [SL-STL-079]
+    set: [heard_going]
+    notebook: nb-stl-leaving
+    choices:
+      - { text: "And your dog?", zh: "咁隻狗呢？", go: dog }
+      - { text: "I see.", zh: "明白。", go: menu }
+
+  dog:
+    lines:
+      - id: dlg-stl-present-022
+        zh: "佢跟我走。房協嘅安置單位准養一隻狗，咁我仲有佢陪。"
+        en: "She comes with me. The Housing Society's rehousing flats allow one dog, so I'll still have her."
+        sl: [SL-STL-065]
+      - id: dlg-stl-present-023
+        zh: "不過其他人我哋都會好掛住。都唔知個個搬去邊。"
+        en: "We're going to miss everyone else though. Not sure where everyone is moving to."
+        sl: []
+      - id: dlg-stl-present-024
+        zh: "早排有人上嚟講過啲動物點安排。新屋有體型限制，大隻嘅狗帶唔入去。"
+        en: "People came round to talk to us about the animals. Big dogs can't come to the new flats because of the size restrictions."
+        sl: [SL-STL-066, SL-STL-065]
+    set: [heard_dog]
+    go: menu
+
+  village:            # Shek Tsai Leng itself (the 1982 entrance villager covers how Kwu Tung North was settled)
+    lines:
+      - id: dlg-stl-present-025   # her husband is dramatised; Hase's young man of 1958 is general (SL-STL-020)
+        zh: "我老公一九五八年由九龍城一個床位搬入嚟。有屋有花園，好似上咗天堂咁。"
+        en: "My husband came out here in 1958, from a bed-space in Kowloon City. A house with a garden was like paradise."
+        sl: [SL-STL-020, SL-EST-039]
+        lens_note: "Invented: her husband. Hase writes that to a young man of 1958 in a Kowloon City bed-space, a house with a garden here must have seemed a glimpse of paradise (SL-STL-020)."
+      - id: dlg-stl-present-026
+        zh: "舊街市仲喺度嗰陣，我哋養豬養雞，種番薯同菜自己食。"
+        en: "We kept pigs and chickens while the old market was still there. We grew sweet potatoes and vegetables for ourselves."
+        sl: [SL-STL-021]
+      - id: dlg-stl-present-027
+        zh: "以前年年都有大戲，成條村一齊搞。嗰啲都係好開心嘅回憶。"
+        en: "There was opera every year. The whole place put it on together. Those were good memories."
+        sl: [SL-STL-013, SL-STL-015]
+    set: [heard_village]
+    notebook: nb-stl-village
+    choices:
+      - { text: "And the sauce yard next door?", zh: "隔籬個醬園呢？", go: yards }   # (was "And the yard behind the gate?" / 閘後面嗰個醬園呢？: the gate is gone, 2026-11-25)
+      - { text: "I see.", zh: "明白。", go: menu }
+
+  yards:              # STL-Y1 behind its locked gate: "life seen, never reached" (brief s. 14). The half-year sunning is said of
+    lines:            # the trade (SL-STL-025 is another yard's), and "to the last moment" of one yard (SL-STL-027)
+      - id: dlg-stl-present-028
+        zh: "醬園？佢哋差唔多日日都仲喺入面，揭缸蓋。"
+        en: "The sauce yard? They're still in there most days, lifting the lids."
+        sl: []
+        lens_note: "Invented: the two workers. No source says who still worked in this yard in 2024."
+      - id: dlg-stl-present-029
+        zh: "黃豆要喺太陽底下曬足半年，先有頭抽。急唔嚟㗎。"
+        en: "The beans sit in the sun half a year before the first draw. You can't hurry it."
+        sl: [SL-STL-025]
+      - id: dlg-stl-present-030
+        zh: "有間醬園話，會做到收地最後一刻。"
+        en: "One of the yards says it'll keep going to the very last moment."
+        sl: [SL-STL-027]
+      - id: dlg-stl-present-031
+        zh: "住咗咁多年，我一次都未入過去。講出嚟都幾好笑。"
+        en: "All these years, and I've never once been inside. Funny, that."
+        sl: []
+    set: [heard_yards]
+    go: menu
+
+  deadline:           # the notice (hs_002, near her door) and the dates. The read itself (task 3) is the scene's
+    lines:
+      - id: dlg-stl-present-032
+        zh: "九月底前要搬。牆上面嗰張政府通告寫住。"
+        en: "Out by the end of September. It's on the government notice, there on the wall."
+        sl: [SL-STL-056, SL-STL-050]
+        cue: [{ camera: hs_002 }, { anim: point }]
+      - id: dlg-stl-present-033
+        zh: "寫住我哋搬遷日期嗰封信，二〇二二年尾已經寄到。兩年一眨眼就過咗。"
+        en: "The letter with our date came at the end of 2022. Two years have gone by so fast."
+        sl: [SL-STL-049]
+      - id: dlg-stl-present-034
+        zh: "四月開始，呢幅地已經係政府嘅，我哋乜都做唔到。"
+        en: "Since April the ground's been the government's and there's nothing we can do."
+        sl: [SL-STL-046, SL-STL-034]
+    set: [heard_deadline]
+    notebook: nb-stl-deadline
+    choices:          # the pushback, and the "why?" (second pass, 2026-11-24: the player should come away understanding the NDA)
+      - { text: "Couldn't you stay?", zh: "唔搬得唔得？", go: stay }
+      - { text: "Won't they pay you?", zh: "佢哋唔賠錢咩？", go: paid }
+      - { text: "I see.", zh: "明白。", go: menu }
+
+  stay:
+    lines:
+      - id: dlg-stl-present-035
+        zh: "唔搬？同政府鬥？冇可能啦。"
+        en: "Stay? And fight against the government? Not a chance."
+        sl: [SL-STL-076]
+        cue: { anim: shake_head }   # (refusal, 2026-11-25)
+      - id: dlg-stl-present-044   # the 1982 squatter survey (second pass): her hut's number
+        zh: "一九八二年，房屋署嚟度晒每間寮屋，我間屋就係嗰陣有咗個號碼。"
+        en: "In 1982 the Housing Department measured every hut. That's when ours got its number."
+        sl: [SL-TEN-025, SL-TEN-029, SL-TEN-030]
+      - id: dlg-stl-present-036   # an echo of the 1982 entrance villager ("A number means they know we're here", dlg-lhtwc-1982-117).
+                                  # Third pass (the author's literature review: toleration is "a concession rather than a right",
+                                  # Smart & Fung): was "That number means they let us be. It never meant the ground was ours."
+        zh: "有個號碼，即係容忍我哋喺度住。容忍係人情，唔係權利。"
+        en: "That number means they tolerate us. Tolerated is a concession, not a right."
+        sl: [SL-STL-028, SL-STL-031, SL-TEN-067]
+      - id: dlg-stl-present-170   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): A, the character says more, sourced
+        lens: true
+        answers: dlg-stl-present-036
+        zh: "所以間屋唔可以變。位置、大細、物料、用途，都要同一九八二年登記嗰陣一樣。"
+        en: "So the house can't change. Same spot, same size, same materials, same use as they wrote down in 1982."
+        sl: [SL-TEN-027, SL-STL-028]
+        src: "Audit Commission 2017, Report 68"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-171   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-stl-present-036
+        speaker: record
+        kind: backs
+        tier: sourced
+        zh: "研究者叫呢種容忍做「一種讓步，而唔係承認權利」。"
+        en: "Researchers of Hong Kong's squatter housing call this toleration \"a concession, rather than an acknowledgement of rights\"."
+        sl: [SL-TEN-067]
+        src: "Smart et al. 2023, Hong Kong Public and Squatter Housing, p. 63"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-045   # squatter control: tolerated only as recorded
+        zh: "之後，我哋就一直照佢哋嘅要求做。"
+        en: "Since then, we've lived with their demands."
+        sl: [SL-TEN-027, SL-TEN-034]
+      - id: dlg-stl-present-037
+        zh: "成條巷都喺度執嘢。好快就一個人都冇。"
+        en: "The whole lane's packing. Soon there will be no one left."
+        sl: [SL-STL-051, SL-STL-023]
+    set: [heard_stay]
+    notebook: nb-stl-number
+    go: menu
+
+  paid:               # compensation versus a home (second pass, 2026-11-24). Landowners get statutory compensation; occupiers an
+    lines:            # administrative ex-gratia allowance by eligibility (SL-TEN-058). "Ex gratia": as a favour, by grace
+      - id: dlg-stl-present-046   # third pass (the review's glossary: ex gratia, a payment without legal obligation; a concession):
+                                  # was "... get an ex-gratia allowance. A favour."
+        zh: "地主有法例規定嘅賠償。不過政府都有畀特惠津貼我哋。"
+        en: "Landowners get compensation by law. But the government did give us an ex-gratia allowance."
+        sl: [SL-TEN-058, SL-TEN-068]
+      - id: dlg-stl-present-172   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): A, the character says more, sourced
+        lens: true
+        answers: dlg-stl-present-046
+        zh: "連嗰筆錢都有條件，要合佢哋啲規矩先有。"
+        en: "Even that comes with conditions. You only get it if you meet their rules."
+        sl: [SL-TEN-058]
+        src: "LegCo Panel on Development 2018"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-173   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-stl-present-046
+        speaker: record
+        kind: elsewhere
+        tier: sourced
+        zh: "約二〇〇〇年，下白泥一位租地耕種嘅婦人同人類學家 Tim Choy 講，希望政府唔止賠間屋，連佢種嘅田同樹都賠。"
+        en: "Around 2000, a tenant farmer at Ha Pak Nai told the anthropologist Tim Choy she hoped to be paid for her fields and trees too, not only her house."
+        sl: [SL-CHOY-003]
+        src: "Choy 2011, Ecologies of Comparison, p. 101"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-047
+        zh: "好似我咁嘅住戶，最多有六十萬。不過我都係寧願留低。"
+        en: "Up to six hundred thousand for a household like mine. But I'd still rather stay."
+        sl: [SL-STL-045, SL-STL-033]
+      - id: dlg-stl-present-048   # third pass (the review: those who came after the freezing survey don't qualify): was "And a
+                                  # flat, if you'd lived here seven years before their survey."
+        # (the author, 2026-11-28: "you can also do the sever year line fix": SL-STL-043's seven years is for rehousing WITHOUT a
+        # means test; "without a means test" added, the rest is the author's line of 27 Nov)
+        zh: "凍結登記之前喺度住夠七年，先可以免入息審查上樓。之後先搬嚟嘅，就乜都冇。"
+        en: "And a flat without a means test, if you'd lived here seven years before the freezing survey. There were those who came after, and they get nothing."
+        sl: [SL-STL-043, SL-STL-053, SL-STL-030]
+      - id: dlg-stl-present-049
+        zh: "錢就有。不過錢唔係一切。"
+        en: "So there's money. But money isn't everything."
+        sl: []
+    set: [heard_paid]
+    notebook: nb-stl-exgratia
+    go: menu
+
+  greet_again:
+    lines:
+      - id: dlg-stl-present-038
+        if: game.stl_task_box
+        zh: "多謝你幫我搬咗嗰個箱。少一樣嘢。"
+        en: "Thank you for taking that box. One less thing."
+        sl: []
+      - id: dlg-stl-present-039
+        if: not game.has_stl_box
+        zh: "門口嗰個箱仲等緊，你得閒嘅話。"
+        en: "That box by the door is still waiting, if you've got a minute."
+        sl: []
+    choices:
+      - { text: "I'll take the box.", zh: "我幫你拎個箱。", if: not game.has_stl_box, go: box }
+      - { text: "Can I ask you something?", zh: "我想問你啲嘢。", go: menu }
+      - { text: "Goodbye.", zh: "再見。", go: bye }   # (the author, 2026-12-10; zh_by: claude)
+
+  bye:
+    lines:
+      - id: dlg-stl-present-040
+        zh: "去啦。"   # (zh matched to the author's English, 2026-12-10; zh_by: claude)
+        en: "Go on, then."
+        sl: []
+    set: [met_before]
+    end: true
+
+  farewell:           # all three tasks done (or the village emptied another way): the scene empties and she walks out with the dog on a
+    lines:            # lead (spot_stl_resident_2; life review decision 5); first the busy village's memory (360 in a headset, flat on the desktop). Dramatised, no facts
+      - id: dlg-stl-present-041
+        zh: "執完喇，就係咁多。"
+        en: "That's the last of it, then."
+        sl: []
+      # THE MEMORY (2026-12-02; the author, 2026-12-01: "before she says bye, she shows the player this memory"): in a headset only
+      # (game.headset: true while a VR session presents, never saved; flags.js live), she says 190 and the busy village plays
+      # around the player in 360 (cs-stl-busy-360, "before 2024"); back in the emptied lane she says 191, then her goodbye.
+      # Off a headset (the author, 2026-12-03: "add the vr to the vr game, as well the desktop version flat video to desktop
+      # game") both lines are said and the same film plays flat, in a window (cs-stl-busy-flat, the 360 entry's `flat`).
+      # Dramatised, no facts (the film's people are composites); the English the author's (2026-12-02), the Cantonese
+      # Claude's (zh_by: claude, to be checked)
+      - id: dlg-stl-present-190
+        # the English the author's own (2026-12-02); was Claude's "Before I go, stand here with me a moment. This lane ..."
+        zh: "要離開呢度，真係唔捨得。呢條巷，以前好熱鬧㗎。"
+        en: "It'll be tough leaving here. This lane used to be so full of life."
+        sl: []
+        tier: dramatised
+        zh_by: claude
+        cue: { event: { play_video: cs-stl-busy-360 }, at: end }
+      - id: dlg-stl-present-191
+        # the English the author's own (2026-12-02); was Claude's "You see? That's how I'll remember it."
+        zh: "而家都冇辦法喇。"
+        en: "Nothing we can do anymore."
+        sl: []
+        tier: dramatised
+        zh_by: claude
+      - id: dlg-stl-present-042
+        zh: "嚟，女女，我哋走喇。"
+        en: "Come on, girl. Time to go."
+        sl: []
+      - id: dlg-stl-present-043   # second pass: shortened, the last line now -120
+        zh: "你自己保重。"
+        en: "Look after yourself."
+        sl: []
+        cue: { anim: wave }   # (her goodbye, the right hand, 2026-11-25)
+      # ==== THE LINE TO KEEP (the end of Shek Tsai Leng; it sends the player on to Ho Sheung Heung) ====
+      - id: dlg-stl-present-120
+        zh: "河上鄉就喺前面。佢哋仲喺度。"
+        en: "Ho Sheung Heung is just down the road. They're still there."
+        sl: [SL-STL-084, SL-TEN-044]
+        # (2026-11-25, the play agent; life review decision 5: she walks out with the dog): after her last line she walks off by the
+        # passage, the junction and the road, out of sight (walk_to: markers in turn; !hide: gone at the last), her dog at heel
+        cue: { event: { walk_to: "path_movers_007,path_movers_008,path_movers_009,path_walker_004,path_walker_003,path_walker_002,!hide" }, at: end }
+    set: [heard_farewell]   # (wired 2026-11-25) the goals' "say goodbye"
+    end: true
+
+notebook:
+  nb-stl-number:
+    title: The hut's number
+    summary: In 1982 the Housing Department surveyed and numbered every squatter structure. One kept as recorded is tolerated, never made lawful; change it and it loses that status. Toleration is a concession, not a right.
+    sl: [SL-TEN-025, SL-TEN-027, SL-STL-028, SL-TEN-023, SL-TEN-034, SL-TEN-067]
+    note_by: claude
+  nb-stl-exgratia:
+    title: Compensation or ex-gratia
+    summary: Owners of resumed land are compensated by law. Households living on it get ex-gratia allowances, a concession rather than a right, by eligibility (here up to $600,000, graded by years lived before the 2014 freeze), and rehousing after seven years' residence before the freezing survey.
+    sl: [SL-TEN-058, SL-TEN-068, SL-STL-045, SL-STL-033, SL-STL-043]
+    note_by: claude
+  nb-stl-leaving:
+    title: Leaving together
+    summary: She hoped to be rehoused in one place with her neighbours. The estates being built for them were not ready by the September 2024 deadline; some moved to older flats first.
+    sl: [SL-STL-076, SL-STL-057, SL-STL-056]
+    note_by: claude
+  nb-stl-village:
+    title: Shek Tsai Leng
+    summary: Squatter houses, many with small gardens, went up round the old hamlet from 1957. Most families had vegetable patches and chickens, some kept pigs, and from about 1960 the community staged opera every year.
+    sl: [SL-STL-002, SL-STL-011, SL-EST-039, SL-FARM-011, SL-STL-021, SL-STL-013]
+    note_by: claude
+  nb-stl-deadline:
+    title: The deadline
+    summary: Letters giving departure dates went out in late 2022. The land reverted to the Government in April 2024, and residents had to stop using it by the end of September.
+    sl: [SL-STL-049, SL-STL-046, SL-STL-056]
+    note_by: claude

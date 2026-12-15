@@ -1,0 +1,48 @@
+{
+ "_README": "textures for game/src/wildlife.js, cut from the author's photos by tools/make_wildlife_textures.py",
+ "glassy_tiger": {
+  "wings": "glassy_tiger_wings.png",
+  "body": "glassy_tiger_body.png",
+  "span_m": 0.08,
+  "size_px": [
+   738,
+   417
+  ],
+  "hinge_u": 0.3888888888888889,
+  "thorax_v": 0.12470023980815348,
+  "body_len_m": 0.02973493992640581,
+  "source": "IMG_8619 (the author, Hong Kong Park, 2026), own-work; cut by colour, the body strip drawn in 3D"
+ },
+ "skimmer": {
+  "forewing": {
+   "file": "skimmer_forewing.png",
+   "len_px": 184,
+   "size_px": [
+    188,
+    92
+   ],
+   "len_m": 0.024
+  },
+  "hindwing": {
+   "file": "skimmer_hindwing.png",
+   "len_px": 213,
+   "size_px": [
+    212,
+    102
+   ],
+   "len_m": 0.0278
+  },
+  "abdomen": "skimmer_abdomen.png",
+  "thorax": "skimmer_thorax.png",
+  "eyes": "skimmer_eyes.png",
+  "abdomen_len_m": 0.024,
+  "m_per_px": 0.00013043478260869567,
+  "source": "IMG_4981 (the author, Kwu Tung, 18 Jul 2026), own-work; wings traced by hand, the body sampled"
+ },
+ "rice": {
+  "culm_green": "rice_culm_green.png",
+  "culm_dry": "rice_culm_dry.png",
+  "blade": "rice_blade.png",
+  "source": "IMG_5549 (the author, the paddy ring, 1 Aug 2026), own-work: straightened strips of its stems and a blade"
+ }
+}

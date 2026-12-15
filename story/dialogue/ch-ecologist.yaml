@@ -1,0 +1,733 @@
+# The ecologist, the gardens, the present (set c. 2024, built from 2026 fieldwork): at the paddy ring's west edge by its name board, 9 m east
+# of the grandmother's 1982 spot (moved to the rice, the author, 2026-11-16, who then dropped the same-spot mirror and moved the read hs_grandmother_spot to the ring). Lines 1-3 are the author's words (typed 2026-11-11; "I watched" -> "I've watched", tense
+# only); 4 and 5 are the author's words too (2026-11-17: they replace Claude's park lines, which drew on SL-ECO-007 and SL-ECO-011).
+# The author's own view (the past is
+# lost) is the notebook page nb-what-remains, not the ecologist's line (claim check, 2026-11-11); since 2026-11-27 the page is given at
+# Shek Tsai Leng's emptying, not at her first box (game/test/sc-stl-present-lit.yaml states b). Paraphrase only, never transcript wording; no name.
+# On the recording the ecologist speaks English; the Cantonese (zh) is Claude's draft, to be checked.
+#
+# The walk (the author, 2026-11-17; route changed 2026-11-18, see the scene file's walks): at the paddy she asks what the player wants to know: the pink eggs (box snail: the apple
+# snail, and how to knock the eggs off; the knock itself is the ring's read, hs_paddy_ring) or the place (box place: what it
+# became, and why the new town left it alone); then she leads on to the pond (box pond: she crouches at its edge, scene walks
+# stop_clips), back through the gap to the first verandah frames (box pictures), down the verandah into the backyard, to
+# the agar tree (box native_tree) and the farm (box farm: the Long Valley film, then box farewell), where she stays (2026-11-25). Lines 009-031 and
+# 397-405 are Claude's wording from the
+# rows cited, for the author to rewrite, except 016, 017, 025 (the author's, 2026-11-17).
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-ecologist
+  name: { en: Ecologist, zh: 生態學家 }
+  epoch: present
+  tier: dramatised
+  basis: lines paraphrased from the author's interview (SL-ECO-*, told, local) and the author's retelling (SL-ECO-011)
+  scene: sc-lhtwc-present
+  spot: spot_ecologist_present
+  model: game/assets/characters/ch-ecologist.glb   # Prompt H (v18, 2026-11-16); clips idle, rest (kneeling at the plants: plays when the player is far), talk, nod (layered on idle), walk, stand_rest
+  pose_fit: { LeftArm: [8, 0, 10] }   # her left arm on top of every clip: 8 deg forward (clears her thigh from the side) and 10 deg out from her side (z: clears it from the front; the author on trailer draft 10, 2026-12-06: "notebook still inside ecologists pants?"), so the notebook on her palm hangs free
+                                     # (the author, 2026-12-06: "the ecologist notebook goes into her pants"; test_scene.js
+                                     # POSE FIT, ?posefit=0 to compare; the real fix: build_ch_ecologist.py notebook(), note_by: claude)
+  idle: crouched at the plants, turning the leaves over, looking at them closely
+  blip: { pitch: mid, timbre: bright }
+  note_by: author
+  zh_by: claude
+
+start:
+  - { if: [met_before, game.has_starfruit, not game.gave_starfruit], go: starfruit }   # the player brings the fallen star fruit (2026-11-26; scene items: starfruit): at any talk once met
+  - { if: walk_done, go: after }    # she has said goodbye (box goodbye)
+  - { if: walk_end, go: again_end }  # her walk is over, the player stayed on (box stay): the way home again
+  - { if: [met_before, game.met_old_woman, not told_met_her, not asked_mirror], go: again_mirror }   # 2026-11-24 review: the mirror comes back
+  - { if: met_before, go: again }                                                     # if the first menu went another way
+  - { go: echo }
+
+boxes:
+
+  echo:
+    no_escape: true     # her first lines cannot be left with Esc (the author, 2026-11-16)
+    lines:
+      - id: dlg-lhtwc-present-001
+        zh: "我婆婆以前住喺塱原，就喺嗰邊。"
+        en: "My grandmother lived in Long Valley, just over there."
+        sl: [SL-ECO-011]
+        cue: { camera: view_long_valley }   # the view turns to Long Valley as she names it, the same turn the old woman's "I live
+                                            # just over there, in Long Valley" made in 1982 (ch-grandmother dlg-lhtwc-1982-170;
+                                            # the author, 2026-11-25: gameplay review proposal 1). The bearing only (scene targets)
+      - id: dlg-lhtwc-present-002
+        zh: "我細個成日去探佢，喺田度玩。"
+        en: "I used to visit her and play in the fields when I was small."
+        sl: [SL-ECO-011, SL-ECO-005]
+      - id: dlg-lhtwc-present-003
+        zh: "之後我睇住呢度慢慢變。"
+        en: "I've watched the land change since then."
+        sl: [SL-ECO-006]
+      - id: dlg-lhtwc-present-004
+        zh: "過嚟啦，我帶你睇吓我喺呢片地做過嘅嘢。"
+        en: "Come here and I'll show you some of the things about this landscape I have worked on."
+        sl: [SL-ECO-004]   # 2026-11-25 narrative check: was empty
+      - id: dlg-lhtwc-present-005
+        zh: "你睇吓呢塊禾田。"
+        en: "Have a look at this rice paddy."
+        sl: []
+      # dlg-lhtwc-present-006 and -007 retired 2026-11-11 (claim check): moved to the notebook page nb-what-remains,
+      # in the author's voice. Ids are never re-used; the next new line is dlg-lhtwc-present-032.
+      # 2026-11-27 (the author, narrative review decision 2: "ok"): nb-what-remains is no longer given here, before the player
+      # has met anyone at Shek Tsai Leng. It comes with the emptying (game/test/sc-stl-present-lit.yaml states b notebook)
+    set: [met_before]   # set as the box opens: the walk starts once the talk ends (scene walks start_if)
+    choices:            # her first menu: "I think I met her once" only here, right after she names her grandmother (2026-11-24,
+                        # the author approved; the player, older, met the old woman on the lawn in 1982). The village question
+                        # needs told_place, so it can't show here; a menu holds 2-4. The shared menu (&ask) is at box snail
+      - { text: "I think I met her once.", zh: "我諗我以前見過佢。", if: game.met_old_woman, go: met_her }
+      - { text: "Tell me about the rice.", zh: "禾田有咩好講？", if: not told_rice, go: rice }   # the rice first (the author, 2026-11-30: "when talking to her we can first ask about the rice"); Claude's wording
+      - { text: "What are those pink things on the leaves?", zh: "葉上面嗰啲粉紅色嘅係乜嚟㗎？", if: not told_snail, go: snail }   # the author's words
+      - { text: "What is this place?", zh: "呢度係咩地方嚟㗎？", if: not told_place, go: place, excl: pv }   # the author's words
+      # no "Shall we walk on?" here (2026-11-30: the rice made five): it is offered under her first answer
+
+  snail:              # the apple snail (SL-ECO-004: she called it a pest of the rice paddies, kept down by flooding, which kills
+                      # the eggs, and by picking the adults out by hand). The player then knocks the eggs off at the ring (read
+                      # hs_paddy_ring, which skips the facts she has told: ch-ecologist.told_snail)
+    set: [told_snail]
+    notebook: nb-eggs-into-water
+    lines:
+      - id: dlg-lhtwc-present-009
+        image: still_apple_snail_eggs # the author, 2026-11-20: the egg photo (IMG_5548) pops up over her answer, like the nature plate
+        zh: "嗰啲係福壽螺嘅卵。佢哋由南美洲嚟，而家喺香港係入侵物種。"
+        en: "Apple snail eggs. They came from South America, and now they're an invasive species here."
+        sl: [SL-ECO-004, SL-FARM-051]
+        note_by: claude (edited by the author 2026-11-24)
+      - id: dlg-lhtwc-present-010
+        image: still_apple_snail_eggs
+        zh: "用手清走啲卵係最好嘅方法。啲卵一跌落水就會浸死。"
+        en: "Manual removal is the best way to get rid of the eggs. Once in the water, the eggs drown."
+        sl: [SL-ECO-004, SL-FARM-055, SL-FARM-056]   # "the best way": the author's words, KEPT by the author 2026-11-24 (claim check: stronger than SL-FARM-056, "a successful method"; was cited as SL-FARM-065, a duplicate row removed 2026-11-25)
+        note_by: claude (edited by the author 2026-11-24)
+        lens_note: "In the interview she names two ways: flooding the paddy kills the eggs, and the adult snails are picked off by hand (SL-ECO-004). The invasive-species database calls hand picking \"a successful method\" (SL-FARM-056)."   # lens, narrative check 2026-11-25
+      - id: dlg-lhtwc-present-011
+        image: still_apple_snail_eggs
+        zh: "大隻嘅，我哋就用手逐隻執走。"
+        en: "The grown ones we just pick out by hand."
+        sl: [SL-ECO-004, SL-FARM-056]
+        note_by: claude
+      - id: dlg-lhtwc-present-012
+        image: still_apple_snail_eggs
+        if: not game.eggs_knocked
+        zh: "幫吓手。將嗰啲粉紅色嘅卵撥落水。"
+        en: "Help me out. Knock those pink eggs into the water."
+        sl: []
+        note_by: claude (edited by the author 2026-11-24)
+      - id: dlg-lhtwc-present-013
+        image: still_apple_snail_eggs
+        if: game.eggs_knocked     # any cluster knocked (scene knock: one at a time since 2026-11-17)
+        zh: "你已經撥咗啲落水？好。不過周圍都係㗎。"
+        en: "You've knocked some off already? Good. They're everywhere though."
+        sl: [SL-FARM-051]
+        note_by: claude (edited by the author 2026-11-24)
+    choices:            # her own menu: the shared questions (&ask, at box place) less the snail one, plus helping her (the author,
+                        # 2026-11-25: "there's only 2 options and none are to help her. add an option to help her")
+      - { text: "I'll help you.", zh: "我幫你。", if: [not helping_eggs, not game.eggs_cleared], go: help }
+      - { text: "Tell me about the rice.", zh: "禾田有咩好講？", if: not told_rice, go: rice }   # the rice first (the author, 2026-11-30: "when talking to her we can first ask about the rice"); Claude's wording
+      - { text: "What is this place?", zh: "呢度係咩地方嚟㗎？", if: not told_place, go: place, excl: pv }   # the author's words
+      - { text: "I wonder what's happening to my village.", zh: "唔知我條村而家點呢？", if: [told_place, not told_village], go: village, excl: pv }   # the author's words
+      - { text: "Shall we walk on?", zh: "我哋行落去吖？", if: not walk_end, go: lead }
+
+  help:               # the player helps with the eggs (the author, 2026-11-25): she ends the talk, stays at the paddy (scene walks
+                      # start_if waits on helping_eggs) and guides with a line over her head (scene knock.guide) until the eggs
+                      # are cleared or the player asks to walk on (box lead unsets it). Dramatised; Claude's wording
+    set: [helping_eggs]
+    lines:
+      - id: dlg-lhtwc-present-427
+        zh: "好！去啦，我話你知點做。"
+        en: "Good! Go on, I'll show you how."
+        sl: []
+        note_by: claude
+        cue: { anim: nod }
+    end: true
+
+  place:              # what the place became, and why it was left alone (the author, 2026-11-17: "not at risk because out of
+                      # the zone"). The HIA: the Fanling Highway splits Kwu Tung; the north went into the new development area,
+                      # the south, with this site, is Kwu Tung South (SL-LHTWC-075). The author's "Kwu Tung South largely was
+                      # developed already" is left out: the HIA calls it "mainly rural" in 2016-17 (SL-LHTWC-076); for the author
+    set: [told_place]
+    notebook: nb-outside-the-plan
+    lines:
+      # dlg-lhtwc-present-014 retired 2026-11-17 (narrative review): its 1934 history is the 1982 read's (dlg-lhtwc-1982-213),
+      # one fact, one owner; the player was a patient here then
+      - id: dlg-lhtwc-present-015
+        zh: "呢度以前係條村嘅老診所。而家係生態研習中心，呢度就係佢嘅花園。我幫手打理。"
+        en: "It was the old village clinic before. Now it's an eco-learning centre, and these are its gardens. I help take care of them."
+        sl: [SL-LHTWC-019, SL-LHTWC-072, SL-ECO-004, SL-ECO-016]   # 2026-11-25: she tends the gardens (the author: "she told me this")
+        note_by: claude (edited by the author 2026-11-24)
+      - id: dlg-lhtwc-present-016
+        zh: "過咗條公路，古洞北就快變成新市鎮，啲村一條條咁清緊。以新換舊。"
+        en: "Across the highway, Kwu Tung North is becoming a new town and villages are being cleared. It's the new for the old."
+        sl: [SL-LHTWC-075, SL-STL-046, SL-STL-047]   # the author's words (2026-11-17); "new urban town" -> "new town" (narrative check 2026-11-25, the author approved)
+      - id: dlg-lhtwc-present-480   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-lhtwc-present-016
+        speaker: record
+        kind: elsewhere
+        tier: sourced
+        zh: "新市鎮餘下階段嘅土地，二〇二四年四月十二日歸還政府。約二〇〇〇年，Tim Choy 寫大澳，講呢啲地方「有權喺現在同城市並存」。"
+        en: "Land for the new town's last phase went back to the government on 12 April 2024. Of Tai O, c. 2000, Tim Choy wrote of places with \"the right to coexist in the present\"."
+        sl: [SL-STL-046, SL-CHOY-002]
+        src: "NDA project FAQ; Choy 2011, Ecologies of Comparison, p. 50"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-017
+        zh: "呢度係古洞南，所以我哋唔喺規劃範圍入面。"
+        en: "This is in Kwu Tung South, so we're outside the plan."
+        sl: [SL-LHTWC-075]   # the author's words (2026-11-17)
+    choices: &ask       # the paddy questions (the author, 2026-11-17: ask both, in either order; the third starts the walk).
+                        # Shown again under the last line of place, village, met_her and again, until asked (snail has its own)
+                        # (excl: place and village never show together, so the menu holds four at most; the rice since 2026-11-30)
+      - { text: "Tell me about the rice.", zh: "禾田有咩好講？", if: not told_rice, go: rice }   # the rice first (the author, 2026-11-30: "when talking to her we can first ask about the rice"); Claude's wording
+      - { text: "What are those pink things on the leaves?", zh: "葉上面嗰啲粉紅色嘅係乜嚟㗎？", if: not told_snail, go: snail }   # the author's words
+      - { text: "What is this place?", zh: "呢度係咩地方嚟㗎？", if: not told_place, go: place, excl: pv }   # the author's words
+      - { text: "I wonder what's happening to my village.", zh: "唔知我條村而家點呢？", if: [told_place, not told_village], go: village, excl: pv }   # the author's words, 2026-11-17 ("I wonder what is happening to my village?"): the player is from Kwu Tung village (docs/villager_kit.md)
+      - { text: "Shall we walk on?", zh: "我哋行落去吖？", if: not walk_end, go: lead }
+
+  village:            # the player's village (the author, 2026-11-17: the player should be able to say it "in some capacity"). The
+                      # player is the young man from Kwu Tung village, older (docs/villager_kit.md): across the highway, in the
+                      # plan. She doesn't know which village; her answer points the player on. Dramatised; Claude's wording
+    set: [told_village]
+    lines:
+      - id: dlg-lhtwc-present-026
+        zh: "噢，你係公路對面嘅人。"
+        en: "You're from across the highway, then."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-present-452   # 2026-11-25 (the author: "5. ok"): her own account, MVI_5515 0:00-0:26
+        zh: "唔係條條村都要搬。要搬嗰啲，就有個好架勢嘅新牌樓、好貴嘅新樓，同埋靚廁所。"
+        en: "Not every village has to move. The ones that do get a grand new gateway, expensive new flats and good toilets."
+        sl: [SL-ECO-008]
+        note_by: claude
+        zh_by: claude
+        lens_note: "Her account, as she told it to the author (SL-ECO-008). The sources on rehousing give the allowances and the numbers rehoused (SL-STL-045, SL-STL-052), not gateways or toilets."
+      - id: dlg-lhtwc-present-027
+        zh: "咁就快啲過去睇吓，趁仲睇得到。"
+        en: "Then go over and look soon, while you still can."
+        sl: []
+        note_by: claude
+    choices: *ask
+
+  rice:               # the rice in the shade (the author, 2026-11-30: "most important to me is the information about the rice and
+                      # shade, and how birds still come"). From the gardens' operator's own public post (PiLab Ltd, Nov 2026:
+                      # SL-LHTWC-080, -081; she runs the company, the author 2026-11-30), not from the interview. Claude's wording,
+                      # for the author. Called out when the player looks at the paddy's name board, where she stands (scene reads
+                      # hs_rice_sign: call), once, or when the player asks her (her menus, since 2026-11-30)
+    set: [told_rice]
+    notebook: nb-rice-in-shade
+    lines:
+      - id: dlg-lhtwc-present-482
+        zh: "禾要好猛嘅太陽。呢度就俾啲樹同啲屋遮住咗。"
+        en: "We're growing rice in here, but rice wants full sun. Here the trees and the buildings shade it."
+        sl: [SL-LHTWC-080]
+        tier: sourced
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-483
+        zh: "不過我哋都照種，用嚟教學。所以試咗三隻本地品種，睇吓邊隻最捱得陰。"
+        en: "We grow it anyway, for teaching. We are trying three local kinds, to see which grows best in shade."
+        sl: [SL-LHTWC-080]
+        tier: sourced
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-484
+        zh: "珍珠早最好，仲留得種。有一隻生到瘦蜢蜢，差唔多冇收成。"
+        en: "Pearl Early did best, and still gave seeds to keep. One grew so thin it gave almost nothing."
+        sl: [SL-LHTWC-080]
+        tier: sourced
+        lens_note: "Her company's own trial, posted in November 2026 (SL-LHTWC-080): 珍珠早 (Pearl Early: a translation, not a trade name) did best; 旱粘 grew thin with next to no yield; 花殼霧山長穗 came in between. The game's present is set c. 2024."
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-485
+        zh: "不過三隻都唔鍾意陰。到頭來，都係要修樹。"
+        en: "But none of them likes the shade. In the end, we'll have to prune the trees."
+        sl: [SL-LHTWC-080]
+        tier: sourced
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-486
+        zh: "咁細塊田，啲水鳥都照搵到嚟。都唔知佢哋點搵到。"
+        en: "A paddy this small, and the water birds still find it. I don't know how."
+        sl: [SL-LHTWC-081]
+        tier: sourced
+        note_by: claude
+        zh_by: claude
+    choices: *ask       # the questions not yet asked, and "walk on" (reached by the menu or by the name board's call)
+
+  irrigation:         # called out when the player looks at the farm (scene reads hs_farm: call), once (the author, 2026-11-30: "i like
+                      # the information about irrigation, which i think she should talk about when you examine the farm"). From her
+                      # company's own public post (PiLab Ltd, 2022: SL-LHTWC-082), not from the interview. Claude's wording, for the author
+    set: [told_irrigation]
+    notebook: nb-brick-under-the-beds
+    lines:
+      - id: dlg-lhtwc-present-487
+        zh: "我哋啱啱接手呢個花園嗰陣，連張地圖都冇，冇人知啲舊水喉喺邊。"
+        en: "When we took over these gardens, there was no map. Nobody knew where the old pipes ran."
+        sl: [SL-LHTWC-082]
+        tier: sourced
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-488
+        zh: "啲草黃晒。於是我哋自己畫地圖，一區一區咁裝返啲灑水。"
+        en: "The grass had gone yellow. So we drew our own map and laid the sprinklers ourselves."
+        sl: [SL-LHTWC-082]
+        tier: sourced
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-489
+        zh: "有啲新種嘅植物枯咗。我掘落去，大概半米深，就掘到一層磚。"
+        en: "Some new plants wilted. I dug down half a metre or so, and hit brick."
+        sl: [SL-LHTWC-082]
+        tier: sourced
+        lens_note: "Her company's own work record, posted in 2022 (SL-LHTWC-082): a brick base 50-60 cm down. What it was is not said."
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-490
+        zh: "難怪以前啲灌木生得唔好，泥又咁乾。"
+        en: "No wonder the old shrubs did so poorly, and the soil was so dry."
+        sl: [SL-LHTWC-082]
+        tier: sourced
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-491
+        zh: "我識啲農夫，要對付水浸，或者水引唔入田。同佢哋比，我哋呢個係小問題。"
+        en: "Farmers I know fight floods, or water that won't reach the field. Next to theirs, ours is a small problem."
+        sl: [SL-LHTWC-082]
+        tier: sourced
+        note_by: claude
+        zh_by: claude
+    end: true
+
+  met_her:            # the generational mirror, said (the author approved, 2026-11-24). Dramatised; Claude's wording, no facts and
+                      # nothing from the interview: she doesn't ask how, the player doesn't explain the jump
+    set: [told_met_her]
+    lines:
+      - id: dlg-lhtwc-present-406
+        zh: "係咩？咁你認識呢度，仲耐過我喎。"
+        en: "Did you? Then you've known this place longer than I have."
+        sl: []
+        note_by: claude
+        cue: { anim: nod }
+    choices: *ask
+
+  lead:
+    unset: [helping_eggs]   # walking on ends the egg help (box help): her guide line goes, her walk starts
+    lines:
+      - id: dlg-lhtwc-present-018
+        zh: "好，跟我嚟。呢邊。"
+        en: "Come on, then. This way."
+        sl: []
+        note_by: claude
+    end: true
+
+  pond:               # stop 2 of her walk, the eco pond (scene walks stop_boxes); she talks crouched at its west bank (stop_clips,
+                      # the author, 2026-11-17). Her planting, SL-ECO-004 (MVI_5503 1:46-3:48); the pond itself, SL-LHTWC-069
+    lines:
+      - id: dlg-lhtwc-present-019
+        zh: "呢個池係我嘅實驗。我喺度種原生植物，記錄佢哋點樣生長。"
+        en: "This pond is my experiment. I've been planting native plants here and documenting how they grow."
+        sl: [SL-ECO-004, SL-ECO-013]   # documenting: told off the recording (the author, 2026-11-24)
+        note_by: claude (edited by the author 2026-11-24)
+      - id: dlg-lhtwc-present-020
+        zh: "呢啲浮喺水面嘅細蕨係原生嘅，喺香港差啲絕咗種。"
+        en: "This little floating fern is native. It nearly died out in Hong Kong."
+        sl: [SL-ECO-004, SL-LHTWC-069]
+        note_by: claude
+      - id: dlg-lhtwc-present-028
+        zh: "係朋友俾咗幾塊我㗎。"
+        en: "Friends gave me a few pieces."
+        sl: [SL-ECO-004]
+        note_by: claude
+      - id: dlg-lhtwc-present-444   # 2026-11-25 (the author: "5. ok"): her own second beat on the fern, MVI_5503 2:34-2:42
+        zh: "而家喺度生得太快，我最後要攞佢去堆肥。"
+        en: "Now it grows so fast here that I end up composting it."
+        sl: [SL-ECO-019]
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-021
+        zh: "啲原生莎草係我喺溪澗度採返嚟嘅。"
+        en: "The native sedges I collected from streams."
+        sl: [SL-ECO-004, SL-ECO-017]   # 2026-11-25: "native" is hers (the author: "add as what i heard from her")
+        note_by: claude (edited by the author 2026-11-24)
+      - id: dlg-lhtwc-present-029
+        zh: "呢度啲樹好遮光，所以我試緊種啲適應到呢種環境嘅原生植物。"
+        en: "It's shady under these trees, so I'm trying native plants that work in these conditions."
+        sl: [SL-ECO-004]
+        note_by: claude (edited by the author 2026-11-24)
+    notebook: nb-pond-natives
+    choices:            # something to ask at the pond (2026-11-25, the gameplay review's proposal 6): the ginger lily, from her own
+                        # account (SL-ECO-018). Either way her walk goes on when the talk ends
+      - { text: "What's the white flower?", zh: "嗰棵白花係乜嘢？", if: not told_lily, go: ginger_lily }
+      - { text: "Let's walk on.", zh: "行啦。", go: pond_on }
+
+  ginger_lily:        # MVI_5503 1:46-2:10 (SL-ECO-018, told): the ginger lily at the pond's end. Claude's wording, for the author
+    set: [told_lily]
+    lines:
+      - id: dlg-lhtwc-present-446
+        zh: "薑花，又叫蝴蝶薑。以前香港有人種嚟賣，啲的士司機會擺喺車入面。"
+        en: "Ginger lily, the butterfly lily. People here used to grow it to sell, and taxi drivers kept it in their cabs."
+        sl: [SL-ECO-018]
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-447
+        zh: "佢夜晚先開，又白又香。我估咁樣會引到啲夜晚出沒嘅小動物。"
+        en: "It opens at night, white and scented. I think that draws the creatures that come out after dark."
+        sl: [SL-ECO-018]
+        note_by: claude
+        zh_by: claude
+    end: true
+
+  pond_on:            # leaving the pond (2026-11-25): no facts. Dramatised; Claude's wording
+    lines:
+      - id: dlg-lhtwc-present-445
+        zh: "嚟，返去中間嗰邊。"
+        en: "Come. Back through the middle."
+        sl: []
+        note_by: claude
+        zh_by: claude
+    end: true
+
+  pictures:           # stop 3 of her walk (2026-11-18, the author: "walk through the middle again with her pointing out some of
+                      # the pictures"; "P08 egg farm ... show prosperous kwu tung first"): the first frames from the exit door,
+                      # the eggs (P08) and the card Prosperous Kwu Tung (P07), SL-GAL-004. Claude's wording, for the author
+    lines:
+      # 2026-11-27 (the author, narrative review decision 4: "ok"): she points, the frames tell. Her lines are paraphrases of
+      # the interview, and nothing in it is about these pictures, so the book and card facts left her mouth: the farms and
+      # Li Fa Farm are the card's (nb-card-p07, read 311), the chickens are Hase's (read 312, now shown to every player).
+      # 400 was "Look: Kwu Tung in 1962. Farms of every size, vegetables and animals. Back then, everyone here kept their
+      # own chickens."; 401 ("Those eggs came from Li Fa Farm, here in Kwu Tung.") is retired, its id never re-used
+      - id: dlg-lhtwc-present-400
+        zh: "睇吓，一九六二年嘅古洞。啲相你睇吓。"
+        en: "Look: Kwu Tung in 1962. Have a look at the pictures."   # 2026-11-28 (decision 5): the cards are read through their pictures now; was "Have a read of the cards."
+        sl: [SL-GAL-004]
+        lens_note: "Invented: she points at the frames. The year is the caption cards' own (SL-GAL-004), not something she told the author."
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-402
+        zh: "嚟，花園後面仲有。"
+        en: "Come. The garden goes on round the back."
+        sl: []
+        note_by: claude
+    set: [told_pictures]   # (2026-11-25 to -27 the egg picture's read left out the chickens once she had said them; she no longer does)
+    end: true
+
+  herb_garden:        # called out when the player looks at the herb garden's board (scene reads hs_herb_sign: call), once
+                      # (2026-11-25, proposal 6). MVI_5511 0:07-0:16 (SL-ECO-020, told). Claude's wording, for the author
+    set: [told_herbs]
+    lines:
+      - id: dlg-lhtwc-present-448
+        zh: "嗰度係中藥園圃。我喺嗰度仲未做到好多嘢。"
+        en: "That's the Chinese herb garden. I haven't done much work in there yet."
+        sl: [SL-ECO-020, SL-LHTWC-074]
+        note_by: claude
+        zh_by: claude
+    end: true
+
+  birds_nest:         # called out when the player looks at the fern bed (scene reads hs_fern_bed: call), once (2026-11-25,
+                      # proposal 6). MVI_5511 0:16-0:41 (SL-ECO-021, told). Claude's wording, for the author
+    set: [told_birdsnest]
+    notebook: nb-birds-nest-fern
+    lines:
+      - id: dlg-lhtwc-present-449
+        zh: "雀巢蕨。係受保護嘅，不過喺香港都幾常見。"
+        en: "A bird's-nest fern. It's protected, but you see it a lot in Hong Kong."
+        sl: [SL-ECO-021]
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-450
+        zh: "佢自己兜住啲落葉嚟做肥料。入面有細昆蟲住，啲種子都容易喺度出芽。"
+        en: "Each one catches its own fallen leaves and feeds itself. Small insects live in it, and seedlings sprout there."
+        sl: [SL-ECO-021]
+        note_by: claude
+        zh_by: claude
+    end: true
+
+  starfruit_seen:     # called out once as the player picks up the fallen star fruit near her (scene reads hs_starfruit_fallen
+                      # then_call: met, standing, within 20 m; the author, 2026-11-25: "the ecologist can call out the fruit").
+                      # Dramatised, no facts; Claude's wording, for the author
+    set: [told_starfruit_seen]
+    lines:
+      - id: dlg-lhtwc-present-467
+        zh: "係咪楊桃嚟㗎？攞過嚟畀我睇吓！"
+        en: "Is that a star fruit? Bring it over, let me see!"
+        sl: []
+        note_by: claude
+        zh_by: claude
+    end: true
+
+  starfruit:          # the player gives her the fallen star fruit (scene items: starfruit; start rule above). One line, no facts
+                      # (decision 2 of the 2026-11-25 review, the author: "ok"); she never says her grandmother grew star fruit
+                      # (the game's invention, not hers). Dramatised. 2026-11-27, the author: add "my grandmother loved
+                      # starfruit" (the old woman of 1982 who gives the young tree) and a sound on the gift ("the bell sound or
+                      # the plant tree sound": the planting's, discovery)
+    set: [game.gave_starfruit]
+    lines:
+      - id: dlg-lhtwc-present-468
+        zh: "楊桃，多謝你！我阿婆好鍾意食楊桃㗎。嗰棵樹一定有人好好睇住過。"
+        en: "A star fruit, thank you! My grandmother loved this fruit. Someone must have looked after that tree well."
+        sl: []
+        note_by: claude     # "My grandmother loved star fruit" is the author's (2026-11-27); the rest Claude's; first two sentences joined, 2026-11-27, to fit one box (3 sentences)
+        zh_by: claude
+        lens_note: "Her thanks are the game's, dramatised. That her grandmother loved star fruit is the game's too (the author's addition), not from the interview. No source we have says who planted the real star fruit tree (SL-LHTWC-065 records the tree)."
+        cue: { anim: nod, sound: discovery }
+    end: true
+
+  farm:               # the last stop of her walk, at the farm plots (the author, 2026-11-25: "yes do this. the long valley film
+                      # should trigger as required part of the players route"; was called out only if the player looked at the
+                      # farm after her walk, 2026-11-18). Her words at the farm on MVI_5510 (SL-ECO-007, paraphrased: Long
+                      # Valley's management agreements, then the government park), the film, then her farewell (go: farewell).
+                      # Claude's wording, for the author
+    no_escape: true   # Esc here would skip the film and the farewell, and with them the way out (goodbye is offered there)
+    lines:
+      - id: dlg-lhtwc-present-443   # her arrival at the farm (2026-11-25): no facts. Dramatised; Claude's wording
+        zh: "呢度就係個農場。"
+        en: "And this is the farm."
+        sl: []
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-403
+        zh: "塱原以前係保育團體幫手打理咗好多年。"
+        en: "Long Valley was looked after by conservation groups for years."
+        sl: [SL-ECO-007]
+        note_by: claude
+      - id: dlg-lhtwc-present-404
+        zh: "而家政府將佢變成公園，清晒啲地再重新種過，而家淨係得一部分仲有人耕。"
+        en: "Now the government's made it a park. They cleared the ground and replanted, and only part of it is farmed now."
+        sl: [SL-ECO-007, SL-FARM-062, SL-FARM-063, SL-FARM-064]   # 2026-11-24 (the author): 1982 vs 2025 orthophotos (SL-FARM-064, one reader) + the park's zones
+        note_by: claude (edited by the author 2026-11-24)
+      - id: dlg-lhtwc-present-405   # 2026-11-25 (the author): before the film, and what the line meant: "we were talking about how
+                                    # the native plants get cleared, and the government plants non natives and plants that were not
+                                    # there before. so many native species were lost" (SL-ECO-014). Was "I don't think the native
+                                    # plants like it much."
+        zh: "佢哋種返嘅唔係原生植物，好多以前喺度都冇。好多原生品種就咁冇咗。"
+        en: "What they planted back isn't native. A lot of it never grew there before. So many native species were lost."
+        sl: [SL-ECO-007, SL-ECO-014]
+        note_by: claude
+        zh_by: claude
+        lens_note: "Her account, as the author heard it from her on and off the recording (SL-ECO-007, SL-ECO-014). The sources hold no survey of the park's planting."   # the author, 2026-11-25: "405 add as what i heard from her"
+        cue: { event: { play_video: cs-lhtwc-long-valley }, at: end }   # the author's Long Valley footage, 16 s, after this line is read
+                                    # (the author, 2026-11-25: "go with A and add the film cue to the game"; "move 405 before the film")
+      # 411 in its two sentences (the author, 2026-11-27: "go with split, put it in the game"): the first is shown under the
+      # film's picture while it plays (under_video; up once the picture is in, gone before the last shot, the pond with the
+      # towers), the second is said after it. The words are 411's, as approved (the author, 2026-11-25: "go with B"; candidate
+      # B of the narrative check, work/narrative_check/2026-11-25_ecologist/). A player who skips the film before the first
+      # sentence has been up hears it in the text box, then the second
+      - id: dlg-lhtwc-present-473   # her childhood fields (SL-ECO-011), the villagers' own farming (SL-FARM-035, -036)
+        zh: "我細個嗰陣，嗰啲田係村民自己耕嘅。"
+        en: "When I was small, the villagers farmed those fields."
+        sl: [SL-ECO-011, SL-FARM-035, SL-FARM-036]
+        under_video: { id: cs-lhtwc-long-valley, from_s: 1.6, until_s: 10.6 }
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-present-411   # after the film: government land from late 2019 (SL-FARM-066), the park's eco-friendly
+                                    # farming zones (SL-FARM-063)
+        zh: "而家係政府嘅地，耕田要跟公園嘅政策。"
+        en: "Now it's government land, and farming goes by the park's policy."
+        sl: [SL-ECO-007, SL-FARM-066, SL-FARM-063]   # 2026-11-27: her own row added (the government took Long Valley over as a park, SL-ECO-007)
+        lens_note: "That the government took Long Valley over as a park is her account (SL-ECO-007). The resumption in 2019 and the park's farming rules are from the record (SL-FARM-066, SL-FARM-063)."
+        note_by: claude
+        zh_by: claude
+    set: [told_farm]
+    notebook: nb-long-valley-park
+    go: farewell
+
+  native_tree:        # the young native tree on the south lawn (MVI_5509, SL-ECO-012): the agar tree (the author, 2026-11-17; she
+                      # doesn't name it on the clip). "resin" is Claude's word for her "chemical". A stop of her walk again since
+                      # 2026-11-25 (the author: she "ends at the back without showing anything else"; 2026-11-18 to -25 it was
+                      # called out when the player looked at the tree)
+    lines:
+      - id: dlg-lhtwc-present-022
+        zh: "呢棵細樹係沉香，原生嘅。聽講香港個名，就係由佢嚟。"
+        en: "This young one is a native agar tree. They say Hong Kong got its name from it."
+        sl: [SL-ECO-012, SL-ECO-015]   # 2026-11-25: "native" is hers (the author: "she said it was native")
+        note_by: claude (edited by the author 2026-11-24)
+      - id: dlg-lhtwc-present-023
+        zh: "宋朝嗰陣，好多人種。"
+        en: "People grew a lot of it in the Song dynasty."
+        sl: [SL-ECO-012]
+        note_by: claude
+      - id: dlg-lhtwc-present-024
+        zh: "樹皮劃損咗，傷口結疤，就會生出樹脂。"
+        en: "Scratch the bark, and as the wound scars over, the tree makes a resin."
+        sl: [SL-ECO-012]
+        note_by: claude
+    set: [told_agar]
+    notebook: nb-agar-tree
+    end: true
+
+  again:
+    lines:
+      - id: dlg-lhtwc-present-008
+        zh: "慢慢睇啦。呢度同市區差好遠。"
+        en: "Take your time. Being here is a big contrast from the city."
+        sl: []
+        note_by: claude
+    choices: *ask       # the questions not yet asked, and "walk on" until her walk has ended (farewell sets walk_end)
+
+  again_mirror:       # a repeat visit by a player who met the old woman in 1982 but didn't say so at the first menu (2026-11-24
+                      # review: it was offered only there). Dramatised; Claude's wording, no facts
+    set: [asked_mirror]   # offered once: "No, nothing" isn't asked again
+    lines:
+      - id: dlg-lhtwc-present-407
+        zh: "返嚟喇？你好似有嘢想講。"
+        en: "Back again? You look like you've something to say."
+        sl: []
+        note_by: claude
+    choices:
+      - { text: "I think I met her once.", zh: "我諗我以前見過佢。", go: met_her }
+      - { text: "No, nothing.", zh: "冇，冇嘢。", go: again }
+
+  again_end:          # talked to after "I'll look around a little longer" (box stay, walk_end): the way home is offered again
+    lines:
+      - id: dlg-lhtwc-present-031
+        zh: "仲睇緊？都唔早喇。"
+        en: "Still looking? It's getting late."
+        sl: []
+        note_by: claude
+    choices:
+      - { text: "It's getting late. I'll head home.", zh: "都夜喇，我返屋企喇。", go: goodbye }
+      - { text: "I'll look around a little longer.", zh: "我再周圍睇多陣。", go: stay }
+
+  after:              # talked to after she has said goodbye (goodbye sets walk_done): the point to send the player on (the author,
+                      # 2026-11-17), to their village. 025 is the author's words (was Claude's "Still here? Take your time. The gate's back that way.")
+    lines:
+      - id: dlg-lhtwc-present-030
+        if: not told_village
+        zh: "你係公路對面嘅人，係咪？"
+        en: "You're from across the highway, aren't you?"
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-present-025
+        zh: "仲喺度？……唔知你條村而家點呢。"
+        en: "Still here? ...I wonder what's happened to your village."
+        sl: []
+        note_by: author
+    end: true
+
+  farewell:           # the end of her walk, at the farm, said straight after box farm and its film (2026-11-25; 2026-11-18 to -25
+                      # it was the backyard's arrival stop; before that the star fruit tree). The talk ends there and it is up to the player to leave (the author, 2026-11-15: "our line should
+                      # be something like, it's getting late, I should get back going home"). Dramatised; no claims. Her own
+                      # words about the star fruit tree come before this, once written from the interview (SL-ECO-*)
+    lines:
+      - id: dlg-lhtwc-present-384
+        zh: "就係咁多喇。你想再周圍睇吓都得。"
+        en: "That's the garden. Stay and look around as long as you like."
+        sl: []
+        note_by: claude
+    set: [walk_end]     # her walk is over: "Shall we walk on?" is no longer offered (box again)
+    choices:
+      - { text: "It's getting late. I'll head home.", zh: "都夜喇，我返屋企喇。", go: goodbye }   # after the author's "it's getting late, I should get back going home" (2026-11-15), cut to six words
+      - { text: "I'll look around a little longer.", zh: "我再周圍睇多陣。", go: stay }
+
+  # boxes halfway and go_on (dlg-lhtwc-present-389, -390) removed 2026-11-25 (the author: "i dont think we need those half
+  # way and go on boxes"): no stop named them since the route change of 2026-11-18. Ids retired, never re-used
+
+  goodbye:            # the player says they're heading home (at the farewell, or when talked to after it: box again_end). She
+                      # points to the gate, and the gate then lets the player leave (page file bounds: leave, at the gate
+                      # only since 2026-11-25): the map jump to Shek Tsai Leng. Her walk ends (walk_done)
+    lines:
+      - id: dlg-lhtwc-present-385
+        zh: "好，出口喺嗰邊。路上小心。"
+        en: "All right, the exit's back that way. Safe home."
+        sl: []
+        note_by: claude
+        cue: { camera: view_gate }   # the view turns to the gate, the way out (the author, 2026-11-25: proposal 1; the gate is
+                                     # the only way out since then, scene bounds leave at)
+    set: [walk_done]
+    end: true
+
+  stay:
+    lines:
+      - id: dlg-lhtwc-present-386
+        zh: "慢慢嚟。我喺度睇吓啲植物。"
+        en: "Take your time. I'll be looking at the plants."
+        sl: []
+        note_by: claude
+    end: true
+
+  call_back:          # the walk boundary (scene bounds: call), as the grandmother's in 1982 (her call_back): the ecologist
+                      # calls out from the paddy when the player reaches the gardens' edge (the author, 2026-11-16: "calls
+                      # out if you try to leave before talking to her"). Dramatised; no claims. Claude's wording, to be
+                      # replaced by the author's.
+    no_escape: true   # Esc here would count as having met her and start her walk without her first lines
+    lines:
+      - id: dlg-lhtwc-present-387
+        if: not met_before
+        zh: "喂！走之前，過嚟睇吓啲禾先啦。"
+        en: "Hey! Before you go, come and look at the rice."
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-present-388
+        if: [met_before, not walk_done]   # once she has said goodbye the gate lets you leave (bounds leave), no call
+        zh: "呢邊呀！過嚟睇吓呢樣嘢。"
+        en: "Over here! Come and look at this."
+        sl: []
+        note_by: claude
+        zh_by: claude   # the author, 2026-11-16: call the player back with curiosity, not "nothing to see"
+    end: true
+
+notebook:
+  # nb-what-remains (the author's reflection) moved 2026-11-27 to Shek Tsai Leng's emptying: game/test/sc-stl-present-lit.yaml
+  # states b notebook. Its words are unchanged
+  # ---- pages from her talk (the author, 2026-11-25: gameplay review proposal 9; 1982 earned 19 pages by talking, the present
+  # one). Each page is added once its box has been said. Claude's wording from the lines' own rows, for the author
+  nb-eggs-into-water:
+    title: Knocking off the eggs
+    summary: The pink clusters on the rice are the eggs of the apple snail, a snail from South America that is invasive in Hong Kong. The ecologist knocks the eggs into the water, where they drown, and picks the grown snails out by hand.
+    summary_zh: 禾稈上嗰啲粉紅色嘅係福壽螺卵。福壽螺由南美洲嚟，喺香港係入侵物種。生態學家將啲卵撥落水浸死，大隻嘅就用手逐隻執走。
+    sl: [SL-ECO-004, SL-FARM-051, SL-FARM-055, SL-FARM-056]
+    src_note: "Told to the author by the ecologist on 1 Aug 2026 and paraphrased; her own words are not shown."
+    note_by: claude
+  nb-outside-the-plan:
+    title: Outside the plan
+    summary: The old village clinic is an eco-learning centre now, and the ecologist helps look after its gardens. Across the highway, Kwu Tung North is becoming a new town and villages are being cleared. This side is Kwu Tung South, outside the plan.
+    summary_zh: 以前條村嘅老診所，而家係生態研習中心，生態學家幫手打理個花園。過咗條公路，古洞北就快變成新市鎮，啲村一條條咁清緊。呢邊係古洞南，唔喺規劃範圍入面。
+    sl: [SL-LHTWC-019, SL-LHTWC-072, SL-LHTWC-075, SL-STL-046, SL-STL-047, SL-ECO-016]
+    src_note: "Told to the author by the ecologist on 1 Aug 2026 and paraphrased; her own words are not shown."
+    note_by: claude
+  nb-pond-natives:
+    title: The pond's native plants
+    summary: The pond is the ecologist's experiment. She plants native plants in it and records how they grow. A small floating fern that nearly died out in Hong Kong, grown from a few pieces friends gave her. Sedges she collected from streams. Plants that can take the shade of the trees.
+    summary_zh: 個池係生態學家嘅實驗：佢喺度種原生植物，記錄佢哋點樣生長。有朋友俾咗幾塊、喺香港差啲絕種嘅浮水細蕨，有佢喺溪澗採返嚟嘅莎草，仲有適應到樹蔭嘅原生植物。
+    sl: [SL-ECO-004, SL-ECO-013, SL-ECO-017, SL-LHTWC-069]
+    src_note: "Told to the author by the ecologist on 1 Aug 2026 and paraphrased; her own words are not shown."
+    note_by: claude
+  nb-agar-tree:
+    title: The agar tree
+    summary: A young agar tree, native, stands on the lawn behind the buildings. The ecologist says Hong Kong is said to have got its name from it, and that people grew a lot of it in the Song dynasty. Where the bark is cut and scars over, the tree makes a resin.
+    summary_zh: 屋後草地上有棵細細嘅沉香樹，係原生嘅。生態學家話，聽講香港個名就係由佢嚟，宋朝嗰陣好多人種。樹皮劃損咗，傷口結疤，就會生出樹脂。
+    sl: [SL-ECO-012, SL-ECO-015]
+    src_note: "Told to the author by the ecologist on 1 Aug 2026 and paraphrased; her own words are not shown."
+    note_by: claude
+  nb-long-valley-park:
+    title: Long Valley, a park now
+    summary: Conservation groups looked after Long Valley for years. Now the government has made it a park, cleared the ground and replanted, and only part of it is farmed, by the park's rules. The ecologist says much of what was planted back is not native, and that many native species were lost.
+    summary_zh: 塱原以前由保育團體幫手打理咗好多年。而家政府將佢變成公園，清晒啲地再重新種過，淨係得一部分仲有人耕，仲要跟公園嘅規矩。生態學家話，種返嘅好多都唔係原生植物，好多原生品種就咁冇咗。
+    sl: [SL-ECO-007, SL-ECO-014, SL-FARM-062, SL-FARM-063, SL-FARM-064, SL-FARM-066]
+    src_note: "Told to the author by the ecologist on 1 Aug 2026 and paraphrased; her own words are not shown."
+    note_by: claude
+  nb-rice-in-shade:   # 2026-11-30
+    title: Rice in the shade
+    summary: Rice wants full sun, but trees and buildings shade the paddy in these gardens. It is grown for teaching, so her company tried three local kinds to see which copes with shade. Pearl Early (珍珠早) did best and still gave seed to keep; 旱粘 grew thin and gave almost nothing; 花殼霧山長穗 came in between. In the end the trees will have to be pruned. Water birds still find the little paddy.
+    summary_zh: 禾要好猛嘅太陽，不過呢個花園塊禾田俾啲樹同屋遮住咗。因為係用嚟教學，佢間公司試咗三隻本地品種，睇吓邊隻最捱得陰：珍珠早最好，仲留得種；旱粘生到瘦蜢蜢，差唔多冇收成；花殼霧山長穗就喺中間。到頭來都係要修樹。咁細塊田，啲水鳥都照搵到嚟。
+    sl: [SL-LHTWC-080, SL-LHTWC-081]
+    src_note: "From the gardens' operator's own public post (PiLab Ltd, November 2026), paraphrased; its pictures and words are not shown."
+    note_by: claude
+    zh_by: claude
+  nb-brick-under-the-beds:   # 2026-11-30
+    title: Brick under the beds
+    summary: When her company took over the gardens there was no map and no record of the old pipes, and the grass had yellowed. They drew their own map and laid sprinklers one part at a time. Some new plants wilted; half a metre down they found brick, which is why the shrubs had never done well and the soil stayed dry.
+    summary_zh: 佢間公司啱啱接手個花園嗰陣，冇地圖，冇人知啲舊水喉喺邊，啲草黃晒。佢哋自己畫地圖，一區一區咁裝返灑水。有啲新種嘅植物枯咗；掘落去半米左右，掘到一層磚：難怪以前啲灌木生得唔好，泥又咁乾。
+    sl: [SL-LHTWC-082]
+    src_note: "From the gardens' operator's own public post (PiLab Ltd, 2022), paraphrased; its pictures and words are not shown."
+    note_by: claude
+    zh_by: claude
+  nb-birds-nest-fern:
+    title: A fern that feeds itself
+    summary: The bird's-nest fern is protected, but common in Hong Kong. Each one catches its own fallen leaves and feeds on them. Small insects live in it, and seedlings sprout there.
+    summary_zh: 雀巢蕨係受保護嘅，不過喺香港都幾常見。佢自己兜住啲落葉嚟做肥料；入面有細昆蟲住，啲種子都容易喺度出芽。
+    sl: [SL-ECO-021]
+    src_note: "Told to the author by the ecologist on 1 Aug 2026 and paraphrased; her own words are not shown."
+    note_by: claude

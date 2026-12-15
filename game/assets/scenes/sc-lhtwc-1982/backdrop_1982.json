@@ -1,0 +1,52 @@
+{
+ "image": "backdrop_1982.webp",
+ "tiles": 8,
+ "tile_px": [
+  1024,
+  624
+ ],
+ "size_px": [
+  8192,
+  624
+ ],
+ "half_angle_deg": 22.5,
+ "tan_lo": -0.14054083470239143,
+ "tan_hi": 0.36397023426620234,
+ "el_deg": [
+  -8.0,
+  20.0
+ ],
+ "azimuth0_deg": 0.0,
+ "order": "tile i faces compass azimuth i x 360/tiles; u increases clockwise (camera right)",
+ "eye_three": [
+  250.0,
+  16.88384437561035,
+  1075.0
+ ],
+ "eye_E_N_mPD": [
+  828250.0,
+  840355.0,
+  16.88384437561035
+ ],
+ "clip_m": 99.62674713134766,
+ "encode": 0.42,
+ "alpha": "straight; 0 where the sky shows",
+ "alpha_ok": true,
+ "samples": 128,
+ "seconds": 162,
+ "sun": {
+  "azimuth_deg": 135.05190867760996,
+  "elevation_deg": 27.99796429331152,
+  "strength": 3.2,
+  "rgb": [
+   1.0,
+   0.9,
+   0.76
+  ]
+ },
+ "tier": "analogue: a rendering of the 1982 analogue site beyond the export radius (botaniq stand-in trees, the analogue horizon), under the scene's analogue sky and its sourced sun direction",
+ "credit": "Terrain photo: Lands Department / CSDI (1982 orthophoto DOP1000-1982)",
+ "source_blend": "…/blender/sc-lhtwc-1982-lit.blend",
+ "blender": "5.2.2 LTS",
+ "when": "2026-11-19 03:34"
+}

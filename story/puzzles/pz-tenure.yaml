@@ -1,0 +1,268 @@
+# pz-tenure: "Whose land?" 邊個嘅地？ A small matching page in the notebook (game/src/puzzle.js, puzzle.css).
+# After the author's presentation, 2026-11-27: "can a small puzzle be included for interactivity?" and, of the ending,
+# "what i wanted to show to the reviewers for information. like the tenure and indigenous non indigenous villages and
+# the people there". The player pastes four papers beside the four who hold them. It is the player's guess; the ending
+# gives the account.
+#
+# EPOCH: present. It names 1905, 1961, 1982 and 2024 together, so it is never offered in the December 1982 scenes
+# (CLAUDE.md s. 3): the tab is only made on a page whose era is the present.
+#
+# EVIDENCE (CLAUDE.md s. 3; claim check: the puzzle agent's report of 2026-11-27):
+# - A PAPER (holdings:) is a KIND of holding, from the record; each of its sentences cites SL-ids.
+# - A HOLDER (people:) is who the player met or heard of. The farmer, the sauce worker and the resident are dramatised
+#   composites (their dialogue files), so each match says what people LIKE them held, and its lens note says so. The Hau
+#   clan is not a character; the game names it only from the sources.
+# - A CLUE is a line the player has already heard, quoted from the dialogue files by its id (never new wording), shown
+#   only once its flag is set: the page fills in as the player meets people. A clue marked "part: true" is the first
+#   sentence or clause of that line.
+# - The match hau -> lot is tier INFERRED: no row shows the Hau lots' own lines in the Block Crown Lease; it joins
+#   SL-EST-008 (the land was theirs for centuries) with SL-TEN-002 (claimed land was written into the lease).
+# - Left out on purpose: the fish pond worker (no row on how the ponds were held); a "Crown Land Licence" paper as a
+#   match (Hase's 1978 list has most rated concerns on licences, SL-TEN-020, so a sauce yard could fit two papers: it is
+#   a footnote instead); what the clearance paid in figures (the resident's own lines and the ending have them).
+# - The yard's OUTCOME is tier INFERRED too (claim check 2026-11-28, row 14): that the traced Shek Tsai Leng yards stand on
+#   the land the four firms bought in 1961, and that the yards own it, is a join no row makes (SL-SOY-052: the firms are
+#   candidates for the traced yards, not identifications).
+# - The 1982 holders' `where` gives the building its December 1982 Chinese name, the lintel's own 何東麥夫人醫局
+#   (SL-LHTWC-032), not the later 何東夫人醫局.
+# Every word here is Claude's (note_by: claude, zh_by: claude) and unchecked by the author, except the quoted clues.
+# Wording corrected 2026-11-28 after the claim check work/guide_pass/claim_check_2026-11-28.md (rows 4, 14, 21, 23; its
+# section 4), still Claude's and still unchecked by the author.
+
+puzzle:
+  id: pz-tenure
+  epoch: present
+  flag: game.puzzle_tenure_done            # set when all four are pasted (the ending and the missions read it)
+  offered_flag: game.puzzle_tenure_offered # the one toast that says the page is there
+  # offered (one toast) once the player has met the present's side of the question, at Shek Tsai Leng
+  offer_when: { any: [game.stl_task_talk, game.stl_task_trace, ch-stl-neighbours.heard_clans, game.stl_emptied_seen] }
+  hint_after: 2                            # misses before the pencil hint shows
+  verification: unchecked
+  note_by: claude
+  zh_by: claude
+  tab: Whose land?
+  title: { en: "Whose land?", zh: 邊個嘅地？ }
+  intro:
+    en: "Four papers, four holders. Paste each paper beside the one who holds it."
+    zh: 四張紙，各有其主。逐張貼返喺主人隔籬。
+  text:                                    # the page's own small words (no facts)
+    people: { en: Holders, zh: 主人 }
+    papers: { en: Papers, zh: 紙 }
+    empty_slot: { en: "Which paper?", zh: 邊張紙？ }
+    not_met: { en: Not met yet, zh: 未見過 }
+    heard: { en: You heard, zh: 你聽過 }
+    wrong: { en: "Not this one.", zh: 唔係呢張。 }
+    hint: { en: Hint, zh: 提示 }
+    keys: { en: "Up and down choose a holder, left and right a paper. Enter pastes it.", zh: 上下揀人，左右揀紙，Enter 貼。 }
+    mouse: { en: "Or use the mouse.", zh: 用滑鼠都得。 }
+    done: { en: All four pasted in., zh: 四張都貼好。 }
+    outcome: { en: When the new town came, zh: 新市鎮嚟到嘅時候 }
+    kept: { en: "Kept in your notebook.", zh: 已經記低喺筆記簿。 }
+    lens_on: { en: "Evidence lens on: every source, its date, its tier and its check.", zh: 證據鏡開咗：每句嘅出處、年份、類別同核對。 }
+
+people:
+  - id: hau
+    name: { en: The Hau clan of Ho Sheung Heung, zh: 河上鄉侯氏 }
+    where: { en: "A village nearby. You have only heard of it.", zh: 附近嘅一條村，你只係聽人講過。 }   # (2026-11-28: was 附近嘅原居民村, which gave away the answer's key word; now as the English)
+    tier: sourced            # a clan and a village the sources name (not a character)
+    sl: [SL-EST-001, SL-TEN-044]
+    clues:                   # the first whose flag is set
+      - { if: ch-entrance-villager.heard_owns, line: dlg-lhtwc-1982-094, part: true, from: { en: "the old villager, 1982", zh: 老村民，一九八二年 },
+          en: "The Hau of Ho Sheung Heung keep their old land…", zh: 河上鄉嘅侯家守住佢哋啲祖地⋯⋯ }
+      - { if: ch-farmer.heard_rent, line: dlg-lhtwc-1982-028, part: true, from: { en: "the farmer, 1982", zh: 農夫，一九八二年 },
+          en: "Most of the good flat land has belonged to the Hau families for hundreds of years.", zh: 好嘅平地大部分幾百年嚟都係侯家嘅。 }
+      - { if: ch-stl-neighbours.heard_clans, line: dlg-stl-present-064, from: { en: the neighbour on the stool, zh: 坐櫈仔嘅街坊 },
+          en: "Ho Sheung Heung is \"indigenous\". That's a legal word: families here before the British lease of 1898.",
+          zh: 河上鄉係「原居民」村。呢個係法律名詞：一八九八年英國人租新界之前已經喺度嘅家族。 }
+    holds: lot
+    hint:
+      en: "The clan held land here for centuries before the British lease of 1898. Which paper is the oldest?"
+      zh: 英國人一八九八年租新界之前，侯氏已經喺度有地幾百年。邊張紙最舊？
+      sl: [SL-EST-008, SL-TEN-054]
+    answer:
+      en: "Most of the good land by the Sheung Yue River had belonged to the Hau, or else to the Man clan, for centuries; land of that kind was entered in 1905: every plot claimed at the British survey got one line in the Block Crown Lease."
+      zh: 雙魚河邊嘅好地，幾百年嚟大部分係侯氏嘅，唔係就係文氏嘅；呢類地喺一九〇五年入冊：英國人量地嗰陣有人認領嘅地，每幅都喺集體官契度有一行。
+      sl: [SL-EST-008, SL-TEN-002]
+      tier: inferred
+      lens_note: "Two rows joined: none shows the Hau lots' own lines in the lease. The Hau villages still manage ancestral property together and take rent from it (SL-TEN-012)."
+    outcome:
+      en: "Ho Sheung Heung is not cleared: no recognised village is, for this new town."
+      zh: 河上鄉唔使清拆：呢個新市鎮唔會清拆任何認可鄉村。
+      sl: [SL-STL-084, SL-TEN-044]
+      tier: sourced
+
+  - id: farmer
+    name: { en: The farmer on the bench, zh: 坐長櫈嘅耕田阿嬸 }
+    where: { en: "Lady Ho Tung Welfare Centre, December 1982", zh: 何東麥夫人醫局，一九八二年十二月 }
+    met: ch-farmer.met_before
+    tier: dramatised         # a composite (story/dialogue/ch-farmer.yaml)
+    sl: []
+    clues:
+      - { if: ch-farmer.heard_rent, line: dlg-lhtwc-1982-029, part: true, from: { en: "the farmer, of the Hau", zh: 農夫講侯家 },
+          en: "Families like mine came in the 1960s and rented from them.", zh: 我哋呢啲人家係一九六零年代先嚟，同佢哋租地。 }
+    holds: rent
+    hint:
+      en: "Farmers who came after the war seldom owned the fields they worked."
+      zh: 戰後先嚟嘅農夫，好少有自己嘅田。
+      sl: [SL-TEN-051]
+    answer:
+      en: "After the war the old families owned practically everything, so farmers who came later had to rent fields or open up Crown land; at Yin Kong, many who came in the 1960s and 70s rented from the Hau."
+      zh: 戰後，本地嘅舊家族差唔多乜嘢地都揸晒，後嚟嘅農夫唯有租田，或者開墾官地；喺燕崗，好多一九六、七十年代嚟嘅人都係同侯氏租田。
+      sl: [SL-TEN-051, SL-FARM-040, SL-TEN-013]
+      tier: sourced
+      lens_note: "The farmer is a composite. No rent or tenancy record survives for Kwu Tung itself in 1982 (SL-FARM-050): the rows are the New Territories' and Yin Kong's."
+    outcome:
+      en: "A tenant owns no land to be compensated for. People without land get ex-gratia allowances only."
+      zh: 租田嘅冇地可以賠。冇地嘅人，只得特惠津貼。
+      sl: [SL-TEN-066, SL-TEN-058]
+      tier: sourced
+
+  - id: yard
+    name: { en: The soy sauce worker's yard, zh: 醬園工人返工嗰間醬園 }
+    where: { en: "Lady Ho Tung Welfare Centre, December 1982", zh: 何東麥夫人醫局，一九八二年十二月 }
+    met: ch-soy-worker.met_before
+    tier: dramatised         # a composite yard (story/dialogue/ch-soy-worker.yaml): which yard is hers is not known
+    sl: []
+    clues:
+      - { if: ch-soy-worker.heard_why, line: dlg-lhtwc-1982-064, from: { en: "the soy sauce worker, 1982", zh: 醬園工人，一九八二年 },
+          en: "My yard came out here with three others in 1961. They bought farmland at Yin Liu together and carved it up.",
+          zh: 我哋醬園一九六一年同另外三間一齊搬嚟，夾錢喺煙寮買咗幅農地，再分嚟用。 }
+    holds: bought
+    hint:
+      en: "Land in town had grown too dear for the sauce makers. Out here they could pay for the space they needed."
+      zh: 市區啲地貴到醬園頂唔順。嚟到呢度，佢哋先畀得起錢要咁大幅地。
+      sl: [SL-SOY-002, SL-SOY-018]
+    answer:
+      en: "In 1961 four sauce makers pooled their money, bought farmland at Yin Liu in Kwu Tung and divided it between them."
+      zh: 一九六一年，四間醬園夾錢喺古洞煙寮買咗幅農地，再分嚟用。
+      sl: [SL-SOY-018, SL-SOY-039]
+      tier: sourced
+      lens_note: "The yard is a composite: which of the yards is hers is not known. Hase's list from the 1978 Rate Book has most rated concerns here on Crown Land Licences or short-term tenancies (SL-TEN-020); a yard may have held more than one kind."
+    outcome:
+      en: "Most of the land under the Shek Tsai Leng yards was resumed by law in 2024. The law compensates the owner of resumed land."
+      zh: 石仔嶺啲醬園腳下嘅地，大部分喺二〇二四年依法收回。被收地嘅業主，法例規定有賠償。
+      sl: [SL-STL-034, SL-SOY-055, SL-TEN-058, SL-TEN-066]
+      tier: inferred           # (2026-11-28, claim check row 14: each half is traced, the join is not; was sourced)
+      lens_note: "Two facts joined. Which firm's yard is which is not established: the four firms that bought farmland in 1961 are candidates for the yards traced at Shek Tsai Leng, not identifications (SL-SOY-052), and no row says who owned the ground under those yards or what was paid for it. That the owner of resumed land is compensated is the general rule (SL-TEN-066, SL-TEN-058)."
+
+  - id: resident
+    name: { en: The old resident of Shek Tsai Leng, zh: 石仔嶺老街坊 }
+    where: { en: "At her door in the lane, 2024", zh: 巷入面佢屋門口，二〇二四年 }
+    met: ch-stl-resident.met_before
+    tier: dramatised         # a composite (story/dialogue/ch-stl-resident.yaml)
+    sl: []
+    clues:
+      - { if: ch-stl-resident.heard_stay, line: dlg-stl-present-036, from: { en: the old resident, zh: 老街坊 },
+          en: "That number means they tolerate us. Tolerated is a concession, not a right.", zh: 有個號碼，即係容忍我哋喺度住。容忍係人情，唔係權利。 }
+      - { if: sc-stl-present-lit.read_hs_003, line: dlg-stl-present-103, from: { en: the wall at the lane head, zh: 巷頭幅牆 },
+          en: "Numbers painted on the wall: the hut's squatter-control number, its type and its size.", zh: 牆上油住嘅字：呢間寮屋嘅寮屋管制編號、類別同大細。 }
+    holds: number
+    hint:
+      en: "Her house has a number on its wall. Who gave it one, and what for?"
+      zh: 佢間屋牆上有個號碼。邊個編嘅？編嚟做乜？
+      sl: []
+    answer:
+      en: "In 1982 the Housing Department surveyed the squatter structures and gave each a number; one kept as recorded is tolerated, which is a concession, not a right to the land."
+      zh: 一九八二年房屋署登記寮屋，逐間編號；保持原狀嘅就獲容忍，但呢個係人情，唔係土地嘅權利。
+      sl: [SL-TEN-025, SL-TEN-030, SL-STL-028, SL-TEN-027, SL-TEN-067]
+      tier: sourced
+      lens_note: "The resident is a composite; her house and the number on its wall are the scene's props (dramatised)."
+    outcome:
+      en: "Shek Tsai Leng is being cleared. A household in a surveyed house can get an ex-gratia allowance and, if eligible, rehousing; without a means test only after seven years there. A concession, not a right."   # (2026-11-28, the coordinator: SL-STL-043's seven years is for rehousing WITHOUT a means test; was "after seven years there, a rehousing flat". Claim check row 4, the same day: "is being cleared", the words of the scene's own read dlg-stl-present-100; was "is cleared", which no row says)
+      zh: 石仔嶺要清拆。住喺登記寮屋嘅住戶可以有特惠津貼，合資格嘅仲可以上樓；住夠七年先至免入息審查。係人情，唔係權利。
+      sl: [SL-TEN-057, SL-TEN-058, SL-STL-043, SL-TEN-068]
+      tier: sourced
+
+holdings:                    # the papers, in the order they lie in the tray (not the holders' order)
+  - id: number
+    look: stencil
+    year: "1982"
+    title: { en: A squatter survey number, zh: 寮屋編號 }
+    says:
+      en: "Given to a house in the survey of 1982, with its place, size, materials and use written down. It records the house, not a right to the land."
+      zh: 一九八二年寮屋調查編畀一間屋嘅號碼，連位置、大細、物料同用途都記低。記嘅係間屋，唔係土地嘅權利。
+    sl: [SL-TEN-025, SL-TEN-027, SL-TEN-067]
+    tier: sourced
+  - id: lot
+    look: ledger
+    year: "1905"
+    title: { en: A line in the Block Crown Lease, zh: 集體官契上嘅一行 }
+    says:
+      en: "Land someone claimed at the British survey. It went into the lease under the claimant's name; what nobody claimed became the Crown's."
+      zh: 英國人量地嗰陣有人認領嘅地，用認領人個名寫入官契；冇人認領嘅，就歸官。
+    sl: [SL-TEN-002, SL-TEN-003, SL-TEN-010]
+    tier: sourced
+  - id: rent
+    look: receipt
+    year: "1960s"
+    title: { en: A rented field, zh: 租返嚟嘅田 }
+    says:
+      en: "The field is the landlord's. The farmer pays to work it and owns none of it."
+      zh: 塊田係地主嘅。耕田嘅交租先有得耕，一寸都唔係自己。
+    sl: [SL-TEN-051, SL-FARM-040]
+    tier: sourced
+  - id: bought
+    look: deed
+    year: "1961"
+    title: { en: "Farmland, bought and paid for", zh: 真金白銀買返嚟嘅農地 }
+    says:
+      en: "Bought with pooled money and shared out among the buyers. Theirs to use, and to sell."
+      zh: 夾錢買返嚟，再由買家分。係自己嘅，可以用，亦可以賣。
+    sl: [SL-SOY-018, SL-SOY-039, SL-SOY-040]
+    tier: sourced
+
+# a pencil footnote under the solved page: the kind of holding the page leaves out
+footnote:
+  en: "Not on this page: government licences. Most of the concerns in the 1978 Rate Book here ran on a Crown Land Licence or a short-term tenancy, the two vegetable co-operatives among them."
+  zh: 呢版冇講：政府牌照。一九七八年差餉冊入面呢度嘅商戶，大部分用官地牌照或者短期租約經營，兩間蔬菜合作社都係。
+  sl: [SL-TEN-020, SL-TEN-021]
+  tier: sourced
+
+# the notebook page given when all four are pasted (store.addPage, as the scenes' notebook: pages)
+notebook:
+  id: nb-whose-land
+  title: Whose land?
+  summary: "Four ways of holding land, met on the way: old clan land of the kind entered in the Block Crown Lease of 1905; farmland the sauce makers bought in 1961; a rented field; a house numbered in the 1982 squatter survey and tolerated, not by right. For the new town, no recognised village is cleared; the law compensates owners of resumed land; people without land get ex-gratia allowances: a concession, not a right."
+  summary_zh: 一路上見過四種揸地嘅方法：一九〇五年寫入集體官契嗰類宗族祖地；醬園一九六一年買返嚟嘅農地；租返嚟嘅田；一九八二年寮屋調查編咗號、獲容忍但唔係權利嘅屋。為咗起新市鎮，認可鄉村唔使拆；被收地嘅業主，法例規定有賠償；冇地嘅人就得特惠津貼：係人情，唔係權利。
+  sl: [SL-EST-008, SL-TEN-002, SL-SOY-018, SL-TEN-051, SL-FARM-040, SL-TEN-025, SL-STL-028, SL-TEN-067, SL-STL-084, SL-TEN-058, SL-TEN-066, SL-TEN-068]
+  tier: inferred             # (2026-11-28, claim check s. 4: the page was headed "Sourced" while its Hau part is inferred; the page takes the weakest tier in it)
+  src_note: "The matching page's summary. The farmer, the sauce worker and the resident are dramatised composites, and that the Hau land stands in the 1905 lease is inferred from two rows. Wording: Claude's."
+  note_by: claude
+  zh_by: claude
+
+# what the evidence lens shows for each row cited above: its source and place, and the date it refers to, copied from
+# sources/rows/*.tsv (source, locator, refers_to, confidence) on 2026-11-27. The rows govern: if a row changes, change it here
+cites:
+  SL-EST-001: { src: "AAB, Historic Building Appraisal no. 945, pdf p. 1", date: "Song to Ming", confidence: high }
+  SL-EST-008: { src: "Hase 2024, Villages and Market Towns, ch. 6, p. 629", date: "before the 19th c.", confidence: high }
+  SL-FARM-040: { src: "Yam & Chan 2024, The Swallow Comes Home, pp. 5-6", date: "1960s-1970s", confidence: medium }
+  SL-FARM-050: { src: "Search of the reference folders: nothing found", date: "1970s-1982", confidence: low }
+  SL-SOY-002: { src: "Hase 2024, Villages and Market Towns, ch. 6, p. 641", date: "c. 1957", confidence: high }
+  SL-SOY-018: { src: "ETNET 2025, 150年歷史調源醬油糖薑食品廠, para 3", date: "1961", confidence: medium }
+  SL-SOY-039: { src: "ETNET 2023, 古洞四大醬園同行不是敵國, para 4", date: "1961", confidence: medium }
+  SL-SOY-040: { src: "ETNET 2023, 古洞四大醬園同行不是敵國, para 4", date: "1960s-1970s", confidence: medium }
+  SL-SOY-052: { src: "Project register 2026 (the yard labels), SOURCES.md s. 5ap", date: "1982", confidence: low }
+  SL-SOY-055: { src: "Project register 2026 (HK01), SOURCES.md s. 5aa", date: "2024-2025", confidence: medium }
+  SL-STL-028: { src: "LegCo Panel on Development 2018, CB(1)951/17-18(01), p. 2 n. 2", date: "1982 onward", confidence: high }
+  SL-STL-031: { src: "The Collective, 23 Nov 2024, photo caption", date: "1960s-2024", confidence: medium }
+  SL-STL-034: { src: "Project measurement 2026, the Shek Tsai Leng sauce-yard trace", date: "1963-2025", confidence: medium }
+  SL-STL-043: { src: "LegCo Panel on Development 2018, CB(1)951/17-18(01), p. 3", date: "2018 policy", confidence: high }
+  SL-STL-084: { src: "Development Bureau, LCQ1 reply, 10 Jan 2018, part (1)", date: "2018 (plan)", confidence: high }
+  SL-TEN-002: { src: "Hase 2013, Custom, Land and Livelihood, p. 89", date: "1905", confidence: medium }
+  SL-TEN-003: { src: "Chun 2000, Unstructuring Chinese Society, p. 60", date: "1900-1905", confidence: medium }
+  SL-TEN-010: { src: "Hase 2013, Custom, Land and Livelihood, p. 336", date: "1919", confidence: high }
+  SL-TEN-012: { src: "Yam & Chan 2024, The Swallow Comes Home, pdf p. 18", date: "Qing to the present", confidence: medium }
+  SL-TEN-013: { src: "Yam & Chan 2024, The Swallow Comes Home, pdf p. 7", date: "1960s-1970s", confidence: low }
+  SL-TEN-020: { src: "Hase 2024, Villages and Market Towns, ch. 6, p. 647", date: "1978", confidence: high }
+  SL-TEN-021: { src: "Hase 2024, Villages and Market Towns, ch. 6, p. 647", date: "1978", confidence: high }
+  SL-TEN-025: { src: "Audit Commission 2017, Report 68 ch. 3, p. 2", date: "June 1982", confidence: medium }
+  SL-TEN-027: { src: "Audit Commission 2017, Report 68 ch. 3, p. 4", date: "1982 onward", confidence: medium }
+  SL-TEN-030: { src: "Project register 2026, SOURCES.md s. 5i", date: "1982", confidence: medium }
+  SL-TEN-044: { src: "Project register 2026 (the Cap. 576 village list), SOURCES.md s. 5o", date: "list of 2010", confidence: high }
+  SL-TEN-051: { src: "Hayes 2006, The Great Difference, p. 72", date: "late 1940s", confidence: medium }
+  SL-TEN-054: { src: "Hayes 2006, The Great Difference, Introduction n. 1", date: "9 June 1898", confidence: high }
+  SL-TEN-057: { src: "Lands Department resumption plans, gazetted 2019 and 2024", date: "2019-2024", confidence: high }
+  SL-TEN-058: { src: "LegCo Panel on Development 2018, CB(1)951/17-18(01), p. 1", date: "2018 policy", confidence: high }
+  SL-TEN-066: { src: "Castro Campos, Liao & Yiu 2019, Urban Affairs Review 55(6), p. 1653", date: "2010s", confidence: medium }
+  SL-TEN-067: { src: "Smart et al. 2023, Hong Kong Public and Squatter Housing, p. 63", date: "to 1984", confidence: medium }
+  SL-TEN-068: { src: "Smart et al. 2023, Hong Kong Public and Squatter Housing, p. 229", date: "Hong Kong, general", confidence: medium }

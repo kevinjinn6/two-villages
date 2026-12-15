@@ -1,0 +1,491 @@
+# THE MISSIONS: what there is to do in the game, place by place (guide pass, 2026-11-27).
+# The author, after the presentation of 2026-11-27: "it was difficult to find out what to do. the notebook should be more
+# helpful for what to do ... a mission list to show what missions or things can be done? for people as a how to do to and
+# see everything in the game?"
+#
+# One file for the whole game, loaded by every scene page (game/src/missions.js). It feeds
+#   - the line "Next: ..." on screen while playing (always on; T hides it),
+#   - the notebook's first page, "To do" (the current step, this place's checklist, the other places with counts),
+#   - the tick, the jingle and the toast "n of N" when a step is done,
+#   - the key map's goal: a scene file's goals: entry names its mission (mission: <id>) and gives only the PLACE (at, via);
+#     its words (label, where) and its done rule come from here. One wording, in one file.
+#
+# EVERY LINE HERE IS A GAME AID, NOT EVIDENCE: Claude's wording (note_by: claude), the Cantonese Claude's draft
+# (zh_by: claude), for the author to accept or change. No line states a fact about the place (a fact needs an SL-id from
+# sources/source_log.md); the 1982 lines name nothing later than December 1982.
+#
+# A place:    id, title { en, zh }, when { en, zh }, epoch, scenes: [scene ids it plays on; the first owns short flag names]
+#   way_on:   the steps the way on needs, in order
+#   also:     optional discoveries; they never stand in the way
+# A mission:  id (ms-<place>-<name>, stable, never re-used)
+#   done:       a flag condition, as a door's opens_if (game/src/flags.js). Only flags the game really sets: the page's
+#               script check reports one that nothing sets
+#   collect:    { of: [flags], need: n }: counted on the list ("3 of 8"); done when need (default: all) are set, unless
+#               done: is given too (then collect only counts)
+#   en, zh:     what to do, plainly;   done_en: how the toast says it once done (default: en)
+#   how:        { en, zh }: how to do it, for someone who has never played a game
+#   label, where: the key map's words for the goal ("Where next: <label>", <where>)
+#   mark:       { en, zh } (or one string, the English): the words of en / zh that take the goal's colour when the step is said
+#               large (game/src/guidecue.js, the cues experiment of 2026-11-28); without it the label where en holds it. A plain
+#               field, not markup: the words must stand in the line as written here
+#   stages:     [{ if, en?, zh?, how?, mark? }]: the first whose if holds replaces en / zh / how / mark (a task in two legs)
+#   passed_if:  way_on only: once this holds the step is no longer asked for (the player went on without it)
+#   needs:      the mission cannot be done until this holds (it waits; on the list it shows its hint, or greyed)
+#   closed_if:  the mission can no longer be done once this holds (shown as missed)
+#   hint, known_if: also only: until known_if holds (or, with no known_if, until done) the list shows the hint, not the
+#               task: a hint, not a spoiler
+#   awaits:     its flag is set by a part of the game still being built (named); the script check says so, as a warning
+#   set_by:     its flag is set by a game module, not by a scene or dialogue file (named): the script check takes it on trust
+#   jingle: false: no jingle from the list when it is done (the scene plays its own)
+#   jingle: tick:  the pencil's tick only (sound.js step_tick), not the jingle: at Shek Tsai Leng every step that is not one of
+#               the three tasks (the author, 2026-11-28: "yes pencil sound only makes sense"; the full cue there is 3 s of bells)
+
+note_by: claude
+zh_by: claude
+
+guide:
+  zh: false              # the hints on screen (the line "Next: ..." and the large line) in English only (the author, 2026-11-28:
+                         # "remove the chinese text, only english"; said of the large line: applying it to the small line too is
+                         # Claude's reading). The notebook's "To do" page keeps both languages. true brings the Cantonese back
+  key: t                 # hides / shows the line "Next: ..." and the key map's goal (default on; remembered in the tab)
+  how_s: 14              # how long the smaller "how" line stays under a new step before it folds away
+  text:
+    next: { en: "Next", zh: 下一步 }
+    todo: { en: "To do", zh: 要做嘅嘢 }
+    here: { en: "Here", zh: 呢度 }
+    way_on: { en: "The way on", zh: 主線 }
+    also: { en: "Also here", zh: 仲可以做 }
+    elsewhere: { en: "Other places", zh: 其他地方 }
+    nothing_next: { en: "Nothing more is needed here. Look around as long as you like.", zh: 呢度冇嘢一定要做喇，隨便周圍睇吓。 }
+    not_here_yet: { en: "not reached yet", zh: 未去到 }
+    closed: { en: "too late now", zh: 遲咗喇 }
+    off: { en: "Hints off. Press T to bring them back.", zh: "提示已關。撳 T 可以再開。" }
+    on: { en: "Hints on.", zh: 提示已開。 }
+    hide_tip: { en: "T hides this", zh: "撳 T 收起" }
+    # the cues experiment (2026-11-28, note_by: claude): the turn box's words (?cue=d), the walking kind of a driving game's "Turn right"
+    cue_left: { en: Turn left, zh: 轉左 }
+    cue_right: { en: Turn right, zh: 轉右 }
+    cue_ahead: { en: Straight on, zh: 直行 }
+    cue_back: { en: Turn around, zh: 轉身 }
+    cue_here: { en: Just here, zh: 就喺呢度 }
+    end_found: { en: "What you found", zh: 你搵到嘅嘢 }                 # the end card's count (missions.summaryHTML)
+    end_more: { en: "There is more to find. In a new game, the notebook's first page (N) lists what there is to do in each place.",
+                zh: 仲有嘢未搵到。開新遊戲，筆記簿第一頁（N）會列出每個地方有乜嘢做。 }   # (zh_by: claude, added 2026-11-28; the end card prints the English only)
+  start:                 # the start card's three first actions, under "Click to begin" ([W] is drawn as a key)
+    - { do: Walk, with: "[W] [A] [S] [D] or the arrow keys" }
+    - { do: Look around, with: "hold the mouse button and drag" }
+    - { do: "Talk, read", with: "walk up close, then press [E]" }
+
+places:
+
+  # ------------------------------------------------------------------ December 1982 -------------------------------------
+  - id: lhtwc-1982
+    title: { en: Lady Ho Tung Welfare Centre, zh: 何東麥夫人醫局 }
+    when: { en: December 1982, zh: 一九八二年十二月 }
+    epoch: 1982-12
+    scenes: [sc-lhtwc-1982-play, sc-lhtwc-1982]
+    way_on:
+      - id: ms-1982-old-woman
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: game.met_old_woman
+        passed_if: ch-nurse.met_before          # the player went straight in: she is not asked for again
+        en: Talk to the old woman on the lawn
+        zh: 同草地上嘅阿婆傾偈
+        mark: { zh: 阿婆 }
+        done_en: Met the old woman
+        how: { en: "Walk up to her with W or the arrow keys. When \"Talk\" shows, press E.", zh: "用 W 或者方向鍵行埋去，見到「Talk」就撳 E。" }
+        label: the old woman
+        where: "on the lawn, just ahead of you"
+      - id: ms-1982-nurse
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: ch-nurse.met_before
+        passed_if: ch-entrance-villager.met_before
+        en: Go inside and talk to the nurse      # the author's wording (2026-11-28, "Text decisions"); was Claude's "Go inside and talk to the nurse at her table"
+        zh: 入醫局，同姑娘傾偈                     # (zh_by: claude, to match)
+        mark: { zh: 姑娘 }
+        done_en: Saw the nurse
+        how: { en: "The front door is under the name board. Walk in, go up to the nurse and press E.", zh: "正門喺名牌下面。行入去，行埋姑娘度，撳 E。" }
+        label: the nurse
+        where: "inside, by the front door"
+      - id: ms-1982-patients
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: { at_least: 2, of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before] }
+        collect: { of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before], need: 2 }
+        en: Talk with two of the people waiting
+        zh: 同兩個等緊嘅街坊傾偈
+        mark: { en: the people waiting, zh: 等緊嘅街坊 }
+        done_en: Talked with the people waiting
+        how: { en: "Two sit on the bench in the hall, one waits in the side room. Walk up, press E, ask what you like, then say goodbye.", zh: "大堂長櫈坐住兩個，側邊間房仲有一個。行埋去撳 E，想問乜就問，最後講拜拜。" }
+        label: the patients
+        where: "the farmer and the fish pond worker on the bench, the soy sauce worker in the side room"
+      - id: ms-1982-villager
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: ch-entrance-villager.met_before
+        en: Talk to the old villager by the front door
+        zh: 同正門口嗰位老村民傾偈
+        mark: { zh: 老村民 }
+        done_en: Heard the old villager out
+        how: { en: "He is by the front door. Ask him something, then say goodbye: he shows you the way on.", zh: "佢喺正門口。問佢啲嘢，然後講拜拜：佢會指條路畀你。" }
+        label: the old villager
+        where: by the front door
+      - id: ms-1982-east-door
+        done: game.present
+        en: Leave by the east door
+        zh: 由東面嗰道門出去
+        mark: { zh: 東面嗰道門 }
+        done_en: Went out by the east door
+        how: { en: "Out the back of the hall, at the end of the corridor. Walk up to the door and press E.", zh: "由大堂後面出去，行到走廊盡頭。行埋道門度，撳 E。" }
+        label: the east door
+        where: "out the back, at the end of the corridor"
+    also:
+      - id: ms-1982-tree
+        done: game.planted_tree
+        known_if: game.has_sapling
+        jingle: false                           # the planting plays the jingle itself
+        hint: { en: "The old woman has something to give. She gives it to people who wander, or who look closely at the grounds.", zh: 阿婆有樣嘢想畀人。鍾意周圍行、留心睇吓地下嘅人先攞到。 }
+        en: Plant the old woman's young tree
+        zh: 幫阿婆種好棵樹仔
+        done_en: Planted the young tree
+        how: { en: "It goes in the bare earth at the end of the walkway, by the paving.", zh: 種喺走廊盡頭石板地側邊嗰笪泥地。 }
+        stages:
+          - { if: [game.has_sapling, not game.has_stake], how: { en: "It needs a stake first. Ask the farmer on the bench inside.", zh: 要搵條竹撐住先。入去問長櫈上嗰位耕田阿嬸。 } }
+          - { if: [game.has_stake, not game.planted_tree], how: { en: "Go to the bare earth at the end of the walkway and press E.", zh: "去走廊盡頭嗰笪泥地，撳 E。" } }
+      - id: ms-1982-crate
+        done: game.returned_crate
+        known_if: game.crate_asked
+        jingle: false                           # the worker's thanks plays it (cue set_flag game.crate_handed)
+        hint: { en: "Someone waiting inside has left something behind.", zh: 入面有個等緊嘅人，漏低咗啲嘢。 }
+        en: Bring the crate of empties to the soy sauce worker
+        zh: 幫醬園工人搬返箱吉樽
+        done_en: Brought the crate in
+        how: { en: "It was left out by the garage. Find it, press E, then carry it to the side room.", zh: "個箱留咗喺車房嗰邊。搵到就撳 E，再搬入側邊間房。" }
+        stages:
+          - { if: [game.has_crate, not game.returned_crate], how: { en: "Carry it to the soy sauce worker in the side room and press E.", zh: "搬去側邊間房畀醬園工人，撳 E。" } }
+      - id: ms-1982-all-patients
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before]
+        en: Talk with all three people waiting
+        zh: 三個等緊嘅街坊都傾過
+        done_en: Talked with all three
+        how: { en: "Two are enough for the way on. The third has other things to tell.", zh: 主線傾兩個就夠，第三個有第啲嘢講。 }
+      - id: ms-1982-bench
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: game.heard_bench
+        hint: { en: "Some people talk among themselves. Stand near them and look their way.", zh: 有啲人自己傾緊偈。企近啲，望住佢哋。 }
+        en: Listen to the two on the bench
+        zh: 聽長櫈上兩個人傾偈
+        done_en: Listened to the two on the bench
+      - id: ms-1982-topics
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        collect:
+          of: [ch-farmer.heard_crops, ch-farmer.heard_market, ch-farmer.heard_rent,
+               ch-pond-worker.heard_fish, ch-pond-worker.heard_floods, game.heard_snail,
+               ch-soy-worker.heard_why, ch-soy-worker.heard_make, ch-soy-worker.heard_how,
+               ch-entrance-villager.heard_came, ch-entrance-villager.heard_huts, ch-entrance-villager.heard_leave, ch-entrance-villager.heard_owns]
+        en: Hear everything they have to tell
+        zh: 聽晒佢哋想講嘅嘢
+        done_en: Heard everything they had to tell
+        how: { en: "Each person has several things to ask about. Some open only after another person has told you something.", zh: 每個人都有幾樣嘢可以問。有啲要聽過第個人講先問得。 }
+      - id: ms-1982-reads
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        collect:
+          of: [read_plaque_name_panel, read_plaque_portrait_lady_ho_tung, read_plaque_portrait_sir_robert, read_plaque_sign_registration,
+               read_hs_window_north, read_hs_dispensary_shelf, read_hs_notice_board, read_hs_newspaper]
+        en: Read what is written around the centre
+        zh: 睇吓醫局周圍寫住啲乜
+        done_en: Read everything around the centre
+        how: { en: "Plaques, signs, a notice board, a newspaper. Walk up to one and press E when \"Read\" shows.", zh: "牌匾、指示牌、告示板、報紙。行埋去，見到「Read」就撳 E。" }
+      - id: ms-1982-lens
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        collect: { of: [read_lens_name_panel, read_lens_signs, read_lens_window_north] }
+        en: Look closer with the evidence lens
+        zh: 用證據鏡睇真啲
+        done_en: Looked closer at everything here
+        how: { en: "Press L to switch the lens on. A few things then offer \"Look closer\": what the record says, and what it does not.", zh: "撳 L 開證據鏡。有幾樣嘢會出現「Look closer」：記錄講咗乜，冇講乜。" }
+        how_xr: { en: "In the headset the lens starts on; X switches it off and on. A few things offer \"Look closer\": pull the trigger for what the record says, and what it does not.", zh: "戴住頭盔，證據鏡一開始已經開咗，撳 X 開關。有幾樣嘢會出現「Look closer」：扣扳機，睇記錄講咗乜，冇講乜。" }   # how_xr (r29, 2026-12-08): the headset copy (the lens starts on there; no outlines drawn). Wording and Cantonese: Claude's (note_by: claude, zh_by: claude)
+
+  # ------------------------------------------------------------------ the present: the gardens ---------------------------
+  - id: gardens
+    title: { en: "The welfare centre's gardens", zh: 何東夫人醫局花園 }
+    when: { en: Present, zh: 現在 }
+    epoch: present
+    scenes: [sc-lhtwc-present-lit, sc-lhtwc-1982-play]     # (the second: the 1982 page after its own live jump, the rough preview)
+    way_on:
+      - id: ms-gardens-ecologist
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: ch-ecologist.met_before
+        en: Talk to the ecologist                # the author's wording (2026-11-28: "What about the Present Scene? \"Talk to the Ecologist\" \"Go to your village\""; lower case as the other steps); was "Talk to the ecologist by the rice paddy"
+        zh: 同生態學家傾偈                        # (zh_by: claude, to match)
+        mark: { zh: 生態學家 }
+        done_en: Met the ecologist
+        how: { en: "She stands by the round rice paddy in the garden. Walk up to her and press E.", zh: "佢企喺花園個圓形禾田側邊。行埋去，撳 E。" }
+        label: the ecologist
+        where: by the rice paddy
+      - id: ms-gardens-walk
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: ch-ecologist.walk_end
+        en: Walk through the gardens with the ecologist
+        zh: 跟生態學家行一轉花園
+        mark: { en: the ecologist, zh: 生態學家 }
+        done_en: Walked the gardens with her
+        how: { en: "She leads and waits for you. Keep close to her; at each stop she has something to show. If she stays put, talk to her and say you will walk on.", zh: 佢行先，會等你。跟貼佢，每停一次佢都有嘢畀你睇。佢企住唔郁嘅話，同佢講繼續行。 }
+        label: the ecologist's walk
+        where: "walk on with her through the gardens, to the farm at the back"
+      - id: ms-gardens-goodbye
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        done: ch-ecologist.walk_done
+        en: Say goodbye to the ecologist
+        zh: 同生態學家講再見
+        mark: { en: the ecologist, zh: 生態學家 }
+        done_en: Said goodbye to the ecologist
+        how: { en: "Talk to her and tell her you are heading home. Before that, look around for as long as you like.", zh: 同佢講你要返屋企。講之前，想周圍睇幾耐都得。 }
+        label: say goodbye
+        where: to the ecologist
+      - id: ms-gardens-gate
+        done: game.left_gardens
+        en: Go to your village                   # the author's wording (2026-11-28); was "Leave by the gate". (Her line dlg "I wonder what's happened to your village" has said whose it is)
+        zh: 返你條村                              # (zh_by: claude, to match)
+        mark: { en: your village, zh: 你條村 }
+        done_en: Left by the gate
+        how: { en: "The gate is at the north end of the drive. Walk out through it.", zh: 閘口喺車路北面盡頭，行出去就得。 }
+        label: the gate
+        where: "the way out, at the north end of the drive"
+    also:
+      - id: ms-gardens-eggs
+        done: game.eggs_cleared
+        collect: { of: [game.egg_1, game.egg_2, game.egg_3, game.egg_4, game.egg_5, game.egg_6, game.egg_7, game.egg_8] }
+        known_if: { any: [game.eggs_knocked, ch-ecologist.helping_eggs, ch-ecologist.told_snail] }
+        jingle: false                           # the last egg plays it
+        hint: { en: "Something bright pink in the rice paddy. Go and look.", zh: 禾田入面有啲好鮮嘅粉紅色。行埋去睇吓。 }
+        en: Clear the pink egg clusters off the rice
+        zh: 清走禾稈上面啲粉紅色卵
+        done_en: Cleared every egg cluster
+        how: { en: "Go right up to a pink cluster on a rice stem and press E. Then the next one.", zh: "行到好近禾稈上面嗰嚿粉紅色嘅卵，撳 E。然後下一嚿。" }
+      - id: ms-gardens-starfruit
+        needs: game.planted_tree
+        done: game.gave_starfruit
+        known_if: game.has_starfruit
+        hint: { en: "One tree here depends on what you did in 1982.", zh: 呢度有棵樹，要睇你一九八二年做過乜。 }
+        en: Give the star fruit to the ecologist
+        zh: 將個楊桃畀生態學家
+        done_en: Gave her the star fruit
+        how: { en: "Talk to her while you carry it.", zh: 拎住個楊桃同佢傾偈。 }
+      - id: ms-gardens-met-her
+        needs: game.met_old_woman
+        done: ch-ecologist.told_met_her
+        hint: { en: "The ecologist speaks of her grandmother. You may have something to tell her.", zh: 生態學家提起佢阿嫲。你可能有嘢想同佢講。 }
+        en: Tell the ecologist who you once met
+        zh: 同生態學家講你以前見過邊個
+        done_en: Told her who you once met
+      - id: ms-gardens-topics
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        collect:
+          of: [ch-ecologist.told_snail, ch-ecologist.told_place, ch-ecologist.told_village, ch-ecologist.told_lily, ch-ecologist.told_pictures,
+               ch-ecologist.told_herbs, ch-ecologist.told_birdsnest, ch-ecologist.told_agar, ch-ecologist.told_farm]
+        en: Hear everything the ecologist has to tell
+        zh: 聽晒生態學家想講嘅嘢
+        done_en: Heard everything she had to tell
+        how: { en: "Ask her your questions, walk with her, and look at the plants and boards along the way: some of them she speaks about herself.", zh: 問佢問題、跟佢行，沿路睇吓啲植物同牌：有啲佢會自己開口講。 }
+      - id: ms-gardens-gallery
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        collect:
+          of: [read_plaque_gallery_08, read_plaque_gallery_04, read_plaque_gallery_14, read_plaque_gallery_17, read_plaque_gallery_11,
+               read_plaque_gallery_10, read_plaque_gallery_01]   # the seven pictures; their cards have no click of their own (2026-11-28)
+        en: Look at the old pictures on the verandah
+        zh: 睇吓遊廊啲舊相
+        done_en: Looked at every picture
+        how: { en: "Framed pictures hang along the walls, each with its card. Walk up to each and press E: the card goes into your notebook.", zh: "牆上掛住一幅幅相，每幅都有張說明卡。逐幅行埋去，撳 E：張卡會記入你嘅筆記簿。" }
+      - id: ms-gardens-signs
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        collect:
+          of: [read_hs_paddy_ring, read_hs_rice_sign, read_hs_herb_sign, read_plaque_nature_panel, read_hs_eco_pond, read_hs_fung_shui_wood,
+               read_hs_memorial_garden, read_hs_agar_tree, read_hs_farm, read_hs_fern_bed, read_hs_vat_lids,
+               read_hs_tree_tag_bauhinia, read_hs_tree_tag_frangipani]
+        en: Read the boards and look at the plants
+        zh: 睇吓啲牌同植物
+        done_en: Saw everything growing here
+        how: { en: "Name boards, tree tags, the pond, the beds. Walk up and press E when \"Read\" or \"Look\" shows.", zh: "名牌、樹牌、池塘、花床。行埋去，見到「Read」或者「Look」就撳 E。" }
+      - id: ms-gardens-echoes
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        collect:
+          of: [read_hs_tree_courtyard, read_hs_grandmother_spot, read_plaque_name_panel, read_try_door_east, read_try_door_front,
+               read_look_in_side_room, read_hs_garage_present, read_look_east_wall, read_look_gate_towers]
+        en: Find the places you knew in 1982
+        zh: 搵返一九八二年你到過嘅地方
+        done_en: Found every place you knew
+        how: { en: "The doors, a window, the end of the walkway, the garage, the lawn. Try them, and look.", zh: 幾道門、一隻窗、走廊盡頭、車房、草地。試吓，睇吓。 }
+      - id: ms-gardens-lens
+        jingle: tick                            # a routine talk or look: the pencil only (Quest r3, 2026-11-30, the author: no celebratory phrase for ordinary conversations)
+        collect: { of: [read_lens_grounds, read_lens_name_panel_present, read_lens_plant_building, read_ghost_1982] }
+        en: Look closer with the evidence lens
+        zh: 用證據鏡睇真啲
+        done_en: Looked closer at everything here
+        how: { en: "Press L. With the lens on, the buildings of 1982 show as outlines: walk up to one and press E.", zh: "撳 L。開咗證據鏡，一九八二年嘅建築會見到輪廓：行埋去，撳 E。" }
+        how_xr: { en: "In the headset the lens starts on; X switches it off and on. Walk round the grounds: near where a building of 1982 stood, \"Look closer · 1982\" shows. Pull the trigger.", zh: "戴住頭盔，證據鏡一開始已經開咗，撳 X 開關。喺園入面行吓：行近一九八二年建築企過嘅位置，就會出現「Look closer · 1982」。扣扳機。" }   # how_xr (r29, 2026-12-08): the headset copy (the lens starts on there; no outlines drawn). Wording and Cantonese: Claude's (note_by: claude, zh_by: claude)
+
+  # ------------------------------------------------------------------ the present: Shek Tsai Leng ------------------------
+  - id: stl
+    title: { en: Shek Tsai Leng, zh: 石仔嶺 }
+    when: { en: Present, zh: 現在 }
+    epoch: present
+    scenes: [sc-stl-present-lit]
+    way_on:                                     # the first three in any order (the scene's goals: pick the nearest)
+      - id: ms-stl-resident
+        done: game.stl_task_talk
+        passed_if: game.stl_left
+        en: Talk to the old resident at her door
+        zh: 同門口執緊嘢嘅婆婆傾偈
+        mark: { zh: 婆婆 }
+        done_en: Talked with the old resident
+        how: { en: "She is packing in the lane, her dog beside her. Walk up to her and press E.", zh: "佢喺巷仔執緊嘢，隻狗喺隔籬。行埋去，撳 E。" }
+        label: the old resident
+        where: packing at her door in the lane
+      - id: ms-stl-crate
+        done: game.stl_task_box
+        passed_if: game.stl_left
+        # (cues, 2026-11-28, Claude's proposal: the step in two legs, each said as what to do now. Until she has given the crate the
+        # goal is the resident herself, and "Carry her crate down to the van" over a mark on her read wrongly. Was, for both legs:
+        # en "Carry her crate down to the van", zh 幫婆婆搬個箱落貨車)
+        en: Help the old resident                # the author's wording (2026-11-28); was Claude's "Ask the old resident how you can help"
+        zh: 幫婆婆手                              # (zh_by: claude, to match)
+        mark: { en: the old resident, zh: 婆婆 }
+        done_en: Her crate delivered
+        how: { en: "Ask her how you can help: she gives you a crate.", zh: 問佢有乜幫到手：佢會畀個箱你。 }
+        stages:
+          - { if: [game.has_stl_box, not game.stl_task_box], en: Carry her crate to the van, zh: 幫婆婆搬個箱去貨車, mark: { en: the van, zh: 貨車 },   # en: the author's wording (2026-11-28); zh_by: claude
+              how: { en: "Follow the lane down to the square. At the back of the van, press E to hand it to the mover.", zh: "沿住條巷行落空地。去到貨車尾，撳 E 交畀搬屋師傅。" } }
+        label: her crate
+        where: "carry it down to the van in the square"
+      - id: ms-stl-walls
+        done: game.stl_task_trace
+        passed_if: game.stl_left
+        en: Read the government notice on the wall       # the author's wording (2026-11-28), "walls" made "wall" with their word the same day (one notice, one wall); the painted number still does it too (how:)
+        zh: 睇吓牆上張政府通告                            # (zh_by: claude, to match)
+        mark: { en: the government notice, zh: 政府通告 }
+        done_en: Read what the walls say
+        how: { en: "A notice on the wall by her door, or the number painted at the head of the lane. Walk up to either and press E.", zh: "佢門口牆上有張通告，巷頭牆上油住個號碼。行埋其中一樣，撳 E。" }
+        label: the notice
+        where: "on the wall by her door, or the number painted at the lane head"
+      # the last talk before the emptying (the author, 2026-12-03: "the trigger scene should play after we talk to the vat yard man";
+      # note_by: claude, wording Claude's): once the three tasks are done, the sauce worker at the yard's opening; talking with him
+      # sets game.stl_y1_closed (scene file talk_sets) and the village empties after it
+      - id: ms-stl-yard
+        needs: [game.stl_task_talk, game.stl_task_box, game.stl_task_trace]
+        done: game.stl_y1_closed
+        passed_if: game.stl_left
+        en: Talk to the sauce worker at the yard
+        zh: 去醬園同工人傾偈                        # (zh_by: claude)
+        mark: { en: the sauce worker, zh: 醬園工人 }
+        done_en: Saw the sauce yard close
+        how: { en: "Up the lane, past the junction, at the opening of the sauce yard. Walk up to him and press E.", zh: "沿條巷上去，過咗路口，喺醬園個入口。行埋去，撳 E。" }
+        label: the sauce worker
+        where: "at the sauce yard's opening, up the lane"
+      - id: ms-stl-goodbye
+        jingle: tick
+        needs: game.stl_emptied_seen
+        done: ch-stl-resident.heard_farewell
+        passed_if: game.stl_left
+        en: Talk to the old resident             # the author's wording (2026-11-28); was Claude's "Say goodbye to the old resident"
+        zh: 同婆婆傾偈                            # (zh_by: claude, to match)
+        mark: { en: the old resident, zh: 婆婆 }
+        done_en: Said goodbye to her
+        how: { en: "She is on her way out with the dog. Walk up to her and press E.", zh: "佢拖住隻狗走緊。行埋去，撳 E。" }
+        label: say goodbye
+        where: "to her, on her way out with the dog"
+      - id: ms-stl-leave
+        jingle: tick
+        needs: [game.stl_emptied_seen, ch-stl-resident.heard_farewell]
+        done: game.stl_left
+        en: Go to Ho Sheung Heung                    # the author's wording (2026-11-28: "Instead it should say \"Go to Ho Sheung Heung\" more direct"); was Claude's "Take the way out to Ho Sheung Heung", before that "Go on to Ho Sheung Heung"
+        zh: 去河上鄉                                   # (zh_by: claude, to match; was: 由出口起程去河上鄉)
+        mark: { en: Ho Sheung Heung, zh: 河上鄉 }
+        done_en: Left Shek Tsai Leng
+        how: { en: "The way out is the far corner of the square, facing the towers. Walk there and press E.", zh: "出路喺空地最遠嗰個角，對住啲高樓。行到嗰度，撳 E。" }
+        label: the way out
+        where: "the square's far corner, facing the towers"
+    also:
+      - id: ms-stl-stay
+        done: game.stl_emptied_seen
+        hint: { en: "The green taxi will take you away at any time. Or stay, and do the three things there are to do.", zh: 架綠色的士幾時都可以載你走。又或者留低，做齊嗰三件事。 }
+        en: Stay until the village has emptied
+        zh: 留到條村搬清
+        done_en: Stayed to the end
+        jingle: false                           # the emptying has its own sound
+      - id: ms-stl-errand
+        jingle: tick
+        done: game.stl_y1_done
+        known_if: game.stl_y1_asked
+        closed_if: [game.stl_emptied_seen, not game.stl_y1_done]
+        hint: { en: "Up the lane a sauce yard stands open. Walk in, and see who stops you.", zh: 沿條巷上去，有個醬園開住。行入去，睇吓邊個截住你。 }
+        en: Fetch a vat lid for the sauce worker
+        zh: 幫醬園工人攞個缸蓋
+        mark: { en: a vat lid, zh: 缸蓋 }
+        done_en: Brought the lid back
+        how: { en: "The lids lie by the old vats at the far end of the square. Walk up to them and press E.", zh: "啲缸蓋擺喺空地最遠嗰頭啲舊醬缸側邊。行埋去，撳 E。" }
+        stages:
+          - { if: [game.has_stl_y1_lid, not game.stl_y1_done], en: Bring the lid back to the sauce worker, zh: 將個缸蓋拎返畀醬園工人, mark: { en: the sauce worker, zh: 醬園工人 },
+              how: { en: "Back up the lane, past the junction, to the opening of the sauce yard.", zh: 沿條巷行返上去，過咗路口，去到醬園個入口。 } }
+      - id: ms-stl-neighbours
+        jingle: tick
+        done: ch-stl-neighbours.met_before
+        closed_if: [game.stl_emptied_seen, not ch-stl-neighbours.met_before]
+        en: Talk to the neighbour on the stool
+        zh: 同坐喺櫈仔嘅街坊傾偈
+        done_en: Talked with the neighbours
+        how: { en: "Two neighbours sit on stools. Walk up to them and press E.", zh: "有兩個街坊坐喺櫈仔度。行埋去，撳 E。" }
+      - id: ms-stl-overheard
+        jingle: tick
+        done: oh_stools
+        closed_if: [game.stl_emptied_seen, not oh_stools]
+        hint: { en: "Two neighbours do not agree. Stand near them and listen.", zh: 有兩個街坊意見唔同。企近啲聽吓。 }
+        en: Listen to the two on the stools
+        zh: 聽櫈仔上兩個街坊傾偈
+        done_en: Listened to the two on the stools
+      - id: ms-stl-topics
+        jingle: tick
+        collect:
+          of: [ch-stl-resident.heard_going, ch-stl-resident.heard_dog, ch-stl-resident.heard_village, ch-stl-resident.heard_yards,
+               ch-stl-resident.heard_deadline, ch-stl-resident.heard_stay, ch-stl-resident.heard_paid,
+               ch-stl-neighbours.heard_nda, ch-stl-neighbours.heard_why, ch-stl-neighbours.heard_clans]
+        closed_if: game.stl_emptied_seen
+        en: Hear everything they have to tell
+        zh: 聽晒佢哋想講嘅嘢
+        done_en: Heard everything they had to tell
+        how: { en: "The old resident and the neighbour on the stool each have several things to ask about.", zh: 婆婆同坐櫈仔嗰位街坊，各自都有幾樣嘢可以問。 }
+      - id: ms-stl-puzzle
+        done: game.puzzle_tenure_done
+        known_if: game.puzzle_tenure_offered
+        set_by: "the notebook page \"Whose land?\" (game/src/puzzle.js; story/puzzles/pz-tenure.yaml puzzle.flag / offered_flag), on any page of the present"
+        jingle: false                           # the puzzle has its own sound when solved
+        hint: { en: "One page of your notebook is waiting for the people you meet here.", zh: 筆記簿有一頁，等緊你喺呢度遇到嘅人。 }
+        en: "Paste the four papers in \"Whose land?\""
+        zh: 喺「邊個嘅地？」貼好四張紙
+        done_en: "Solved \"Whose land?\""
+        how: { en: "Open the notebook with N and turn its pages with E until \"Whose land?\". It fills in as you meet people.", zh: "撳 N 開筆記簿，再撳 E 揭到「邊個嘅地？」。見多啲人，頁面就會多啲嘢。" }
+      - id: ms-stl-lens
+        jingle: tick
+        collect: { of: [read_lens_number, read_lens_notice, read_hs_001, read_ghost_1982] }
+        en: Look closer with the evidence lens
+        zh: 用證據鏡睇真啲
+        done_en: Looked closer at everything here
+        how_xr: { en: "In the headset the lens starts on; X switches it off and on. The painted number, the notice, the sauce yard and the places of 1982 (\"Look closer · 1982\" near them) each open what the record says: pull the trigger.", zh: "戴住頭盔，證據鏡一開始已經開咗，撳 X 開關。油漆號碼、通告、醬園同一九八二年嘅位置（行近會出現「Look closer · 1982」），逐樣扣扳機，睇記錄點講。" }   # how_xr (r29, 2026-12-08): the headset copy (the lens starts on there; no outlines drawn). Wording and Cantonese: Claude's (note_by: claude, zh_by: claude)
+        how: { en: "Press L. The painted number, the notice, the sauce yard and the outlines of 1982 each open what the record says.", zh: "撳 L。油漆號碼、通告、醬園同一九八二年嘅輪廓，逐樣打開，睇記錄點講。" }   # (2026-11-28, claim check row 25: the number and the notice are props; the records are about such numbers and notices. Was "each have a record behind them")
+
+  # ------------------------------------------------------------------ the ending -----------------------------------------
+  # No page of its own: the ending film and the end card play on the Shek Tsai Leng page, from both of its ways out (its
+  # zones' leave: film; 2026-11-27). Listed so the notebook shows there is an end, and counted by missions.summary(); the
+  # end card's own count (missions.summaryHTML(), in its .end-missions) leaves this place out: the player is looking at it.
+  - id: ending
+    title: { en: The ending, zh: 結尾 }
+    when: { en: "", zh: "" }
+    epoch: present
+    scenes: []
+    way_on:
+      - id: ms-ending-film
+        done: game.ending_seen
+        set_by: "the ending film (game/test/test_scene.js, its block ENDING, on the Shek Tsai Leng page): set when the film has played or been skipped"
+        jingle: false
+        en: Watch the ending
+        zh: 睇埋結尾
+        done_en: Watched the ending
+        how: { en: "It follows Shek Tsai Leng.", zh: 喺石仔嶺之後。 }

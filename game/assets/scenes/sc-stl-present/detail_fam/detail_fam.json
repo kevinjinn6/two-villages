@@ -1,0 +1,485 @@
+{
+ "families": {
+  "0": "none",
+  "1": "sheet",
+  "2": "render",
+  "3": "steel",
+  "4": "timber",
+  "5": "concrete",
+  "6": "tile",
+  "7": "rust"
+ },
+ "made": "2026-12-07 17:17",
+ "source": "sc-stl-present-baked.blend (export)",
+ "scale": 30,
+ "groups": {
+  "bk_stl_buildings": {
+   "uv_area": 0.427794,
+   "uv_centre": [
+    0.502146,
+    0.504099
+   ],
+   "map": "bk_stl_buildings_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 209.29,
+    "1": 3311.39,
+    "2": 5733.69,
+    "6": 129.88,
+    "7": 619.93
+   },
+   "texel_share": {
+    "0": 0.3639,
+    "1": 0.2186,
+    "2": 0.3707,
+    "6": 0.0077,
+    "7": 0.0391
+   },
+   "triangles": 1486,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_buildings_far": {
+   "uv_area": 0.356957,
+   "uv_centre": [
+    0.473085,
+    0.527151
+   ],
+   "map": "bk_stl_buildings_far_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 13670.67,
+    "1": 612.0,
+    "2": 1429.18,
+    "7": 495.2
+   },
+   "texel_share": {
+    "0": 0.8864,
+    "1": 0.0278,
+    "2": 0.0646,
+    "7": 0.0212
+   },
+   "triangles": 2641,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_clutter": {
+   "uv_area": 0.603703,
+   "uv_centre": [
+    0.448549,
+    0.554215
+   ],
+   "map": "bk_stl_clutter_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 77.12,
+    "1": 1.18,
+    "2": 2.58,
+    "3": 9.71,
+    "4": 3.88,
+    "6": 2.83
+   },
+   "texel_share": {
+    "0": 0.8161,
+    "1": 0.0189,
+    "2": 0.0182,
+    "3": 0.0935,
+    "4": 0.0321,
+    "6": 0.0212
+   },
+   "triangles": 147349,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_clutter_moving_out_lane": {
+   "uv_area": 0.447782,
+   "uv_centre": [
+    0.439254,
+    0.506497
+   ],
+   "map": null,
+   "area_by_family": {
+    "0": 0.75
+   },
+   "sig_skip": "faichun"
+  },
+  "bk_stl_edgestops": {
+   "uv_area": 0.493316,
+   "uv_centre": [
+    0.491949,
+    0.517567
+   ],
+   "map": "bk_stl_edgestops_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 520.85,
+    "3": 122.65,
+    "5": 6.42,
+    "4": 157.56,
+    "6": 18.77,
+    "1": 41.6,
+    "7": 93.34
+   },
+   "texel_share": {
+    "0": 0.5489,
+    "1": 0.0485,
+    "3": 0.092,
+    "4": 0.2218,
+    "5": 0.0054,
+    "6": 0.0181,
+    "7": 0.0653
+   },
+   "triangles": 153308,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_edgestops_a": {
+   "uv_area": 0.358478,
+   "uv_centre": [
+    0.46977,
+    0.558827
+   ],
+   "map": "bk_stl_edgestops_a_fam.webp",
+   "size": 1024,
+   "area_by_family": {
+    "0": 50.84,
+    "4": 8.34,
+    "6": 2.21,
+    "3": 19.67,
+    "1": 20.78
+   },
+   "texel_share": {
+    "0": 0.4995,
+    "1": 0.1703,
+    "3": 0.2149,
+    "4": 0.0985,
+    "6": 0.0168
+   },
+   "triangles": 20540,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_facades": {
+   "uv_area": 0.551627,
+   "uv_centre": [
+    0.455851,
+    0.596208
+   ],
+   "map": "bk_stl_facades_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 41.83,
+    "1": 222.06,
+    "2": 104.19,
+    "3": 66.9,
+    "4": 42.95,
+    "5": 19.83,
+    "7": 412.79
+   },
+   "texel_share": {
+    "0": 0.3026,
+    "1": 0.1844,
+    "2": 0.0889,
+    "3": 0.0838,
+    "4": 0.0543,
+    "5": 0.0173,
+    "7": 0.2687
+   },
+   "triangles": 128180,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_facades_v2": {
+   "uv_area": 0.460177,
+   "uv_centre": [
+    0.481156,
+    0.510891
+   ],
+   "map": "bk_stl_facades_v2_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 478.42,
+    "1": 266.91,
+    "2": 1069.65,
+    "3": 167.18,
+    "4": 40.56,
+    "5": 68.63,
+    "6": 24.53,
+    "7": 50.38
+   },
+   "texel_share": {
+    "0": 0.3747,
+    "1": 0.1497,
+    "2": 0.3154,
+    "3": 0.1001,
+    "4": 0.0194,
+    "5": 0.018,
+    "6": 0.0082,
+    "7": 0.0145
+   },
+   "triangles": 35593,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_facades_v2_b": {
+   "uv_area": 0.349438,
+   "uv_centre": [
+    0.382329,
+    0.667797
+   ],
+   "map": "bk_stl_facades_v2_b_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "1": 30.51,
+    "3": 0.58
+   },
+   "texel_share": {
+    "0": 0.4127,
+    "1": 0.57,
+    "3": 0.0172
+   },
+   "triangles": 2276,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_ground_hard": {
+   "uv_area": 0.125116,
+   "uv_centre": [
+    0.401994,
+    0.492064
+   ],
+   "map": "bk_stl_ground_hard_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 89.3,
+    "5": 2926.2
+   },
+   "texel_share": {
+    "0": 0.8683,
+    "5": 0.1317
+   },
+   "triangles": 28650,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_ground_soft": {
+   "uv_area": 0.084727,
+   "uv_centre": [
+    0.527068,
+    0.465485
+   ],
+   "map": null,
+   "area_by_family": {
+    "0": 2090.58
+   },
+   "sig_skip": "faichun"
+  },
+  "bk_stl_lane": {
+   "uv_area": 0.306078,
+   "uv_centre": [
+    0.371161,
+    0.631139
+   ],
+   "map": "bk_stl_lane_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 572.21,
+    "1": 574.77,
+    "2": 4.42,
+    "3": 112.07,
+    "4": 32.08,
+    "5": 111.07,
+    "6": 2.69,
+    "7": 0.79
+   },
+   "texel_share": {
+    "0": 0.5634,
+    "1": 0.194,
+    "2": 0.0034,
+    "3": 0.1226,
+    "4": 0.044,
+    "5": 0.065,
+    "6": 0.0049,
+    "7": 0.0026
+   },
+   "triangles": 93065,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_softprops_a": {
+   "uv_area": 0.387243,
+   "uv_centre": [
+    0.411216,
+    0.575945
+   ],
+   "map": "bk_stl_softprops_a_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 182.95,
+    "3": 8.1,
+    "6": 61.74
+   },
+   "texel_share": {
+    "0": 0.7357,
+    "3": 0.0309,
+    "6": 0.2335
+   },
+   "triangles": 80701,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_state_a_only": {
+   "uv_area": 0.026475,
+   "uv_centre": [
+    0.302171,
+    0.701377
+   ],
+   "map": "bk_stl_state_a_only_fam.webp",
+   "size": 1024,
+   "area_by_family": {
+    "0": 337.67,
+    "1": 10.29,
+    "2": 1.31,
+    "3": 8.64,
+    "4": 72.3,
+    "6": 14.23,
+    "7": 24.69
+   },
+   "texel_share": {
+    "0": 0.8883,
+    "1": 0.0081,
+    "2": 0.0037,
+    "3": 0.0057,
+    "4": 0.051,
+    "6": 0.0241,
+    "7": 0.0192
+   },
+   "triangles": 212757,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_state_b": {
+   "uv_area": 0.259457,
+   "uv_centre": [
+    0.443611,
+    0.519915
+   ],
+   "map": "bk_stl_state_b_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 64.29,
+    "1": 116.56,
+    "3": 0.64,
+    "4": 57.58
+   },
+   "texel_share": {
+    "0": 0.3672,
+    "1": 0.4109,
+    "3": 0.0034,
+    "4": 0.2185
+   },
+   "triangles": 146749,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_vats": {
+   "uv_area": 0.293255,
+   "uv_centre": [
+    0.516876,
+    0.491326
+   ],
+   "map": "bk_stl_vats_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 132.63,
+    "6": 158.79
+   },
+   "texel_share": {
+    "0": 0.6899,
+    "6": 0.3101
+   },
+   "triangles": 115064,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_vats_y1": {
+   "uv_area": 0.287695,
+   "uv_centre": [
+    0.527078,
+    0.470124
+   ],
+   "map": "bk_stl_vats_y1_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 386.0,
+    "4": 17.01,
+    "6": 511.37
+   },
+   "texel_share": {
+    "0": 0.5223,
+    "4": 0.0361,
+    "6": 0.4415
+   },
+   "triangles": 216560,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_vats_y1_gone_b": {
+   "uv_area": 0.249579,
+   "uv_centre": [
+    0.503441,
+    0.508185
+   ],
+   "map": "bk_stl_vats_y1_gone_b_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "0": 340.53,
+    "4": 21.92,
+    "6": 433.32
+   },
+   "texel_share": {
+    "0": 0.5852,
+    "4": 0.0449,
+    "6": 0.37
+   },
+   "triangles": 244220,
+   "sig_skip": "faichun"
+  },
+  "bk_stl_weeds": {
+   "uv_area": 0.523868,
+   "uv_centre": [
+    0.470726,
+    0.517174
+   ],
+   "map": null,
+   "area_by_family": {
+    "0": 10.26
+   },
+   "sig_skip": "faichun"
+  },
+  "bk_stl_y1_late": {
+   "uv_area": 0.423903,
+   "uv_centre": [
+    0.426285,
+    0.567122
+   ],
+   "map": "bk_stl_y1_late_fam.webp",
+   "size": 1024,
+   "area_by_family": {
+    "0": 143.91,
+    "6": 2.69
+   },
+   "texel_share": {
+    "0": 0.9858,
+    "6": 0.0142
+   },
+   "triangles": 19312,
+   "sig_skip": "faichun"
+  },
+  "stl_y1_wall_gate": {
+   "uv_area": 0.293321,
+   "uv_centre": [
+    0.169188,
+    0.57149
+   ],
+   "map": "stl_y1_wall_gate_fam.webp",
+   "size": 2048,
+   "area_by_family": {
+    "3": 7.33,
+    "5": 390.07
+   },
+   "texel_share": {
+    "0": 0.664,
+    "3": 0.0252,
+    "5": 0.3108
+   },
+   "triangles": 1844,
+   "sig_skip": "faichun"
+  }
+ }
+}

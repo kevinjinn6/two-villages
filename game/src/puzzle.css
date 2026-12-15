@@ -1,0 +1,138 @@
+/* "Whose land?" 邊個嘅地？ the matching page in the notebook (game/src/puzzle.js; words: story/puzzles/pz-tenure.yaml).
+   A page of the same exercise book (ui.css .nb-*, ui_style.yaml notebook: its colours come in as --nb-*): the holders are
+   written on the rules, as the notebook's own lines are (every text line 30 px, on a rule); the papers are slips of four
+   other papers lying loose at the foot of the page, and a right one is pasted in beside its holder under a strip of tape.
+   Only the slips leave the book's own palette, one paper each (a drawing choice, not evidence: the lens says so):
+     ledger  buff ledger paper, a red column rule      the Block Crown Lease line, 1905
+     deed    thin white deed paper, a red seal         farmland bought, 1961
+     receipt pink counterfoil, a perforated edge       a rented field
+     stencil a piece of rendered wall, brushed paint   the 1982 squatter survey's number
+   The frontend-design skill (2026-11-27): one memorable thing (the slips), everything round it the quiet book. */
+
+/* the sheet grows for this page (as .nb-wide does for the Map), and the page is its own column: head, the ruled page that
+   scrolls, the loose papers, the keys */
+.nb-sheet:has(> .nb-pane-land:not([hidden])) { width: min(1060px, calc(100% - 32px)); height: min(800px, calc(100% - 96px)); }
+.nb-pane-land { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.nb-pane-land[hidden] { display: none; }
+.pz { flex: 1; min-height: 0; display: flex; flex-direction: column; color: var(--nb-ink, #1f2b45); font-family: var(--nb-font-body, sans-serif);
+  --pz-buff: #efe5c6; --pz-deed: #f6f3ea; --pz-pink: #f0dcd6; --pz-wall: #c4c2b7; --pz-seal: #b3352b; --pz-paint: #8a2a22; }
+.pz [lang="zh-Hant"] { font-family: var(--nb-font-body, sans-serif); }
+
+.pz-head { display: flex; align-items: baseline; gap: 14px; height: 74px; box-sizing: border-box; padding: 24px 40px 0 124px; flex: none; }
+.pz-head h2 { margin: 0; font: 400 30px/1 var(--nb-font-head, serif); }
+.pz-zh { font: 400 22px/1 var(--nb-font-head, serif); color: var(--nb-tick, #2f5f57); }
+.pz-count { margin: 0 0 0 auto; font: 14px/1.3 var(--nb-font-body, sans-serif); color: var(--nb-pencil, #6c7075); }
+
+.pz-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px); mask-image: linear-gradient(180deg, transparent 0, #000 14px); }   /* a line scrolled under the head fades, not cut in half */
+.pz-lines { min-height: 100%; box-sizing: border-box; padding-bottom: 30px;
+  background: repeating-linear-gradient(180deg, transparent 0 29px, var(--nb-rule, #b3c3d3) 29px 30px); background-attachment: local; }
+.pz-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); padding-bottom: 30px; }
+.pz-row > h3, .pz-tray > h3 { margin: 0; padding-right: 12px; text-align: right; font: italic 400 13.5px/30px var(--nb-font-head, serif); color: var(--nb-pencil, #6c7075); }
+.pz-row > h3 span, .pz-tray > h3 span { display: block; font-style: normal; }
+.pz-row > :not(h3) { margin: 0; padding: 0 40px 0 20px; min-width: 0; }
+.pz-intro { font: 16px/30px var(--nb-font-body, sans-serif); }
+.pz-two > span { display: block; }
+
+/* ---- the holders ---- */
+.pz-people { list-style: none; display: grid; row-gap: 30px; }
+.pz-person { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 252px; column-gap: 28px; align-items: start; cursor: pointer; outline: none; }
+.pz-person.is-done { cursor: default; }
+.pz-who { grid-column: 1; min-width: 0; }
+.pz-who b { font: 500 17px/30px var(--nb-font-body, sans-serif); }
+.pz-name-zh { margin-left: 0.7em; font: 400 17px/30px var(--nb-font-head, serif); color: var(--nb-tick, #2f5f57); }
+.pz-who small { display: block; font: 13.5px/30px var(--nb-font-body, sans-serif); color: var(--nb-pencil, #6c7075); }
+.pz-who small i { font-style: italic; }
+/* the chosen holder: a pen mark in the margin's gutter, and its box drawn in ink */
+.pz-person.is-on::before { content: ''; position: absolute; left: -15px; top: 9px; border: 6px solid transparent; border-left: 9px solid var(--nb-ink, #1f2b45); border-right: 0; }
+.pz-person.is-done::before { content: ''; position: absolute; left: -14px; top: 5px; width: 6px; height: 13px; border: solid var(--nb-tick, #2f5f57); border-width: 0 2.4px 2.4px 0; transform: rotate(40deg); }
+.pz-slot { grid-column: 2; grid-row: 1; min-height: 60px; display: grid; }
+.pz-empty { display: grid; place-items: center; height: 56px; margin-top: 2px; box-sizing: border-box; border: 1.4px dashed var(--nb-pencil, #6c7075); border-radius: 2px;
+  font: italic 14px/1 var(--nb-font-head, serif); color: var(--nb-pencil, #6c7075); background: rgba(255, 255, 255, 0.18); }
+.pz-person.is-on .pz-empty { border: 1.6px solid var(--nb-ink, #1f2b45); color: var(--nb-ink, #1f2b45); background: rgba(255, 255, 255, 0.4); }
+.pz-person.is-armed .pz-empty, .pz-person.is-over .pz-empty { background: rgba(47, 95, 87, 0.14); border-color: var(--nb-tick, #2f5f57); }
+.pz-person:not(.is-done):not(.is-on):hover .pz-empty { border-color: var(--nb-ink, #1f2b45); }
+/* what the player heard from them (a line of the dialogue, quoted): open for the chosen holder, a pencil mark for the rest */
+.pz-clue { display: none; quotes: none; margin: 0; padding-left: 12px; border-left: 2px solid var(--nb-rule, #b3c3d3); font: 15px/30px var(--nb-font-body, sans-serif); }
+.pz-clue > span { display: block; }
+.pz-clue cite { display: block; font: normal 13.5px/30px var(--nb-font-body, sans-serif); color: var(--nb-pencil, #6c7075); }
+.pz-person.is-on .pz-clue { display: block; }
+.pz-person:not(.is-on):not(.is-done):has(.pz-clue) .pz-who small::after { content: ' You heard something of this.'; font-style: italic; }
+.pz-miss, .pz-hint, .pz-ans { grid-column: 1 / -1; margin: 0; }
+.pz-miss { font: italic 15px/30px var(--nb-font-head, serif); color: var(--pz-seal); }
+.pz-hint { font: 15px/30px var(--nb-font-body, sans-serif); color: var(--nb-pencil, #6c7075); }
+.pz-hint em { font: italic 13.5px/30px var(--nb-font-head, serif); margin-right: 0.5em; }
+.pz-ans { grid-column: 1; font: 16px/30px var(--nb-font-body, sans-serif); }
+.pz-person.is-done .pz-slot { grid-row: 1 / span 2; }
+.pz-src { display: block; font: 13.5px/30px var(--nb-font-body, sans-serif); color: var(--nb-pencil, #6c7075); }
+
+/* ---- the papers ---- */
+.pz-tray { flex: none; display: grid; grid-template-columns: 104px minmax(0, 1fr); padding: 18px 0 4px; position: relative;
+  box-shadow: 0 -12px 16px -14px rgba(31, 43, 69, 0.35); max-height: 52%; overflow: auto; }
+.pz-slips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0 40px 0 20px; align-items: start; }
+.pz-slip { position: relative; display: block; box-sizing: border-box; min-width: 0; padding: 9px 12px 11px; border: 0; border-radius: 1px; text-align: left;
+  font: inherit; color: var(--nb-ink, #1f2b45); background: var(--pz-deed); cursor: grab;
+  box-shadow: 0 1px 1px rgba(31, 43, 69, 0.25), 0 7px 12px -8px rgba(31, 43, 69, 0.45);
+  transform: rotate(var(--r, 0deg)); transition: transform 0.16s ease, box-shadow 0.16s ease; }
+.pz-slips .pz-slip:nth-child(4n + 1) { --r: -1.1deg; } .pz-slips .pz-slip:nth-child(4n + 2) { --r: 0.7deg; }
+.pz-slips .pz-slip:nth-child(4n + 3) { --r: -0.4deg; } .pz-slips .pz-slip:nth-child(4n + 4) { --r: 1deg; }
+.pz-slip b { display: block; font: 500 15.5px/21px var(--nb-font-head, serif); padding-right: 44px; }
+.pz-title-zh { display: block; font: 400 15px/22px var(--nb-font-head, serif); color: var(--nb-tick, #2f5f57); }
+.pz-year { position: absolute; right: 11px; top: 9px; font: italic 13px/21px var(--nb-font-head, serif); color: var(--nb-pencil, #6c7075); }
+.pz-slip kbd { position: absolute; left: 6px; bottom: 5px; font: 500 10.5px/1.3 var(--nb-font-body, sans-serif); opacity: 0.55; border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; }
+/* the chosen paper read out under the row: one place and one height, so nothing on the page moves as the choice changes */
+.pz-read { margin: 12px 0 0; padding: 0 40px 0 20px; min-height: 44px; font: 14.5px/22px var(--nb-font-body, sans-serif); }
+.pz-read > span { display: block; }
+.pz-slip:has(kbd) { padding-bottom: 24px; min-height: 96px; }
+.pz-slip:hover { transform: translateY(-3px) rotate(var(--r, 0deg)); }
+.pz-slip.is-on { transform: translateY(-9px) rotate(0deg); box-shadow: 0 1px 1px rgba(31, 43, 69, 0.3), 0 16px 18px -10px rgba(31, 43, 69, 0.55); outline: 1.6px solid var(--nb-ink, #1f2b45); outline-offset: 3px; }
+.pz-slip.is-held { transform: translateY(-15px) rotate(-1.5deg); cursor: grabbing; }
+.pz-slip:focus-visible { outline: 2px solid var(--nb-tick, #2f5f57); outline-offset: 3px; }
+/* the four papers */
+.pz-look-ledger { background: linear-gradient(90deg, transparent 0 calc(100% - 40px), rgba(179, 53, 43, 0.5) calc(100% - 40px) calc(100% - 39px), transparent calc(100% - 39px)),
+  repeating-linear-gradient(180deg, transparent 0 21px, rgba(120, 100, 60, 0.22) 21px 22px), var(--pz-buff); }
+.pz-look-deed { background: var(--pz-deed); }
+.pz-look-deed::after { content: '契'; position: absolute; right: 9px; bottom: 8px; width: 24px; height: 24px; display: grid; place-items: center; box-sizing: border-box;
+  font: 500 14px/1 var(--nb-font-head, serif); color: var(--pz-seal); border: 1.6px solid var(--pz-seal); border-radius: 3px; transform: rotate(-7deg); opacity: 0.85; }
+.pz-look-receipt { background: radial-gradient(circle at 5px 0, rgba(232, 234, 223, 1) 2.6px, transparent 3px) 0 -1px / 10px 6px repeat-x, var(--pz-pink); padding-top: 13px; }
+.pz-look-receipt .pz-year { top: 13px; }
+.pz-look-stencil { background: radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.28), transparent 60%), radial-gradient(ellipse at 80% 85%, rgba(60, 60, 50, 0.16), transparent 55%), var(--pz-wall); border-radius: 2px 5px 3px 6px; }
+.pz-look-stencil b { color: var(--pz-paint); font-family: var(--nb-font-body, sans-serif); font-weight: 500; letter-spacing: 0.02em; }
+.pz-look-stencil .pz-title-zh { color: var(--pz-paint); }
+.pz-look-stencil .pz-year { color: rgba(31, 43, 69, 0.62); }
+/* pasted in beside its holder: small, a little askew, a strip of tape across its top edge */
+.pz-slip.is-pasted { cursor: default; margin-top: 6px; --r: -1.3deg; }
+.pz-person:nth-child(even) .pz-slip.is-pasted { --r: 1deg; }
+.pz-slip.is-pasted::before { content: ''; position: absolute; left: 50%; top: -9px; width: 64px; height: 18px; transform: translateX(-50%) rotate(-2deg);
+  background: rgba(250, 247, 226, 0.62); box-shadow: 0 1px 1px rgba(31, 43, 69, 0.14); }
+.pz-slip.is-pasted:hover { transform: rotate(var(--r, 0deg)); }
+
+.pz-keys { flex: none; margin: 0; padding: 2px 40px 9px 124px; font: 13px/19px var(--nb-font-body, sans-serif); color: var(--nb-pencil, #6c7075); }
+.pz-keys kbd { margin-left: 0.4em; }
+
+/* ---- all four pasted: what the new town did with each ---- */
+.pz-outs { list-style: none; display: grid; row-gap: 30px; margin: 0; padding: 0; }
+.pz-outs li > b { display: block; font: 500 16px/30px var(--nb-font-body, sans-serif); color: var(--nb-tick, #2f5f57); }
+.pz-outs li, .pz-foot-note, .pz-kept { font: 16px/30px var(--nb-font-body, sans-serif); }
+.pz-out-body > .pz-foot-note { margin: 30px 0 0; color: var(--nb-pencil, #6c7075); font-size: 15px; }
+.pz-out-body > .pz-kept { margin: 30px 0 0; font: italic 16px/30px var(--nb-font-head, serif); }
+
+/* ---- the evidence lens (L): each card's tier and check, each row with its source and the date it refers to ---- */
+.pz-lens { display: block; margin: 5px 0 6px; padding-left: 9px; border-left: 2px solid var(--nb-tick, #2f5f57); font: 12.5px/19px var(--nb-font-body, sans-serif); color: var(--nb-pencil, #6c7075); text-align: left; font-style: normal; }
+.pz-lens > span { display: block; }
+.pz-lens b { display: inline; font: 500 12.5px/19px var(--nb-font-body, sans-serif); color: var(--nb-ink, #1f2b45); padding: 0; }
+.pz-lens-tier { color: var(--nb-ink, #1f2b45); }
+.pz-lens-note { font-style: italic; }
+.pz-lensline { font: 13.5px/30px var(--nb-font-body, sans-serif); color: var(--nb-pencil, #6c7075); }
+
+/* ---- motion: only as the answer to a try ---- */
+@keyframes pz-press { 0% { transform: translateY(-14px) scale(1.07) rotate(0deg); box-shadow: 0 22px 22px -10px rgba(31, 43, 69, 0.5); } 70% { transform: translateY(1px) scale(0.995) rotate(var(--r, 0deg)); } 100% { transform: rotate(var(--r, 0deg)); } }
+@keyframes pz-write { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes pz-shake { 0%, 100% { transform: translateY(-9px) rotate(0deg); } 20% { transform: translate(-7px, -9px) rotate(-2deg); } 45% { transform: translate(6px, -9px) rotate(1.6deg); } 70% { transform: translate(-4px, -9px) rotate(-1deg); } }
+.pz-person.is-new .pz-slip { animation: pz-press 0.36s ease-out; }
+.pz-person.is-new .pz-ans { animation: pz-write 0.7s ease-out 0.2s both; }
+.pz-slip.is-shake { animation: pz-shake 0.36s ease-in-out; }
+.pz-out.is-new .pz-outs li, .pz-out.is-new .pz-foot-note, .pz-out.is-new .pz-kept { animation: pz-write 0.7s ease-out both; animation-delay: calc(0.5s + var(--i, 0) * 0.45s); }
+@media (prefers-reduced-motion: reduce) {
+  .pz-slip, .pz-person.is-new .pz-slip, .pz-person.is-new .pz-ans, .pz-slip.is-shake, .pz-out.is-new .pz-outs li, .pz-out.is-new .pz-foot-note, .pz-out.is-new .pz-kept { animation: none; transition: none; }
+}

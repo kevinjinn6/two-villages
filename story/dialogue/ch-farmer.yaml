@@ -1,0 +1,218 @@
+# The farmer, the hall bench, December 1982. From story/drafts/dialogue_1982_draft.md (Prompt C, 2026-11-11).
+# A composite: no crop, rent or tenancy record exists for Kwu Tung itself in 1982 (SL-FARM-050), so the facts come
+# from Long Valley / Yin Kong and territory-wide figures, hedged. Cantonese (zh): Claude's draft, to be checked.
+# The bench exchange (overheard, both bench characters) lives here; the scene plays it when the player comes near.
+# 2026-11-12 story pass: the bench exchange is the one place "born in this building" is said (it gives nb-born-here);
+# the Hau land stays in the rent topic; bye no longer mentions the doctor.
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-farmer
+  name: { en: Farmer, zh: 農夫 }
+  epoch: 1982-12
+  tier: dramatised
+  basis: composite of sourced facts on farming around Kwu Tung and Long Valley
+  scene: sc-lhtwc-1982
+  spot: spot_farmer_1982
+  model: game/assets/characters/ch-farmer.glb   # Prompt H (v3); seated (fitted to the 0.45 m bench); clips idle, rest, talk, nod, shake_head
+  idle: sitting on the bench, her liangmao put down on the bench at her right
+  blip: { pitch: low, timbre: wood }
+  note_by: claude
+  zh_by: claude
+
+start:
+  - { if: [game.planted_tree, game.has_stake, not told_tree], go: tree_done }   # 2026-11-24 review: she notices, once
+  - { if: [game.has_sapling, not game.has_stake], go: stake }   # the planting quest (2026-11-15): she sees the young tree first
+  - { if: met_before, go: greet_again }
+  - { go: greet }
+
+boxes:
+
+  bench_exchange:     # overheard (scene: overheard "bench"); not reached by talking
+    lines:
+      - id: dlg-lhtwc-1982-010
+        speaker: ch-pond-worker
+        zh: "我哋幾個都係阿媽喺呢度生㗎。嗰陣呢度係專門畀媽媽同BB嘅。"
+        en: "My mother had all of us in this building, you know. Back when it was the place for mothers and babies."
+        sl: [SL-LHTWC-019, SL-LHTWC-054]
+      - id: dlg-lhtwc-1982-011
+        zh: "而家就輪到醫我呢啲老骨頭。"
+        en: "And now they patch up old bones like mine."   # the author, 2026-11-12 (she is a woman; matches 老骨頭)
+        sl: [SL-LHTWC-019]
+      - id: dlg-lhtwc-1982-012
+        speaker: ch-pond-worker
+        zh: "醫生又遲到。"
+        en: "Doctor's late again."
+        sl: []
+      - id: dlg-lhtwc-1982-013
+        zh: "咁我成個朝早唔去摘菜，都係白等。"
+        en: "Then I've missed a morning's picking for nothing."
+        sl: []
+    set: [game.heard_bench]
+    notebook: nb-born-here   # moved from the nurse (2026-11-12): "born in this building" belongs to this exchange only
+    end: true
+
+  greet:
+    lines:
+      - id: dlg-lhtwc-1982-020
+        zh: "坐啦坐啦，仲有位。"
+        en: "Sit, sit. There's room."
+        sl: []
+      - id: dlg-lhtwc-1982-021
+        zh: "我啱啱由田度過嚟。十二月冇禾割，種嘅都係菜。"
+        en: "Came straight from the field. No rice to cut in December, just the vegetables."
+        sl: [SL-FARM-027, SL-FARM-041]
+    go: menu
+
+  stake:              # the planting quest (the author, 2026-11-15): the old woman's young tree needs a stake. Claude's
+    lines:            # wording, dramatised, no facts
+      - id: dlg-lhtwc-1982-032
+        zh: "哦，阿婆又送咗棵樹畀你呀？"
+        en: "Oh, she's given you one of her trees, has she?"
+        sl: []
+        note_by: claude
+      - id: dlg-lhtwc-1982-033
+        zh: "嚟，攞條竹同啲繩啦。用嚟撐住棵樹仔就啱晒。"
+        en: "Here, take a bamboo cane and some string. That should help stake the young tree."
+        sl: []
+        note_by: claude
+        cue: { event: { give_item: stake }, at: end }
+      - id: dlg-lhtwc-1982-288   # 2026-11-30 (the author: the hoe waits outside against the Bungalow's wall; a single gift)
+        zh: "掘窿就用我把鋤頭啦，挨咗喺走廊盡頭嗰幅牆度。"
+        en: "Use my hoe to dig. It's leaning on the wall at the end of the walkway."
+        sl: []
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-1982-034
+        zh: "綁鬆啲，等個樹身有位大。"
+        en: "Tie it loosely, so the trunk has room to grow."
+        sl: []
+        note_by: claude
+    go: menu
+
+  tree_done:          # after the planting (2026-11-24 review). Dramatised, no facts
+    lines:
+      - id: dlg-lhtwc-1982-267
+        zh: "種咗喇？對將來好㗎。"
+        en: "Planted it? That'll be good for the future."
+        sl: []
+        note_by: claude
+        cue: { anim: nod }
+    set: [told_tree]
+    go: menu
+
+  greet_again:
+    lines:
+      - id: dlg-lhtwc-1982-022
+        zh: "仲喺度呀？我都係。"
+        en: "Still here? So am I."
+        sl: []
+    go: menu
+
+  menu:
+    lines:
+      - id: dlg-lhtwc-1982-023
+        zh: "想問咩就問啦，當打發時間。"
+        en: "Ask away. It passes the time."
+        sl: []
+    choices:   # topics stay and can be heard again (the author, 2026-11-24: "what if the player missed something?"; the menus shrank for an hour)
+      - { text: "What do you grow?", zh: "你種乜嘢？", go: crops }
+      - { text: "Where do you sell it?", zh: "你喺邊度賣？", go: market }
+      - { text: "Is the field yours?", zh: "塊田係唔係你嘅？", go: rent }
+      - { text: "Goodbye.", zh: "再見。", go: bye }   # the author, 2026-11-16 (was "I'll let you rest.")
+
+  crops:
+    lines:
+      - id: dlg-lhtwc-1982-024
+        zh: "而家冇乜人種禾喇。種菜搵多好多，後生嘅又唔係返學就係入咗工廠。"
+        en: "Hardly anyone grows rice now. Vegetables pay far better, and the young ones are at school or in the factories."
+        sl: [SL-FARM-041, SL-FARM-058, SL-FARM-059, SL-FARM-060]
+        note_by: claude 2026-11-24 (was the imported-rice reason, Yin Kong only; now Hayes 2006 p. 75; the author approved)
+      - id: dlg-lhtwc-1982-025
+        zh: "我哋種菜：菜心、白菜，濕啲嘅地就種西洋菜。有啲地一年收得七、八造。"
+        en: "We grow greens: choy sum, white cabbage, watercress where it's wet. Some ground gives you seven or eight crops a year."
+        sl: [SL-FARM-035, SL-FARM-036, SL-FARM-034]
+    set: [heard_crops]
+    notebook: nb-rice-to-greens
+    go: menu
+
+  market:
+    lines:
+      - id: dlg-lhtwc-1982-026
+        zh: "大部分都送去煙寮嗰間蔬菜合作社，或者批發市場。合作社由差唔多一九五零年做到而家。"
+        en: "Most of it goes to the vegetable co-op at Yin Liu or the wholesale market. They've been at it since about 1950."
+        sl: [SL-FARM-048, SL-FARM-010, SL-FARM-037]
+      - id: dlg-lhtwc-1982-027
+        zh: "雞？喺呢度賣雞冇用，家家戶戶都自己養。"
+        en: "Chickens? No point selling those round here. Everyone keeps their own."
+        sl: [SL-EST-038, SL-FARM-009]
+        cue: { anim: shake_head }
+    set: [heard_market]
+    notebook: nb-veg-coop
+    go: menu
+
+  rent:
+    lines:
+      - id: dlg-lhtwc-1982-028
+        zh: "我嘅？唔係。好嘅平地大部分幾百年嚟都係侯家嘅。"
+        en: "Mine? No. Most of the good flat land has belonged to the Hau families for hundreds of years."
+        sl: [SL-EST-008]
+      - id: dlg-lhtwc-1982-029
+        zh: "我哋呢啲人家係一九六零年代先嚟，同佢哋租地。點樣一路變成咁，問吓門口嗰位老人家啦。"
+        en: "Families like mine came in the 1960s and rented from them. Ask the old villager by the door how it all came about."
+        sl: [SL-FARM-040, SL-TEN-013, SL-TEN-051]
+      - id: dlg-lhtwc-1982-281   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): A, the character says more, sourced
+        lens: true
+        answers: dlg-lhtwc-1982-029
+        zh: "嗰陣好多人都係由大陸走難過嚟。租咗田，就咁住落嚟。"
+        en: "Plenty of us came over in those years, running from the mainland. We rented fields and stayed on."
+        sl: [SL-FARM-040, SL-TEN-013]
+        src: "Yam & Chan 2024, The Swallow Comes Home (Yin Kong)"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-lhtwc-1982-282   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-lhtwc-1982-029
+        speaker: record
+        kind: elsewhere
+        tier: sourced
+        zh: "呢段係隔籬燕崗嘅故事，出自二〇二四年一本村史。古洞本身，未搵到租田嘅紀錄。"
+        en: "That story is Yin Kong's, next door, from a village history of 2024. For Kwu Tung itself, no rent or tenancy record has been found."
+        sl: [SL-FARM-040, SL-FARM-050]
+        src: "Yam & Chan 2024; a search of the project's sources"
+        note_by: claude
+        zh_by: claude
+    set: [heard_rent]
+    notebook: nb-renting
+    go: menu
+
+  bye:
+    lines:
+      - id: dlg-lhtwc-1982-031   # was -030 (a doctor line): about three in the scene, not nine
+        zh: "去啦，我幫你留住個位。"
+        en: "Go on. I'll keep your place on the bench."
+        sl: []
+    set: [met_before]
+    end: true
+
+notebook:
+  nb-born-here:            # moved here from ch-nurse.yaml (2026-11-12); same id
+    title: Born in this building
+    summary: From 1934 to 1973 the centre was mainly for mothers and babies, and some of its elderly patients were born here; after 1973 it gave medical care to the nearby villages.
+    sl: [SL-LHTWC-019, SL-LHTWC-026, SL-LHTWC-054]
+    note_by: claude
+  nb-rice-to-greens:
+    title: From rice to greens
+    summary: Rice almost vanished from Hong Kong's fields by 1979. Vegetables paid far more, and the young were in school, abroad or in factory jobs. Around Long Valley farmers turned to greens, several crops a year.
+    sl: [SL-FARM-041, SL-FARM-058, SL-FARM-059, SL-FARM-060, SL-FARM-034, SL-FARM-035]
+    note_by: claude
+  nb-veg-coop:
+    title: The vegetable co-op
+    summary: Kwu Tung's vegetable marketing co-operative, founded about 1950, marketed the area's vegetables.
+    sl: [SL-FARM-048, SL-FARM-010]
+  nb-renting:
+    title: Renting from the Hau
+    summary: Most of the best land had long belonged to the Hau clan. After the war, across the New Territories, incoming farmers had to rent fields or open Crown land; at Yin Kong, many who came in the 1960s and 70s rented from the Hau.
+    sl: [SL-EST-008, SL-TEN-051, SL-FARM-040]
+    note_by: claude

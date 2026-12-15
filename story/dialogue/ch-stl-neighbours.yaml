@@ -1,0 +1,331 @@
+# Shek Tsai Leng's other voices, the present (1 Aug 2024; present-day scenes set c. 2024, built from 2026 fieldwork). A DRAFT
+# for the author (second pass, overnight 2026-11-24; the author: "dialogue here really important that player understands the
+# NDA happening ... in ocarina of time dialogue style being taught about the world"). All dramatised composites, no names;
+# every line Claude's wording (note_by: claude), the Cantonese Claude's draft (zh_by: claude). Every fact cites its SL-id.
+#
+# Who teaches what (one fact, one owner; the menus let the player ask "why?"):
+# | voice                         | where                         | teaches                                                    |
+# | the resident (ch-stl-resident)| her door on the lane          | squatter life; the 1982 number; ex-gratia vs a home; leaving|
+# | stool neighbour A (owner)     | spot_stl_stool_1, the square  | what the NDA is, its phases, why (housing, the Northern     |
+# |                               |                               | Metropolis); the clan villages' rights, 1898-1899, the Kuk  |
+# | stool neighbour B (-b)        | spot_stl_stool_2              | what it costs: who stays, who goes, the number on the wall  |
+# | the mover (-mover)            | spot_stl_van                  | the deadline; how many households                           |
+# | the passer-by (-passer)       | spot_stl_neighbour (the lane) | the clan villages next door are treated differently         |
+# | the reads (docs/stl_reads_draft.yaml) | hs_002, hs_003        | resumption, the notice, the deadline; the squatter survey  |
+#
+# WIRING NOTES (for the agent that wires the cast; nothing here is wired):
+# - A is this file's own body and the one you Talk to. B, the mover and the passer-by are `figures:` (idle bodies, as
+#   ch-crowd's): they speak their listed boxes over their heads through the scene's crowd: / overheard: sections, as the
+#   1982 crowd and the farmer-pond-worker bench do. B's lines inside A's talk carry speaker: ch-stl-neighbours-b; until B
+#   is in the cast the name tab shows the id (test_scene.js speakerOf). Either add B to the cast or give figures a name.
+# - Proposed scene entries: overheard { character: ch-stl-neighbours, box: stools_overheard, near: spot_stl_stool_1,
+#   radius_m: 4, once: true }; crowd boxes [mover_1, passer_1]; overheard { box: box_taken, near: spot_stl_van, radius_m: 2.5,
+#   if: [game.has_stl_box, not game.stl_task_box], once: true } (its cue sets game.stl_task_box: task 2 done).
+# - Third pass (2026-11-24): aligned with the author's literature review (A2): "indigenous" a legal category that colonial
+#   policy made (Chan 1999); toleration and ex gratia as concessions, not rights (Smart & Fung 2023); resumption targets
+#   non-indigenous villages (Castro Campos et al. 2019); a village kept by shared work (Mak). New box clans_why.
+# - Ids: dlg-stl-present-050..099 here (the resident 010-049 and 120-139; the draft reads 100-119).
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-stl-neighbours
+  name: { en: Neighbour, zh: 街坊 }
+  epoch: present
+  tier: dramatised
+  basis: composites; the NDA, tenure and clearance facts cited per line (SL-STL-*, SL-TEN-*, SL-EST-*)
+  scene: sc-stl-present
+  spot: spot_stl_stool_1
+  model: game/assets/characters/ch-stl-neighbours.glb   # (wired 2026-11-30; v14, author-approved; seated on the 0.45 m stool; clips idle, rest, talk, turn_chat (standing clip layered on idle: head and neck only), nod; note_by: claude)
+  idle: on a plastic stool under the canopy, a folded newspaper on the knee, watching the van
+  figures:   # name: each body's own name tab (wired 2026-11-25; test_scene.js figureNames)
+    - { id: ch-stl-neighbours-b, name: { en: Neighbour, zh: 街坊 }, spot: spot_stl_stool_2, boxes: [], model: game/assets/characters/ch-stl-neighbours-b.glb }               # the second stool neighbour: answers A
+    - { id: ch-stl-neighbours-mover, name: { en: Mover, zh: 搬屋師傅 }, spot: path_movers_002, boxes: [mover_1], model: game/assets/characters/ch-stl-neighbours-mover.glb }      # a mover at the van's tailgate (path_movers_002; spot_stl_van is the van itself)
+    - { id: ch-stl-neighbours-passer, name: { en: Neighbour, zh: 街坊 }, spot: spot_stl_neighbour, boxes: [passer_1], model: game/assets/characters/ch-stl-neighbours-passer.glb } # the neighbour with shopping, up the lane
+  blip: { pitch: low, timbre: wood }
+  note_by: claude
+  zh_by: claude
+
+start:
+  - { if: met_before, go: again }
+  - { go: greet }
+
+boxes:
+
+  stools_overheard:   # heard as the player comes near the stools (scene overheard). A and B, the gentle disagreement in two lines
+    lines:
+      - id: dlg-stl-present-050
+        zh: "報紙話，起八萬六千個單位，大部分係公屋。"
+        en: "Eighty-six thousand homes, the paper says. Most of them are for public housing."
+        sl: [SL-STL-083]
+      - id: dlg-stl-present-051
+        speaker: ch-stl-neighbours-b
+        zh: "冇一個喺我哋呢條巷。"
+        en: "And not one of them on this lane."
+        sl: []
+    end: true
+
+  greet:
+    lines:
+      - id: dlg-stl-present-052
+        zh: "搬張櫈坐吖。我哋睇住架車裝嘢。"
+        en: "Pull up a stool. We're watching the van fill up."
+        sl: []
+      - id: dlg-stl-present-053
+        speaker: ch-stl-neighbours-b
+        zh: "新市鎮嘅嘢，問佢啦。張張政府通告佢都睇。"   # (zh matched to the author's English, 2026-12-10; zh_by: claude)
+        en: "Ask him about the new town. He reads every government notice."
+        sl: []
+    set: [met_before]
+    go: menu
+
+  again:
+    lines:
+      - id: dlg-stl-present-077
+        zh: "又返嚟？坐，坐。"
+        en: "Back again? Sit, sit."
+        sl: []
+    go: menu
+
+  menu:
+    lines:
+      - id: dlg-stl-present-054
+        zh: "問啦。"
+        en: "Go on, ask."
+        sl: []
+    choices:   # topics stay and can be heard again (the author, 2026-11-24)
+      - { text: "So they're clearing it all?", zh: "係咪真係成條村都要清？", go: nda }   # (the author, 2026-11-25: the man on the stool tells us;
+                # a local who has heard and wants it confirmed. Was "What are they building?" / 佢哋起緊乜？)
+      - { text: "Why build it?", zh: "點解要起？", go: why }
+      - { text: "Are the clan villages going too?", zh: "啲原居民村使唔使搬？", go: clans }   # (was "What about the clan villages?" / 啲原居民村呢？: a local's question, 2026-11-25)
+      - { text: "I'll leave you to it.", zh: "唔阻你哋喇。", go: bye }
+
+  nda:                # what the NDA is, its phases; Lot 279 as the thing in view
+    lines:
+      - id: dlg-stl-present-055
+        zh: "一個新市鎮：古洞北同粉嶺北新發展區。"
+        en: "A new town: the Kwu Tung North and Fanling North New Development Area."
+        sl: [SL-STL-081]
+      - id: dlg-stl-present-056
+        zh: "三百二十公頃，分兩期。第一期二〇一九年開工；我哋喺第二期，叫餘下階段。"
+        en: "Three hundred and twenty hectares, in two phases. The first began in 2019. We're in the second, the Remaining Phase."
+        sl: [SL-STL-081, SL-STL-082, SL-TEN-057]
+      - id: dlg-stl-present-057
+        zh: "樹後面嗰幾座係私人樓，政府二〇二一年賣咗嗰幅地。"
+        en: "Those towers over the trees are private flats. The government sold that land in 2021."
+        sl: [SL-STL-071]
+      - id: dlg-stl-present-058
+        speaker: ch-stl-neighbours-b
+        zh: "唔係俾我哋住嘅。"
+        en: "Not for the likes of us, those."
+        sl: []
+    set: [heard_nda]
+    notebook: nb-stl-nda
+    choices:
+      - { text: "Why build it?", zh: "點解要起？", go: why }
+      - { text: "I see.", zh: "明白。", go: menu }
+
+  why:                # why: land and housing; the Northern Metropolis. The disagreement, gently
+    lines:
+      - id: dlg-stl-present-059
+        zh: "香港要地起屋。港島冇晒地方，咪嚟呢啲新發展區起囉。"
+        en: "Hong Kong needs land for homes. There's no room on Hong Kong Island, so new towns like this are where they build them."
+        sl: [SL-STL-086]
+      - id: dlg-stl-present-060
+        zh: "呢度係北部都會區第一個開工嘅。起好之後，住得落二十幾萬人。"
+        en: "It's the first new town of the Northern Metropolis to be built. Over two hundred thousand people in the end will live there."
+        sl: [SL-STL-080, SL-STL-083]
+      - id: dlg-stl-present-061
+        speaker: ch-stl-neighbours-b
+        zh: "二十幾萬人搬入嚟。呢度以後唔同晒喇。"
+        en: "Two hundred thousand coming in. Things are going to change around here."
+        sl: [SL-STL-083, SL-STL-085]
+      - id: dlg-stl-present-062
+        zh: "城市就係咁大㗎。不過我希望佢哋唔好唔記得原本住喺度嘅人。"
+        en: "That's how a city grows. But I hope they don't forget the people who lived there first."
+        sl: []
+      - id: dlg-stl-present-063
+        speaker: ch-stl-neighbours-b
+        zh: "你晚晚都咁講。但你都仲未執嘢。"
+        en: "You say that every evening. And yet you still haven't packed."
+        sl: []
+    set: [heard_why]
+    go: menu
+
+  clans:              # indigenous and non-indigenous: planted here so Ho Sheung Heung lands harder. Fair to both: the 1898-99
+                      # history and the Kuk are A's; B says what the line between them costs, and blames no one
+    lines:
+      - id: dlg-stl-present-064
+        zh: "河上鄉係「原居民」村。呢個係法律名詞：一八九八年英國人租新界之前已經喺度嘅家族。"
+        en: "Ho Sheung Heung is \"indigenous\". That's a legal word: families here before the British lease of 1898."
+        sl: [SL-TEN-044, SL-TEN-054, SL-TEN-039, SL-EST-002]
+      - id: dlg-stl-present-065
+        zh: "新市鎮唔會清拆任何認可鄉村。隔籬河上鄉就冇事。"
+        en: "No recognised village is cleared for the new town. Ho Sheung Heung, just next to us, is fine."
+        sl: [SL-STL-084, SL-TEN-046]
+      - id: dlg-stl-present-066
+        speaker: ch-stl-neighbours-b
+        zh: "我哋係五六十年代嚟嘅，有啲走饑荒，有啲由市區搬出嚟。政府叫我哋做寮屋。"
+        en: "We came in the fifties and sixties, from the famine and the crowded city. Squatters, the government calls us."
+        sl: [SL-EST-030, SL-EST-032, SL-STL-020, SL-TEN-025]
+      - id: dlg-stl-present-089   # third pass (the review: after 1950 entry needed a permit; in 1962 most illegal migrants
+                                  # went into squatter areas, Smart & Fung)
+        speaker: ch-stl-neighbours-b
+        zh: "五十年代起，過境要證件。饑荒嗰幾年，好多人冇證過嚟，好多都住咗入寮屋。"
+        en: "By the 1950s the border needed papers. In the famine years many came without, and many went into squatter huts."
+        sl: [SL-EST-053, SL-EST-054]
+      - id: dlg-stl-present-067
+        speaker: ch-stl-neighbours-b
+        zh: "佢哋啲仔，一世人可以申請一幅地起屋。呢種優待，我哋呢度冇人有。"
+        en: "Their sons can each claim a plot for a house, once in their lifetimes. That's a privilege no one here gets."
+        sl: [SL-TEN-050, SL-TEN-039, SL-STL-031]
+    set: [heard_clans]
+    notebook: nb-stl-two-villages
+    choices:
+      - { text: "Why do they get that?", zh: "點解佢哋有？", go: clans_why }
+      - { text: "Who speaks for them?", zh: "邊個幫佢哋發聲？", go: kuk }
+      - { text: "Who speaks for you?", zh: "咁邊個幫你哋發聲？", go: us }
+      - { text: "I see.", zh: "明白。", go: menu }
+
+  clans_why:          # third pass: the review's first theme, "colonial policy invented the tradition it promised to preserve"
+                      # (Chan 1999), told fairly: the promise, the war, the law, the bargaining
+    lines:
+      - id: dlg-stl-present-068
+        zh: "唔好當佢哋係壞人。一八九九年，啲原居民村同英軍打咗六日仗，死咗幾百人。"
+        en: "Don't make them the villains. In 1899 the clan villages fought the British for six days, and hundreds died."
+        sl: [SL-EST-051, SL-EST-052, SL-EST-015]
+      - id: dlg-stl-present-069
+        zh: "英國人接管嗰陣，應承唔郁佢哋啲地同習俗。"
+        en: "At the takeover the British promised to leave their land and customs alone."
+        sl: [SL-TEN-060]
+      - id: dlg-stl-present-086
+        zh: "跟住就將啲習俗定做規矩，仲加埋啲新嘅。丁屋係一九七二年先有，係政府一個政策。"
+        en: "Then they fixed those customs in the rules, and added some new ones. The house plots came in 1972, by a government policy."
+        sl: [SL-TEN-064, SL-TEN-063, SL-TEN-037, SL-TEN-072]
+        note_by: claude     # 2026-11-28, the author approved ("2. go ahead"): the 1972 plots are a policy, not an ordinance (Choy's error, SL-CHOY-006)
+        zh_by: claude
+      - id: dlg-stl-present-174   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-stl-present-086
+        speaker: record
+        kind: backs
+        tier: sourced
+        zh: "立法會研究人員叫佢做「小型屋宇政策」，一九七二年十二月開始：村民要申請建屋許可。有啲書話係條例；其實係政策。"
+        en: "LegCo's researchers call it the Small House Policy, from December 1972: a villager applies for permission to build. Some books say ordinance; it was a policy."
+        sl: [SL-TEN-037, SL-TEN-072, SL-CHOY-006]
+        src: "LegCo Secretariat 2016; Choy 2011, p. 102"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-087
+        speaker: ch-stl-neighbours-b
+        zh: "咁即係一個舊傳統，係英國政府整出嚟嘅。"
+        en: "An old tradition, then, that the British government made."
+        sl: [SL-TEN-063, SL-TEN-064]
+      - id: dlg-stl-present-088
+        zh: "佢哋都有份傾。換咗你，你都會傾。"
+        en: "They bargained for it too. Anyone would."
+        sl: [SL-TEN-064, SL-TEN-063]
+      - id: dlg-stl-present-070
+        speaker: ch-stl-neighbours-b
+        zh: "我知。我唔怪佢哋。只係條線啱啱劃喺我哋中間，我哋要走，佢哋就留得低。"
+        en: "I know. I don't blame them. It's only that the line runs between us, and we have to leave but they get to stay."
+        sl: []
+    go: menu
+
+  kuk:
+    lines:
+      - id: dlg-stl-present-071   # (the author, 2026-11-28: "use your recommended wording for the heung yee kuk line"; their edit of 27 Nov,
+                                  # "representing the 5 big clans of the New Territories", had no source row. Before that: "It began in
+                                  # 1926, against a charge on village building land.") Wording: Claude's, accepted by the author
+        zh: "鄉議局。一九二六年成立，幫新界啲鄉村出聲。"
+        en: "The Heung Yee Kuk. It began in 1926, speaking for the villages of the New Territories."
+        sl: [SL-TEN-061]
+      - id: dlg-stl-present-072
+        zh: "佢代表原居民同政府討價還價，保住佢哋啲人同地。"
+        en: "It bargains with the government for the indigenous villagers, and protects their people and land."
+        sl: [SL-TEN-062, SL-TEN-063]
+      - id: dlg-stl-present-073
+        zh: "基本法保護佢哋合法嘅傳統權益。政府會尊重，唔似我哋呢啲非認可鄉村。"
+        en: "The Basic Law protects their lawful traditional rights. It's something the government respects, unlike us non-recognised villages."
+        sl: [SL-TEN-059]
+    go: menu
+
+  us:
+    lines:
+      - id: dlg-stl-present-074
+        speaker: ch-stl-neighbours-b
+        zh: "我哋？靠大家囉。所以我哋先想一齊安置。"
+        en: "Us? Each other. That's why we asked to be rehoused together."
+        sl: [SL-STL-059]
+      - id: dlg-stl-present-166   # split off 074 (the author, 2026-11-28: "four sentences too many. split into 2?"): his last sentence, his words unchanged; it states no fact
+        speaker: ch-stl-neighbours-b
+        zh: "我哋啲老人家，要求唔多啫。"
+        en: "Us old folk don't ask for much."
+        sl: []
+      - id: dlg-stl-present-075
+        zh: "有人仲去過區議會請願，要耕住合一。"
+        en: "Some went to the District Council too, asking to keep farming and living together."
+        sl: [SL-STL-039]
+      - id: dlg-stl-present-090   # third pass (the review: resumption targets non-indigenous villages, Castro Campos et al.)
+        speaker: ch-stl-neighbours-b
+        zh: "我哋可能冇佢哋住得咁耐，但我哋都有自己一班街坊。不過我哋呢啲村，清拆平啲。"
+        en: "We may not have been here as long, but we've got a community. But villages like ours are cheaper to clear."
+        sl: [SL-TEN-066, SL-TEN-065]
+      - id: dlg-stl-present-091   # third pass (the review's third theme, Mak: a village kept by shared work). A feeling, no claim
+        speaker: ch-stl-neighbours-b
+        zh: "一條村唔係啲屋。係大家一齊做嘅嘢，同埋大家建立嘅街坊情。"
+        en: "A village isn't the houses. It's the work we did together and the community we built."
+        sl: []
+    go: menu
+
+  bye:
+    lines:
+      - id: dlg-stl-present-076
+        zh: "行過架車嗰陣小心啲。"
+        en: "Mind the van on your way."
+        sl: []
+    end: true
+
+  mover_1:            # the mover, said over his head at the van (scene crowd). Plain, practical
+    lines:
+      - id: dlg-stl-present-078
+        speaker: ch-stl-neighbours-mover
+        zh: "今日第三間喇。九月底之前，個個都要搬。"
+        en: "Third house today. Everyone needs to move before the end of September."
+        sl: [SL-STL-056]
+      - id: dlg-stl-present-079
+        speaker: ch-stl-neighbours-mover
+        zh: "聽講呢個季度要搬七百八十戶，古洞同粉嶺都有。"
+        en: "Seven hundred and eighty households to move this quarter, they say. Kwu Tung and Fanling both."
+        sl: [SL-STL-051]
+    end: true
+
+  # box_taken (dlg-stl-present-080/081) retired 2026-11-26: the hand-over is now a read the player triggers (scene reads: hand_crate, 162/163)
+
+  passer_1:           # the neighbour with shopping, up and down the lane (scene crowd). Plants Ho Sheung Heung; fair to it
+    lines:
+      - id: dlg-stl-present-082
+        speaker: ch-stl-neighbours-passer
+        zh: "河上鄉嗰邊就唔使搬。英國人租新界之前好耐，佢哋條村已經喺度。"
+        en: "Over at Ho Sheung Heung they're staying put. Their village was there long before the British leased the New Territories."
+        sl: [SL-STL-084, SL-EST-002, SL-TEN-054]
+        note_by: claude     # 2026-11-28, the author approved: leased (1898), not colonised like the Island; the lease, SL-TEN-054
+        zh_by: claude
+      - id: dlg-stl-present-083
+        speaker: ch-stl-neighbours-passer
+        zh: "唔同嘅村，唔同嘅規矩。係咁㗎喇。"
+        en: "Different rules for different villages. That's the way it is."
+        sl: []
+    end: true
+
+notebook:
+  nb-stl-nda:
+    title: The new town
+    summary: The Kwu Tung North and Fanling North New Development Area, the first of the Northern Metropolis to be built. 320 ha in two phases (the First from 2019, the Remaining Phase from mid-2024), about 86,200 homes when complete, most of them public housing.
+    sl: [SL-STL-080, SL-STL-081, SL-STL-082, SL-STL-054, SL-STL-083]
+    note_by: claude
+  nb-stl-two-villages:
+    title: Two kinds of village
+    summary: Indigenous, here, is a legal category made by colonial policy. Villages like Ho Sheung Heung, whose men descend from residents of 1898, keep their land and may apply under the 1972 Small House Policy, and none is cleared for the new town. Post-war squatter villages like Shek Tsai Leng were tolerated, a concession rather than a right, and are cleared with ex-gratia allowances and rehousing.
+    sl: [SL-TEN-063, SL-TEN-064, SL-TEN-039, SL-TEN-044, SL-TEN-050, SL-STL-084, SL-STL-028, SL-TEN-067, SL-TEN-058, SL-STL-042, SL-TEN-065, SL-TEN-072]
+    note_by: claude

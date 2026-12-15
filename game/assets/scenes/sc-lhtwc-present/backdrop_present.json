@@ -1,0 +1,52 @@
+{
+ "image": "backdrop_present.webp",
+ "tiles": 8,
+ "tile_px": [
+  1024,
+  777
+ ],
+ "size_px": [
+  8192,
+  777
+ ],
+ "half_angle_deg": 22.5,
+ "tan_lo": -0.14054083470239143,
+ "tan_hi": 0.48773258856586144,
+ "el_deg": [
+  -8.0,
+  26.0
+ ],
+ "azimuth0_deg": 0.0,
+ "order": "tile i faces compass azimuth i x 360/tiles; u increases clockwise (camera right)",
+ "eye_three": [
+  250.0,
+  16.899999618530273,
+  1075.0
+ ],
+ "eye_E_N_mPD": [
+  828250.0,
+  840355.0,
+  16.899999618530273
+ ],
+ "clip_m": 99.62674713134766,
+ "encode": 0.42,
+ "alpha": "straight; 0 where the sky shows",
+ "alpha_ok": true,
+ "samples": 128,
+ "seconds": 141,
+ "sun": {
+  "azimuth_deg": 274.671208876001,
+  "elevation_deg": 40.71440231883125,
+  "strength": 3.6,
+  "rgb": [
+   1.0,
+   0.93,
+   0.83
+  ]
+ },
+ "tier": "present (c. 2024), mixed tiers: LandsD's 3D Visualisation Map buildings and terrain beyond the export radius (sourced, photographed mid-2021 to Feb 2024); botaniq stand-in trees (analogue); the FSSTL 279 towers and the towers west of them drawn as massing, footprints traced on TDOP 2025 (+-3 m) and heights from the author's footbridge photos IMG_5557/5558 (inferred: +-15 % for FSSTL 279, +-20 % for the towers west of it); lit by the scene's chosen hour (analogue)",
+ "credit": "Sky: Poly Haven (CC0), Kloofendal 48d Partly Cloudy (Pure Sky). Contains data from the Lands Department (and CEDD where applicable), HKSAR Government, obtained via the CSDI Portal (portal.csdi.gov.hk). The HKSAR Government owns the intellectual property rights in the data and in all copies of it. Traced, resampled and combined by Kevin Jinn; the Government is not responsible for this reconstruction.",
+ "source_blend": "…/blender/sc-lhtwc-present-lit.blend",
+ "blender": "5.2.2 LTS",
+ "when": "2026-11-19 01:52"
+}

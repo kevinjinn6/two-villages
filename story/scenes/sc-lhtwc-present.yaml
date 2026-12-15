@@ -1,0 +1,563 @@
+# Lady Ho Tung Welfare Centre, the present (set c. 2024, built from 2026 fieldwork): the gardens after the time
+# jump. Positions from the glb (spot_ecologist_present: at the paddy ring's west edge, by its name board, since 2026-11-16, the author; the
+# grandmother's 1982 spot was 9 m west of it; her read hs_grandmother_spot is at the ring's south edge now). At the walk area's edge she calls out (bounds call,
+# her box call_back).
+#
+# DECIDED (the author, 2026-11-12): in the present the building is played from OUTSIDE only. The interior is closed
+# (doors shut; looking in through the windows is fine), so no present-day interior characters are needed. The objects
+# to read are on the exterior: the framed photographs the author photographed on the verandah walls on 1 Aug 2026
+# (work/lht_ref/plaques_gallery P01-P16: IMG_5522-5536, IMG_8998), hung at the plaque_gallery_NN markers of the exported
+# scene (make_scene_lhtwc_present.py step dress). Rights: the photos are own-work but the framed
+# pictures are HKU Libraries' (third-party): the reads describe them in words; the images themselves stay
+# reference-only until permission (CLAUDE.md section 4).
+
+scene:
+  id: sc-lhtwc-present
+  title: Lady Ho Tung Welfare Centre, the gardens, the present
+  epoch: present
+  dialogue_folder: ../dialogue/
+  markers_from: the glb exported for the present scene (game/assets/scenes/sc-lhtwc-present/; exported since 2026-11-13)
+
+
+arrival_title:          # the name card on arrival (the author, 2026-11-17: the same style as Shek Tsai Leng's); the note keeps
+                        # what the old "The present" card said (the present's date and source)
+  present: { en: Lady Ho Tung Welfare Centre, zh: 何東夫人醫局, sub_en: Present, sub_zh: 現在,
+             note: "Present-day scenes set c. 2024 · built from 2026 fieldwork", on_start: true }
+
+cast:
+  - ch-ecologist
+
+# the lens's 1982 ghosts (game/src/ghosts.js; tools/make_ghosts.py) and the planted tree's stub and tie scar (test_scene
+# present_stake) (the author, 2026-11-24: "let's try visible stake and tree position, and the ghosts")
+ghosts: { file: game/assets/ghosts/sc-lhtwc-present.json, near_m: 9, far_m: 24 }
+present_stake: { tree: pf_herotree_present_tree_gap_carambola, stub_m: 0.42, tie_m: 1.15 }
+
+# "where next" for the present (2026-11-24 review: the hint was blank after the jump), as in sc-lhtwc-1982.yaml goals.
+# Wording: Claude's; a game aid, not evidence
+goals:
+  stuck_s: 60
+  list:
+    # GUIDE (missions, 2026-11-27): each goal names its mission in story/missions.yaml and keeps only its PLACE here; its words
+    # and its done rule are the mission's (as in sc-lhtwc-1982.yaml). Shown at once, with the line "Next: ..." (T hides both)
+    - { epoch: present, mission: ms-gardens-ecologist, at: [ch-ecologist] }
+    - { epoch: present, mission: ms-gardens-walk, at: [ch-ecologist] }
+    - { epoch: present, mission: ms-gardens-goodbye, at: [ch-ecologist] }
+    - { epoch: present, mission: ms-gardens-gate, at: [view_gate] }   # the gate is the only way out (the author, 2026-11-25); game.left_gardens is set as the player leaves (the page file's bounds leave set:, 2026-11-27) and travels to the next page
+
+# ---- Reads (the author, 2026-11-12). DRAFT for the author (note_by: claude), claim-checked by hand by the drafting
+# agents; the SL-GAL rows are the exhibition's own cards (low confidence). Clickable: the seven framed pictures, each
+# giving its caption card's text as a notebook page (2026-11-28; the cards had their own clicks 2026-11-14 to 11-28), and the both-eras objects. The gallery hangs in the real wall order P01-P15
+# (oldest first), so plaque_gallery_NN = P-number, leading round the verandah to the gardens. Frames P01, P04, P08, P10,
+# P14 and P17 (the Tung Ying Hok Po entrance over cards P05/P06, clickable since 2026-11-28) and P11 show the author's recreations
+# (2026-11-14, media/manifest.json still_gallery_*_recreation, dramatised), not the archive prints (P11's sign checked:
+# 古洞公立愛華學校, right to left, as the original). The frames hang on the walls' free stretches, found by ray casts
+# (make_scene_lhtwc_present.py _wall_runs). Credit (once, in the credits), draft:
+# "The pictures in seven frames on this verandah are the author's recreations of historical photographs (originals:
+# University of Hong Kong Libraries, or unconfirmed); the caption cards' text is the exhibition makers', quoted as
+# displayed." Markers, all in the exported scene (checked 2026-11-25): plaque_gallery_NN for every clickable frame and
+# card (P11, the school, has none yet: targets plaque_gallery_11 below), hs_tree_courtyard (E 828260.3 N 840345.0; also in
+# sc-lhtwc-1982 with a staked sapling), hs_window_north (outside, E 828242.9 N 840349.4), hs_grandmother_spot (E 828261.35
+# N 840368.62: at the paddy ring's south edge since 2026-11-16, the author; was her 1982 spot, E 828251.2 N 840367.0),
+# door_entrance and door_exit (the two doors: reads try_door_front, try_door_east), plaque_name_panel. Also model, not clickable: the BIG TREE in the gap
+# (E 828259.1 N 840337.5, on the Bungalow side; IMG_5518): full size now (~12.4 m, crown ~9 m: SL-LHTWC-063); in 1982 at most a small tree
+# (no crown on the Dec 1982 photo), shown young (~4 m), dramatised.
+walks:                # the ecologist leads the garden walk (the author, 2026-11-15: "following my actual walk with her"): the route
+                      # is make_scene_lhtwc_present.py step walk (path_ecologist_*); she sets off once you have met her, waits at
+                      # each stop for you. Since 2026-11-18 (the author: "walk through the middle again with her pointing out
+                      # some of the pictures ... end in the backyard"): the pond, back through the gap, the first verandah frames
+                      # (Prosperous Kwu Tung and the eggs), down the verandah and into the backyard.
+                      # Since 2026-11-25 (the author: "the ecologist ends at the back without showing anything else"; "yes do
+                      # this. the long valley film should trigger as required part of the players route"): in the backyard she
+                      # shows the agar tree (box native_tree), then the farm (box farm: the Long Valley film, then her farewell).
+                      # Goodbye is offered only after the farewell, so the film is on every player's way out
+  ch-ecologist:
+    path: ecologist
+    start_if: [ch-ecologist.met_before, { any: ["not ch-ecologist.helping_eggs", game.eggs_cleared] }]   # she stays at the paddy while
+                      # the player helps with the eggs (her box help, 2026-11-25), until they are cleared or the player asks to walk on
+    skip_stops: [1]   # stop numbers to leave out: 1 is the paddy, her first talk (box echo), where she stands. Stops after it:
+                      # the pond, the pictures, the agar tree, the farm (the end). A stop's box is its marker's (extras box)
+    stop_boxes: { 2: pond, 3: pictures }   # a stop's box when its marker names none (the export of 2026-11-18 names only the last).
+                                 # Saying goodbye (walk_done) ends her walk where she stands
+    stop_clips: { 2: rest }      # a clip she holds at a stop, waiting and talking: crouched at the pond's edge (the author, 2026-11-17)
+    speed: 0.9        # m/s
+    wait_m: 3.0       # she goes on when you are this close at a stop
+    lead_m: 9.0       # she waits if you fall this far behind
+    stop_s: 4         # how long a stop's topic shows (test)
+
+knock:                # the apple snail eggs knocked into the water: the stems shake, the cluster drops and is gone (the author,
+                      # 2026-11-15). One at a time (the author, 2026-11-17: "each of the 8 should be able to be individually knocked
+                      # over, with the same sound effect and animation"): a Knock prompt on each cluster; the game splits the two
+                      # nodes (kept separate by prompt_f_bake.py KEEP_SEPARATE) into the eight clusters and their tufts
+  flag: game.eggs_cleared   # all eight gone (the discovery jingle)
+  any: game.eggs_knocked    # the first one (ch-ecologist box snail: "You've knocked some off already?")
+  each: game.egg_           # game.egg_1 .. game.egg_8, numbered round the ring
+  eggs: present_snail_eggs
+  stems: present_rice_stems_eggs
+  clusters: 8
+  label: Knock off
+  range_m: 2.2
+  title: { en: Paddy field, zh: 稻米田 }
+  count: { en: "Egg mass cleared", zh: "清咗一嚿卵" }   # a toast between the first and the last; no count of the eggs done or left (the
+                      # author, 2026-11-25: "fix the egg toast count", as her guide line; was "Egg masses cleared: {n} of {of}")
+  first:                    # after the first knock (the author, 2026-11-20: the egg photo IMG_5549 over it); the good and the bad of it (the author, 2026-11-17: "we cleared an invasive egg
+                            # mass! But now we're all wet.. something like in zelda game narrative of good and bad sacrifice")
+    - { id: dlg-lhtwc-present-391, en: "You run your thumb down the stem. The pink mass drops into the paddy, and the paddy splashes back.", zh: "你用手指沿住禾稈掃落去。嗰嚿粉紅色嘅卵跌落禾田，啲泥水即刻濺返上嚟。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude, image: still_apple_snail_eggs_2 }
+    - { id: dlg-lhtwc-present-392, en: "You cleared an invasive egg mass! But now you're all wet...", zh: "你清咗一嚿外來入侵物種嘅卵！不過而家成身都濕晒……", sl: [], tier: dramatised, epoch: present, note_by: author, zh_by: claude, image: still_apple_snail_eggs_2 }   # the author's line, "we" -> "you" as the reads speak to the player
+  guide:                    # her guide while the player helps (the author, 2026-11-25: after "I'll help you." (box help) "she guides us
+                            # with an omnipresent text bubble (like the crowd text bubbles) to guide us how"): a standing line over her
+                            # head, on the strip when she is out of view. First line whose if (and aiming: a Knock prompt showing) holds.
+                            # No count of the eggs left (the author, 2026-11-25). Dramatised; Claude's wording, for the author
+    who: ch-ecologist
+    if: [ch-ecologist.helping_eggs, not game.eggs_cleared]
+    lines:
+      - { id: dlg-lhtwc-present-428, if: not game.eggs_knocked, aiming: false, speaker: ch-ecologist, en: "See the pink clusters low on the stems? Go right up to one.", zh: "見唔見禾稈下截嗰啲粉紅色嘅卵？行埋去近啲。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-429, if: not game.eggs_knocked, aiming: true, speaker: ch-ecologist, en: "That one. Press E and run your thumb down the stem.", zh: "就係嗰嚿。撳E，用手指沿住禾稈掃落去。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-430, if: game.eggs_knocked, speaker: ch-ecologist, en: "That's it! Tell me when you want to walk on.", zh: "係咁！想行落去就同我講。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+  last:                     # after the eighth
+    - { id: dlg-lhtwc-present-393, en: "That's the last of them.", zh: "最後一嚿都搞掂。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+    - { id: dlg-lhtwc-present-396, if: not ch-ecologist.told_snail, en: "Under water, the eggs drown.", zh: "浸咗落水，啲卵就會浸死。", sl: [SL-FARM-055], tier: sourced, epoch: present, note_by: claude, zh_by: claude }   # she says it (box snail, 010): once only (narrative review, 2026-11-17)
+    - { id: dlg-lhtwc-present-394, en: "Your sleeves are soaked to the elbow. But the rice is clean.", zh: "你對衫袖濕到手踭。不過啲禾乾淨晒。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }   # "for now" is the ring read's (370)
+
+
+# The star fruit (the author, 2026-11-25, proposal 3: "ok lets see if you can do that, and the ecologist can call out the fruit";
+# work/narrative_check/2026-11-25_present_gameplay/report.md, proposal 3 and decision 3: fallen, not picked). Only if the
+# tree was planted in 1982 (game.planted_tree): a ripe fruit lies at its foot (node present_starfruit_fallen, kept separate by
+# the bake, kit_present.py part starfruit). Picked up at its read (hs_starfruit_fallen), carried, given to the ecologist (her
+# box starfruit). The fruit in the crown is sourced (SL-LHTWC-065, IMG_5502); the fallen one and the giving are the game's.
+# Her lines stay fact-free: she must never say her grandmother grew star fruit (the game's invention). Claude's wording
+items:
+  starfruit:
+    epoch: present
+    flag: game.has_starfruit
+    name: { en: a star fruit, zh: 一個楊桃 }
+    node: present_starfruit_fallen
+    shown_if: game.planted_tree
+    flash: { size_m: 0.2, skin: starfruit }   # skin: a drawn golden, waxy, speckled skin in the pop-up only (the author, 2026-11-30: "deeper yellow, more texture"; test_scene.js skinStarfruit). Lifted up on screen for a moment as it is picked up, as the crate and the young tree are (the author, 2026-11-30: "make the star fruit appear in the hands like the soy sauce crate and tree")
+    got: { id: dlg-lhtwc-present-466, title: { en: Star fruit, zh: 楊桃 },
+           en: "You got a star fruit! It is ripe and waxy, cool in your hand. Someone in the gardens might like it.",
+           zh: "你攞到一個楊桃！熟晒，滑捋捋，揸喺手度涼涼哋。花園入面可能有人會鍾意。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+
+reads:
+  plaque_gallery_01:
+    title: { en: Silk hall, zh: 絲廠 }
+    lines:
+      - { id: dlg-lhtwc-present-300, en: "A long, sky-lit hall: women at reeling basins on both sides, threads running overhead; men in long gowns stand in the aisle.", zh: "一條長長嘅廠房，天窗透光：兩邊女工坐喺繅絲盤前，絲線喺頭頂拉過；通道企住幾個着長衫嘅男人。", sl: [SL-GAL-001], tier: inferred, epoch: present, note_by: claude, zh_by: claude }   # the card dates it 1910s; place not stated, so not called Kwu Tung
+      - { id: dlg-lhtwc-present-301, en: "The card says Lady Ho Tung's farm at Kwu Tung showed silk reeling for Hong Kong at the British Empire Exhibition in 1924.", zh: "旁邊張咭話，何東夫人喺古洞嘅農場，一九二四年代表香港去大英帝國博覽會，示範抽絲剝繭。", sl: [SL-GAL-001], tier: inferred, epoch: present, note_by: claude, zh_by: claude }
+      # the card beside it, word for word, read here again (the author, 2026-12-10: "go back to making present day text read all the information from the plaque instead of hiding it in the notebook"); its page stays too
+      - { id: dlg-lhtwc-present-340, en: "Silk craftsmanship is a traditional Chinese art form. It was not until Lady Ho Tung Mak Sau Ying, established the \"Tung Ying Hok Po\" experimental farm in Kwu Tung, and represented Hong Kong in the \"British Empire Exhibition\" in 1924, demonstrating the silk reeling and cocoon stripping techniques, that this skill gained recognition abroad.", zh: "絲綢工藝是中國傳統工藝，直至何東夫人麥秀英在香港古洞創立「東英學圃」實驗農場，於1924年代表香港參加「大英帝國博覽會」，示範抽絲剝繭工藝，此技術才進一步在國外被受表揚。", sl: [SL-GAL-001], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-341, en: "The \"British Empire Exhibition,\" included participation from most of the British territories, colonies, and dependencies at the time, and was the only comprehensive exhibition in which Hong Kong participated during the colonial period.", zh: "「大英帝國博覽會」又名「英京賽會」，參與展館包括當時英國直領地、殖民地及屬地，是殖民時期香港唯一一次參加的英國綜合展覽。", sl: [SL-GAL-001], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-342, en: "In addition to silk craftsmanship, the Hong Kong pavilion at the exhibition showcased other crafts such as copperware, chili sauce, cigarettes, lychee, and rattan ware, but it was the silk craftsmanship that garnered the most attention.", zh: "除了絲綢工藝外，博覽會內的香港展館還展示了製造銅器、辣椒醬、香煙、荔枝和藤器等工藝技術，當中以絲綢工藝獲得最多關注。", sl: [SL-GAL-001], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+    # its caption card P02 (the author, 2026-11-28, decision 1: one click per picture): the card's page comes with this read;
+    # the card stays on the wall, not clickable (its own read, line dlg-lhtwc-present-416, retired, never re-used)
+    notebook:
+      id: nb-card-p02
+      title: "Caption card: Silk Factory (1910s)"
+      summary_zh: "絲綢工藝是中國傳統工藝，直至何東夫人麥秀英在香港古洞創立「東英學圃」實驗農場，於1924年代表香港參加「大英帝國博覽會」，示範抽絲剝繭工藝，此技術才進一步在國外被受表揚。「大英帝國博覽會」又名「英京賽會」，參與展館包括當時英國直領地、殖民地及屬地，是殖民時期香港唯一一次參加的英國綜合展覽。除了絲綢工藝外，博覽會內的香港展館還展示了製造銅器、辣椒醬、香煙、荔枝和藤器等工藝技術，當中以絲綢工藝獲得最多關注。"
+      summary: "Silk craftsmanship is a traditional Chinese art form. It was not until Lady Ho Tung Mak Sau Ying, established the \"Tung Ying Hok Po\" experimental farm in Kwu Tung, and represented Hong Kong in the \"British Empire Exhibition\" in 1924, demonstrating the silk reeling and cocoon stripping techniques, that this skill gained recognition abroad. The \"British Empire Exhibition,\" included participation from most of the British territories, colonies, and dependencies at the time, and was the only comprehensive exhibition in which Hong Kong participated during the colonial period. In addition to silk craftsmanship, the Hong Kong pavilion at the exhibition showcased other crafts such as copperware, chili sauce, cigarettes, lychee, and rattan ware, but it was the silk craftsmanship that garnered the most attention."
+      sl: [SL-GAL-001]
+      tier: inferred
+      src_note: "The card's own text, word for word (transcribed by Claude from the author's photo of 1 Aug 2026; the exhibition makers' text, credited)."
+      from_lines: [dlg-lhtwc-present-340, dlg-lhtwc-present-341, dlg-lhtwc-present-342]
+  plaque_gallery_04:
+    title: { en: Portrait, zh: 肖像 }
+    lines:
+      - { id: dlg-lhtwc-present-305, en: "A young woman seated in Qing formal dress: an embroidered surcoat, long strings of beads, a jewelled band in her hair. An inlaid table, a vase.", zh: "一個後生女人坐住，着清朝禮服：繡花大襟、長串珠鏈、頭上一條綴珠額帶。側邊一張鑲嵌圓枱、一個花樽。", sl: [SL-GAL-002], tier: inferred, epoch: present, note_by: claude, zh_by: claude }   # undated; identity from the card (P03)
+      - { id: dlg-lhtwc-present-306, en: "Mak Sau-ying, Lady Ho Tung, 1865-1944. The 麥 over the front door is her name.", zh: "麥秀英，何東夫人（一八六五至一九四四年）。正門門楣上個「麥」字，就係佢個姓。", sl: [SL-LHTWC-004, SL-LHTWC-032], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      # the card beside it, word for word, read here again (the author, 2026-12-10: "go back to making present day text read all the information from the plaque instead of hiding it in the notebook"); its page stays too
+      - { id: dlg-lhtwc-present-343, en: "Lady Margaret Ho Tung (1865-1944), was a mixed-race individual of Chinese and English descent. She was the first wife of Sir Robert Ho Tung.", zh: "麥秀英（1865-1944）是中英混血兒，為何東爵士元配。", sl: [SL-GAL-002], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-344, en: "In 1932, during their 50th wedding anniversary celebration, Sir Robert Ho Tung presented a gift of 100,000 dollars to both of his wives. Lady Margaret Ho Tung donated the entire sum to the government, which led to the establishment of the Lady Ho Tung Welfare Center, benefiting the residents of the northern New Territories.", zh: "1932年，何東在與麥秀英的金婚紀念典禮上，送贈十萬元給兩位夫人。麥秀英把這筆錢捐給政府，讓政府興建何東麥夫人醫局，惠澤新界古洞一帶居民。", sl: [SL-GAL-002], tier: inferred, epoch: present, quote: card, transcribed_by: claude, lens_note: "The card's own date, shown as the card says. The record has 1931 for the gift (SL-TEN-048, SL-LHTWC-001, SL-LHTWC-002)." }   # lens_note: 2026-11-24 review
+      - { id: dlg-lhtwc-present-345, en: "Apart from her concern for regional healthcare, Lady Margaret Ho Tung also made significant contributions to the agricultural development of Hong Kong.", zh: "除了關心地區醫療，麥秀英對香港農業發展亦貢獻良多。", sl: [SL-GAL-002], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+    # its caption card P03 (the author, 2026-11-28, decision 1: one click per picture): the card's page comes with this read;
+    # the card stays on the wall, not clickable (its own read, line dlg-lhtwc-present-417, retired, never re-used)
+    notebook:
+      id: nb-card-p03
+      title: "Caption card: Lady Margaret Ho Tung"
+      summary_zh: "麥秀英（1865-1944）是中英混血兒，為何東爵士元配。1932年，何東在與麥秀英的金婚紀念典禮上，送贈十萬元給兩位夫人。麥秀英把這筆錢捐給政府，讓政府興建何東麥夫人醫局，惠澤新界古洞一帶居民。除了關心地區醫療，麥秀英對香港農業發展亦貢獻良多。"
+      summary: "Lady Margaret Ho Tung (1865-1944), was a mixed-race individual of Chinese and English descent. She was the first wife of Sir Robert Ho Tung. In 1932, during their 50th wedding anniversary celebration, Sir Robert Ho Tung presented a gift of 100,000 dollars to both of his wives. Lady Margaret Ho Tung donated the entire sum to the government, which led to the establishment of the Lady Ho Tung Welfare Center, benefiting the residents of the northern New Territories. Apart from her concern for regional healthcare, Lady Margaret Ho Tung also made significant contributions to the agricultural development of Hong Kong."
+      sl: [SL-GAL-002]
+      tier: inferred
+      src_note: "The card's own text, word for word (transcribed by Claude from the author's photo of 1 Aug 2026; the exhibition makers' text, credited). The card's own date, shown as the card says. The record has 1931 for the gift (SL-TEN-048, SL-LHTWC-001, SL-LHTWC-002)."
+      from_lines: [dlg-lhtwc-present-343, dlg-lhtwc-present-344, dlg-lhtwc-present-345]
+  plaque_gallery_08:
+    title: { en: Eggs, zh: 雞蛋 }
+    lines:
+      - { id: dlg-lhtwc-present-311, en: "Eggs by the hundred on a long bench, trays stacked waist-high, a man in a T-shirt and cap sorting them. Li Fa Farm, Kwu Tung, the card says.", zh: "長枱上面幾百隻蛋，蛋托疊到半人高，一個着T恤戴帽嘅男人逐隻揀。張咭話係古洞嘅利發農場。", sl: [SL-GAL-004], tier: inferred, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-312, en: "Kwu Tung Market had no poultry stalls: everyone here kept their own chickens.", zh: "古洞街市冇雞檔：家家戶戶都自己養雞。", sl: [SL-FARM-009], tier: sourced, epoch: present, note_by: claude, zh_by: claude }   # the read owns the chickens (2026-11-27: the ecologist no longer says them at her stop here; was if: not ch-ecologist.told_pictures)
+      - { id: dlg-lhtwc-present-456, if: ch-farmer.heard_market, en: "\"Everyone keeps their own,\" the farmer on the bench said, years ago.", zh: "「家家戶戶都自己養。」當年長櫈上嗰個耕田阿嬸都係咁講。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the farmer is a dramatised composite. The fact is Hase's (SL-FARM-009).", epoch: present, note_by: claude, zh_by: claude }   # 2026-11-25, proposal 11
+      # the card beside it, word for word, read here again (the author, 2026-12-10: "go back to making present day text read all the information from the plaque instead of hiding it in the notebook"); its page stays too
+      - { id: dlg-lhtwc-present-351, en: "Kwu Tung was once a settlement for the Punti people, Hakka people, and a small number of Teochew people. According to descriptions by former residents, there were three Chinese restaurants, seven cafes, four to five Chinese medicine stores, as well as roast meat shops, pork stalls, stationery stores, rice shops, and grocery stores, among other diverse commercial establishments.", zh: "古洞曾經是圍頭人、客家人和少數潮州人聚居的地方。據舊居民描述，當時有三間茶樓、七間冰室、四五間中藥店，還有燒味店、豬肉檔、文具店、米舖、雜貨舖等多樣商業店鋪。", sl: [SL-GAL-004], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-352, en: "Due to its expansive geographical area, Kwu Tung had numerous farms of various sizes where vegetable cultivation and livestock rearing were common practices. The image depicts one of the farms in Kwu Tung called \"Li Fa Farm,\" specializing in the production of \"Leghorn Eggs\" and pigeon eggs.", zh: "古洞地理廣闊，不同規模的農場衆多，種植蔬菜和飼養家畜的農場比比皆是。圖為位處古洞的「利發農場」，專門生產力康蛋和乳鴿等產品。", sl: [SL-GAL-004], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+    # its caption card P07 (the author, 2026-11-28, decision 1: one click per picture): the card's page comes with this read;
+    # the card stays on the wall, not clickable (its own read, line dlg-lhtwc-present-419, retired, never re-used)
+    notebook:
+      id: nb-card-p07
+      title: "Caption card: Prosperous Kwu Tung (1962)"
+      summary_zh: "古洞曾經是圍頭人、客家人和少數潮州人聚居的地方。據舊居民描述，當時有三間茶樓、七間冰室、四五間中藥店，還有燒味店、豬肉檔、文具店、米舖、雜貨舖等多樣商業店鋪。古洞地理廣闊，不同規模的農場衆多，種植蔬菜和飼養家畜的農場比比皆是。圖為位處古洞的「利發農場」，專門生產力康蛋和乳鴿等產品。"
+      summary: "Kwu Tung was once a settlement for the Punti people, Hakka people, and a small number of Teochew people. According to descriptions by former residents, there were three Chinese restaurants, seven cafes, four to five Chinese medicine stores, as well as roast meat shops, pork stalls, stationery stores, rice shops, and grocery stores, among other diverse commercial establishments. Due to its expansive geographical area, Kwu Tung had numerous farms of various sizes where vegetable cultivation and livestock rearing were common practices. The image depicts one of the farms in Kwu Tung called \"Li Fa Farm,\" specializing in the production of \"Leghorn Eggs\" and pigeon eggs."
+      sl: [SL-GAL-004]
+      tier: inferred
+      src_note: "The card's own text, word for word (transcribed by Claude from the author's photo of 1 Aug 2026; the exhibition makers' text, credited)."
+      from_lines: [dlg-lhtwc-present-351, dlg-lhtwc-present-352]
+  plaque_gallery_10:
+    title: { en: Sauce vats, zh: 醬缸 }
+    lines:
+      - { id: dlg-lhtwc-present-314, en: "Sauce vats to the edge of the yard, each under a pointed bamboo lid like a hat; in front, open jars of dark beans in the sun.", zh: "成個曬場都係醬缸，個個戴住尖頂竹蓋，好似戴笠咁；前面幾缸冇蓋，黑實實嘅豆喺度曬緊太陽。", sl: [SL-GAL-005], tier: inferred, epoch: present, note_by: claude, zh_by: claude, lens_note: "In reality this picture hangs with the exhibition on the Main Block's verandah (the author's photos of 1 Aug 2026); the game hangs it, with its card, in the Bungalow's courtyard beside the real vats (SL-LHTWC-079). What it shows is read from the author's recreation of the print (SL-GAL-005)." }
+      - { id: dlg-lhtwc-present-315, en: "From about 1957 the sauce makers were priced out of the city. Out here there was room for their vats.", zh: "大約一九五七年起，市區地價貴到醬園頂唔順；出到呢度，先有地方擺醬缸。", sl: [SL-SOY-001, SL-SOY-002], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-410, if: ch-soy-worker.met_before, en: "Vats like the yard where the woman with the cut hand worked, back in 1982.", zh: "就好似當年隻手割親嗰個阿嬸做嘢嗰個醬園咁。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the soy sauce worker is a dramatised composite. The photograph is not of her yard.", epoch: present, note_by: claude, zh_by: claude }   # 2026-11-24 review: the present remembers 1982
+      # the card beside it, word for word, read here again (the author, 2026-12-10: "go back to making present day text read all the information from the plaque instead of hiding it in the notebook"); its page stays too
+      - { id: dlg-lhtwc-present-353, en: "Kwu Tung, with its flat terrain and ample sunlight, used to be home to many soy sauce factories that produced soy sauce using natural sun-drying methods.", zh: "古洞地勢平坦，陽光充足，曾經有很多用天然生曬法生產鼓油的醬園。", sl: [SL-GAL-005], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-354, en: "Pictured here is the \"Tiu Yuen Soy Sauce Factory,\" one of the earliest soy sauce factories established in the northern part of Kwu Tung, within the premises managed by the Ho Tung family. In the photo, fermented soybeans and wheat flour are poured into a sauce vat, covered with a conical lid woven from bamboo that is both waterproof and breathable, and left outdoors to ferment.", zh: "圖為「調源醬油食品廠」，是最早立足古洞北的醬油廠之一，位處何東家族經營的煙寮範圍內。圖為發酵的黃豆與麥麵粉倒入醬缸內，覆上既防水又透氣的竹織錐型蓋，放置室外發酵。", sl: [SL-GAL-005], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+    # its caption card P09 (the author, 2026-11-28, decision 1: one click per picture): the card's page comes with this read;
+    # the card stays on the wall, not clickable (its own read, line dlg-lhtwc-present-420, retired, never re-used)
+    notebook:
+      id: nb-card-p09
+      title: "Caption card: Kwu Tung sun-drying Soy Sauce Factory (1962)"
+      summary_zh: "古洞地勢平坦，陽光充足，曾經有很多用天然生曬法生產鼓油的醬園。圖為「調源醬油食品廠」，是最早立足古洞北的醬油廠之一，位處何東家族經營的煙寮範圍內。圖為發酵的黃豆與麥麵粉倒入醬缸內，覆上既防水又透氣的竹織錐型蓋，放置室外發酵。"
+      summary: "Kwu Tung, with its flat terrain and ample sunlight, used to be home to many soy sauce factories that produced soy sauce using natural sun-drying methods. Pictured here is the \"Tiu Yuen Soy Sauce Factory,\" one of the earliest soy sauce factories established in the northern part of Kwu Tung, within the premises managed by the Ho Tung family. In the photo, fermented soybeans and wheat flour are poured into a sauce vat, covered with a conical lid woven from bamboo that is both waterproof and breathable, and left outdoors to ferment."
+      sl: [SL-GAL-005]
+      tier: inferred
+      src_note: "The card's own text, word for word (transcribed by Claude from the author's photo of 1 Aug 2026; the exhibition makers' text, credited)."
+      from_lines: [dlg-lhtwc-present-353, dlg-lhtwc-present-354]
+  plaque_gallery_14:   # the last frame, at the corner before the gardens
+    title: { en: "The centre, 1962", zh: 醫局舊貌 }   # (quoted 2026-11-20: unquoted, the comma cut the title to "The centre")
+    lines:
+      - { id: dlg-lhtwc-present-330, en: "This building, in 1962: pale walls, the ridge ends curled up, chimneys, a field gate open on the drive. The same name over the door.", zh: "一九六二年嘅呢座屋：淺色牆，屋脊兩頭翹起，幾支煙囱，車路口道閘打開咗。門楣上嘅名，同而家一樣。", sl: [SL-LHTWC-055, SL-LHTWC-032, SL-LHTWC-033], tier: sourced, epoch: present, note_by: claude, zh_by: claude }   # was draft id 320 (clashed with the tree pair)
+      - { id: dlg-lhtwc-present-331, en: "In those years it took maternity cases only. For an accident, there was nothing closer.", zh: "嗰幾年呢度淨係睇產科；跌親撞親，附近都冇第二度可以睇。", sl: [SL-LHTWC-051, SL-LHTWC-062], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-457, if: game.heard_bench, en: "The pond man's mother had all her children in it.", zh: "養魚佬阿媽幾個仔女，都係喺呢度出世。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the fish pond worker is a dramatised composite. That the centre was mainly for mothers and babies until 1973 is sourced (SL-LHTWC-019, SL-LHTWC-054).", epoch: present, note_by: claude, zh_by: claude }   # 2026-11-25, proposal 11
+      # the card beside it, word for word, read here again (the author, 2026-12-10: "go back to making present day text read all the information from the plaque instead of hiding it in the notebook"); its page stays too
+      - { id: dlg-lhtwc-present-359, en: "\"Lady Ho Tung Welfare Center\" was officially put into service in 1934 and was one of the first rural clinics built in the New Territories.", zh: "「何東夫人醫局」於1934年正式投入服務，是首批在新界興建的鄉郊診所之一。", sl: [SL-GAL-007], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-360, en: "In early 20th-century Hong Kong, medical services were severely inadequate, and childbirth was mostly attended by traditional midwives (known as \"Jyp Ma\") at home. The situation was even worse in remote areas of the New Territories. Home births posed hygiene issues, and due to a lack of knowledge in infant care, a significant number of babies died, and some women lost their lives during childbirth.", zh: "20世紀初的香港，醫療服務嚴重不足，分娩多由傳統產婆（執媽）在家接生，在新界偏遠地區情況更甚。在家分娩有衛生問題，婦女也缺乏幼兒照顧知識，因而當時有大量嬰兒夭折，部份婦女也死於分娩。", sl: [SL-GAL-007], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-361, en: "Lady Margaret Mak Sau Ying, recognized the need for Western medical services for pregnant women. In 1932, she donated the HKD 100,000 golden wedding anniversary gift from her husband, Sir Robert Ho Tung, along with the site, to the government. The \"Lady Ho Tung Welfare Center\" was built for childbirth and child care purposes.", zh: "麥秀英關注到產婦對西式醫療的需求，1932年將丈夫何東送贈的十萬元金婚紀念禮金，連同現醫局所處地段一併捐予政府，興建醫局作接生和兒童護理之用。", sl: [SL-GAL-007], tier: inferred, epoch: present, quote: card, transcribed_by: claude, lens_note: "The card's own date, shown as the card says. The record has 1931 for the gift (SL-TEN-048, SL-LHTWC-001, SL-LHTWC-002)." }   # lens_note: 2026-11-24 review
+    # its caption card P13 (the author, 2026-11-28, decision 1: one click per picture): the card's page comes with this read;
+    # the card stays on the wall, not clickable (its own read, line dlg-lhtwc-present-422, retired, never re-used)
+    notebook:
+      id: nb-card-p13
+      title: "Caption card: Lady Ho Tung Welfare Center Previous Appearance (1962)"
+      summary_zh: "「何東夫人醫局」於1934年正式投入服務，是首批在新界興建的鄉郊診所之一。20世紀初的香港，醫療服務嚴重不足，分娩多由傳統產婆（執媽）在家接生，在新界偏遠地區情況更甚。在家分娩有衛生問題，婦女也缺乏幼兒照顧知識，因而當時有大量嬰兒夭折，部份婦女也死於分娩。麥秀英關注到產婦對西式醫療的需求，1932年將丈夫何東送贈的十萬元金婚紀念禮金，連同現醫局所處地段一併捐予政府，興建醫局作接生和兒童護理之用。"
+      summary: "\"Lady Ho Tung Welfare Center\" was officially put into service in 1934 and was one of the first rural clinics built in the New Territories. In early 20th-century Hong Kong, medical services were severely inadequate, and childbirth was mostly attended by traditional midwives (known as \"Jyp Ma\") at home. The situation was even worse in remote areas of the New Territories. Home births posed hygiene issues, and due to a lack of knowledge in infant care, a significant number of babies died, and some women lost their lives during childbirth. Lady Margaret Mak Sau Ying, recognized the need for Western medical services for pregnant women. In 1932, she donated the HKD 100,000 golden wedding anniversary gift from her husband, Sir Robert Ho Tung, along with the site, to the government. The \"Lady Ho Tung Welfare Center\" was built for childbirth and child care purposes."
+      sl: [SL-GAL-007]
+      tier: inferred
+      src_note: "The card's own text, word for word (transcribed by Claude from the author's photo of 1 Aug 2026; the exhibition makers' text, credited). The card's own date, shown as the card says. The record has 1931 for the gift (SL-TEN-048, SL-LHTWC-001, SL-LHTWC-002)."
+      from_lines: [dlg-lhtwc-present-359, dlg-lhtwc-present-360, dlg-lhtwc-present-361]
+  # ---- the caption cards (02, 03, 05, 07, 09, 12, 13) are no longer clickable (the author, 2026-11-28, decision 1 of
+  # docs/garden_reads_2026-11-28.md: "1 yes"): each card's page (its own text, word for word, transcribed_by claude; the
+  # exhibition makers' text, credited) is given by the picture it hangs beside. Card lines 416-422 retired, never re-used.
+  plaque_gallery_17:   # the Tung Ying Hok Po entrance (the author's recreation, still_gallery_tungying_recreation), the frame over
+                       # cards P05/P06. Clickable from 2026-11-28 (the author: "why isnt the Tung Ying Hok Po picture not clickable?");
+                       # the card P05's read (line 418, retired) and its page move here. No marker in the export yet (targets below)
+    title: { en: "Tung Ying Hok Po (1962)", zh: "東英學圃（1962）" }
+    lines:
+      - { id: dlg-lhtwc-present-474, en: "A stone gatepost and an iron gate standing open. A bicycle leans by it; a dirt track runs on between rows of trees.", zh: "一條石門柱，一道鐵閘打開咗。閘邊挨住架單車；一條泥路喺兩行樹中間一直伸入去。", sl: [SL-GAL-003], tier: inferred, epoch: present, note_by: claude, zh_by: claude }   # read from the author's recreation
+      - { id: dlg-lhtwc-present-475, en: "Lady Ho Tung's experimental farm, founded in 1912, the card says. Its name joins one character from Ho Tung's name and one from hers.", zh: "張咭話，呢度係何東夫人一九一二年創辦嘅實驗農場。「東英」兩個字，何東個名攞一個，佢個名攞一個。", sl: [SL-GAL-003], tier: inferred, epoch: present, note_by: claude, zh_by: claude, lens_note: "The card's own text (SL-GAL-003), not checked against another source. The farm stood west of Kam Tsin, not on this site." }
+      # the card beside it, word for word, read here again (the author, 2026-12-10: "go back to making present day text read all the information from the plaque instead of hiding it in the notebook"); its page stays too
+      - { id: dlg-lhtwc-present-346, en: "The entrance of \"Tung Ying Hok Po\" is shown in the picture. Also known as \"Sheung Shui Ho Tung Garden,\" Tung Ying Hok Po is located west of Kam Tsin Village in Sheung Shui. It was an experimental farm founded by Lady Margaret Mak Sau Ying in 1912.", zh: "圖為「東英學圃」的入口。「東英學圃」又名「上水何東花園」，位於上水古洞金錢村以西，是麥秀英於1912年創辦的實驗農場。", sl: [SL-GAL-003], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-347, en: "The name \"Tung Ying\" was derived from combining one character from each of the names Ho Tung and Mak Sau Ying. The farm cultivated crops such as peanuts, sugarcane, and rice. It also raised silkworms for silk production and kept chickens, ducks, and pigs.", zh: "「東英」二字，是由何東與麥秀英名字中各取一字。農場曾種植的農作物包括：花生、甘蔗、水稻等；也養蠶作抽絲剝繭，以及飼養雞、鴨、豬等。", sl: [SL-GAL-003], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-348, en: "During that time, most areas in the New Territories lacked electricity supply. Mak Sau Ying installed a generator in Hok Po and constructed two comprehensive buildings that included studios, kitchens, dormitories, and meeting rooms. The farm had electric lights, fans, and electric heaters.", zh: "當時新界大部分地區沒有電力供應，麥秀英卻為學圃安裝了發電機，建設了兩座設有工作室、廚房、宿舍、會議室的綜合大樓，農場內有電燈、電風扇和電暖爐等設備。", sl: [SL-GAL-003], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-349, en: "In 1924, Tung Ying Hok Po represented Hong Kong at the British Empire Exhibition held in Wembley, showcasing techniques for sericulture and silk reeling. In 1927, Tung Ying Hok Po organized the Hong Kong Agricultural Exhibition, which attracted over a hundred exhibitors from areas like the Northern District, Tai Po, and Lantau Island. The exhibition facilitated exchanges on rice, fruits, vegetables, and agricultural cultivation techniques.", zh: "1924年，「東英學圃」代表香港參加了英國溫布萊舉行的大英帝國展覽會，展示種桑養蠶、抽絲剝繭的技術。1927年，東英學圃舉辦了香港農業展覽會，有超過一百個來自北區、大埔、大嶼山等地的參展商參加，展示稻米、水果、蔬菜等農產品和其種植技術。", sl: [SL-GAL-003], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+      - { id: dlg-lhtwc-present-350, en: "According to the will of Sir Robert Ho Tung, the property was bequeathed to his son Ho Sei Lai, with the wish to preserve the name \"Tung Ying Hok Po.\" In 1989, Ho Hung Cheung, the grandson of Ho Tung, sold the land of Tung Ying Hok Po to Sun Hung Kai Properties, which developed it into a low-density residential project called the \"Valais\".", zh: "何東在遺囑中將此地留給兒子何世儉，並希望他保留「東英學圃」的名稱。1989年，何東長孫何鴻章將「東英學圃」土地賣予新地，發展成低密度住宅項目「天巒」。", sl: [SL-GAL-003], tier: inferred, epoch: present, quote: card, transcribed_by: claude }
+    # its caption cards P05 (English) and P06 (Chinese) hang under it, not clickable; P05's page comes with this read
+    notebook:
+      id: nb-card-p05
+      title: "Caption card: Tung Ying Hok Po (1962)"
+      summary_zh: "圖為「東英學圃」的入口。「東英學圃」又名「上水何東花園」，位於上水古洞金錢村以西，是麥秀英於1912年創辦的實驗農場。「東英」二字，是由何東與麥秀英名字中各取一字。農場曾種植的農作物包括：花生、甘蔗、水稻等；也養蠶作抽絲剝繭，以及飼養雞、鴨、豬等。當時新界大部分地區沒有電力供應，麥秀英卻為學圃安裝了發電機，建設了兩座設有工作室、廚房、宿舍、會議室的綜合大樓，農場內有電燈、電風扇和電暖爐等設備。1924年，「東英學圃」代表香港參加了英國溫布萊舉行的大英帝國展覽會，展示種桑養蠶、抽絲剝繭的技術。1927年，東英學圃舉辦了香港農業展覽會，有超過一百個來自北區、大埔、大嶼山等地的參展商參加，展示稻米、水果、蔬菜等農產品和其種植技術。何東在遺囑中將此地留給兒子何世儉，並希望他保留「東英學圃」的名稱。1989年，何東長孫何鴻章將「東英學圃」土地賣予新地，發展成低密度住宅項目「天巒」。"
+      summary: "The entrance of \"Tung Ying Hok Po\" is shown in the picture. Also known as \"Sheung Shui Ho Tung Garden,\" Tung Ying Hok Po is located west of Kam Tsin Village in Sheung Shui. It was an experimental farm founded by Lady Margaret Mak Sau Ying in 1912. The name \"Tung Ying\" was derived from combining one character from each of the names Ho Tung and Mak Sau Ying. The farm cultivated crops such as peanuts, sugarcane, and rice. It also raised silkworms for silk production and kept chickens, ducks, and pigs. During that time, most areas in the New Territories lacked electricity supply. Mak Sau Ying installed a generator in Hok Po and constructed two comprehensive buildings that included studios, kitchens, dormitories, and meeting rooms. The farm had electric lights, fans, and electric heaters. In 1924, Tung Ying Hok Po represented Hong Kong at the British Empire Exhibition held in Wembley, showcasing techniques for sericulture and silk reeling. In 1927, Tung Ying Hok Po organized the Hong Kong Agricultural Exhibition, which attracted over a hundred exhibitors from areas like the Northern District, Tai Po, and Lantau Island. The exhibition facilitated exchanges on rice, fruits, vegetables, and agricultural cultivation techniques. According to the will of Sir Robert Ho Tung, the property was bequeathed to his son Ho Sei Lai, with the wish to preserve the name \"Tung Ying Hok Po.\" In 1989, Ho Hung Cheung, the grandson of Ho Tung, sold the land of Tung Ying Hok Po to Sun Hung Kai Properties, which developed it into a low-density residential project called the \"Valais\"."
+      sl: [SL-GAL-003]
+      tier: inferred
+      src_note: "The card's own text, word for word (transcribed by Claude from the author's photo of 1 Aug 2026; the exhibition makers' text, credited)."
+      from_lines: [dlg-lhtwc-present-346, dlg-lhtwc-present-347, dlg-lhtwc-present-348, dlg-lhtwc-present-349, dlg-lhtwc-present-350]
+  hs_tree_courtyard:   # both eras: the 1982 sapling (dlg-lhtwc-1982-218); the author placed it on MVI_5511, 2026-11-12
+    title: { en: Star fruit tree, zh: 楊桃樹 }
+    label: { text: Look }   # a place or a plant (the author, 2026-11-28, decision 4: "Read" for words, "Look" for places)
+    title_when:
+      - { if: not game.planted_tree, title: { en: "End of the walkway", zh: 走廊盡頭 } }
+    lines:
+      # the planting quest (2026-11-15): planted in 1982 -> 476, 414, 321 (2026-11-28; was 362, 320, 414, 321); not planted -> 363 only: no tree grew (the
+      # author's choice: a counterfactual, the lens gives the record)
+      - { id: dlg-lhtwc-present-476, if: game.planted_tree, en: "You staked a young tree here once, for an old woman. A star fruit tree now, its trunk still slim, a fruit hanging in it.", zh: "你以前喺度幫一個阿婆種過一棵樹仔，用竹撐住。而家係一棵楊桃樹，樹幹仲係幼幼哋，樹上吊住個楊桃。", sl: [SL-LHTWC-065], tier: dramatised, lens_note: "A star fruit tree does stand here (SL-LHTWC-065, the author's photos of 1 Aug 2026). No source we have says who planted it.", epoch: present, note_by: claude, zh_by: claude }   # 2026-11-28 (the author, decision 5: "do 5 too"): lines 362 and 320 in one box, retired, never re-used; the fruit answers the old woman's "One day it'll bear fruit" (dlg-lhtwc-1982-181)
+      - { id: dlg-lhtwc-present-363, if: not game.planted_tree, en: "Bare earth by the paving at the end of the walkway. Nothing ever grew here.", zh: "走廊盡頭石板地側邊，一笪泥地，從來冇嘢生過。", sl: [SL-LHTWC-065], tier: counterfactual, lens_note: "In reality a slim star fruit tree stands here, its plate reading Carambolo 楊桃 (SL-LHTWC-065, the author's photos of 1 Aug 2026). You did not plant one in 1982, so in this game none grew.", epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-414, if: game.planted_tree, en: "At its foot, a grey stub of bamboo. Higher up, a ring in the bark where string once held it.", zh: "樹腳有截灰色竹頭；高啲，樹皮上有一圈痕，係以前綁繩嘅位。", sl: [], tier: dramatised, lens_note: "The stub and the ring are the game's, from your planting in 1982. No source we have says who planted the real tree (SL-LHTWC-065 records the tree).", epoch: present, note_by: claude, zh_by: claude }   # 2026-11-24: the stake, shown (test_scene present_stake)
+      - { id: dlg-lhtwc-present-321, if: game.planted_tree, en: "A painted plate on the trunk: Carambolo, 楊桃.", zh: "樹幹上面掛住塊手繪木牌：Carambolo，楊桃。", sl: [SL-LHTWC-065], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_carambola_plate }
+  hs_starfruit_fallen:   # the fallen star fruit (2026-11-26; items: starfruit above): offered only if the tree was planted and the
+                         # fruit is still there. "Pick up": the line, then the item's own words; then, if the player has met the
+                         # ecologist and she is standing within 20 m, she calls out (her box starfruit_seen, once)
+    title: { en: Star fruit, zh: 楊桃 }
+    label: { text: Pick up }
+    if: [game.planted_tree, not game.has_starfruit]
+    page_only: true      # not on the 1982 page's present view (reads_eras): its node and the ecologist are this page's
+    then_call: { character: ch-ecologist, box: starfruit_seen, if: [ch-ecologist.met_before, not ch-ecologist.told_starfruit_seen, not game.gave_starfruit], range_m: 20 }
+    lines:
+      - { id: dlg-lhtwc-present-465, en: "A ripe star fruit has dropped at the foot of the tree. You pick it up.", zh: "樹腳跌咗個熟楊桃。你執起佢。", sl: [], tier: dramatised, lens_note: "A star fruit does hang in the real tree (SL-LHTWC-065, the author's photos of 1 Aug 2026). This fallen one, and the tree being the one you planted, are the game's.", epoch: present, note_by: claude, zh_by: claude, cue: { event: { give_item: starfruit }, at: end } }
+  plaque_name_panel:   # both eras: 1982 reads 200-201
+    title: { en: Name panel, zh: 名牌 }
+    lines:
+      - { id: dlg-lhtwc-present-322, en: "You stop under the door and look up. The same letters: LADY HO TUNG WELFARE CENTRE, 何東麥夫人醫局.", zh: "你喺門口停低，抬頭望。同一樣嘅字：何東麥夫人醫局，LADY HO TUNG WELFARE CENTRE。", sl: [SL-LHTWC-032], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      # dlg-lhtwc-present-323 ("The doors under it are shut.") retired 2026-11-25: the doors are tried at their own read
+      # (try_door_front, below). One fact, one owner; id never re-used
+  hs_grandmother_spot:   # the 1982 echo, at the paddy ring's south edge (moved to the ring, the author, 2026-11-16; the same-spot mirror is dropped)
+    title: { en: Here, zh: 呢度 }
+    label: { text: Look }   # a place or a plant (the author, 2026-11-28, decision 4: "Read" for words, "Look" for places)
+    lines:
+      # 2026-11-25 (the author: "fix the paddy reading edge if we dont meet her"): the old woman is recalled only by a player who
+      # met her (game.met_old_woman: her greeting or her call-back), and by what she said on every route ("Hey you!", 靚仔);
+      # "sent you to the front door" was true of her call-back route alone
+      - { id: dlg-lhtwc-present-326, en: "Rice in a concrete ring where the lawn was.", zh: "以前係草地，而家一圈石屎圍住啲禾。", sl: [SL-LHTWC-067, SL-LHTWC-060], tier: inferred, lens_note: "The ring and its rice are in the author's photographs of 1 Aug 2026 (SL-LHTWC-067). No source records the grounds as they were in 1982 (SL-LHTWC-060): the lawn of the 1982 scene is read off the aerial photograph of December 1982.", epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-431, if: game.met_old_woman, en: "An old woman rested near here once. \"Hey you!\" she called.", zh: "曾經有個阿婆喺呢度附近歇腳，大聲叫住你：「靚仔！」", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the old woman is dramatised from the ecologist's account of her grandmother.", epoch: present, note_by: claude, zh_by: claude }
+  plaque_nature_panel:   # the author, 2026-11-12: the indoor ecology panel (P16) becomes a plate OUTSIDE, its text in English and
+                         # Chinese, with the author's own photo of a hill (the panel's picture is the exhibition's, not shown)
+    title: { en: Plate, zh: 牌 }
+    lines:
+      - { id: dlg-lhtwc-present-332, en: "A plate by the garden asks: Do you know Hong Kong's nature? 你認識香港的自然生態嗎？", zh: "花園邊一塊牌問：你認識香港的自然生態嗎？Do you know Hong Kong's nature?", sl: [SL-GAL-008], tier: inferred, epoch: present, note_by: claude, zh_by: claude, image: still_hill_present }
+      - { id: dlg-lhtwc-present-333, en: "It counts the kinds: 570 birds, 245 butterflies, 130 dragonflies, 25 amphibians.", zh: "上面數住：570種鳥類、245種蝴蝶、130種蜻蜓、25種兩棲類。", sl: [SL-GAL-008], tier: inferred, epoch: present, note_by: claude, zh_by: claude, image: still_hill_present }
+
+  # ---- the gardens' things (2026-11-15 overnight, the author's direction after the class review: interaction "with some of
+  # the items, especially the rice paddies and the invasive apple snail ... the eggs, which should be shown"). DRAFT
+  # (note_by: claude). Titles are the garden leaflet's names (SL-LHTWC-068).
+  hs_paddy_ring:   # the apple snail task. First visit: you look, then knock the egg clusters into the water (set_flag
+    range_m: 6.5          # the marker is at the ring's centre (radius 4.8 m): the prompt shows from its edge (2026-11-15)
+                   # game.eggs_cleared plays the discovery jingle); after that the read changes. The pond worker's 1982
+                   # rumour (ch-pond-worker snail, game.heard_snail) is paid off here; 367 is skipped once the ecologist has told it (box snail). Lines are picked when the read
+                   # opens, so the whole task plays in one visit. Images: the author's photos (media/manifest.json)
+    title: { en: Paddy field, zh: 稻米田 }
+    label: { text: Look }   # before and after the eggs (2026-11-28, decision 4; was Look only before game.eggs_cleared)
+    lines:
+      - { id: dlg-lhtwc-present-364, if: not game.eggs_cleared, en: "Rice stands in muddy water inside the concrete ring. Low on the stems, a flash of bright pink.", zh: "石屎圈入面，禾苗企喺泥水度。禾稈下截，有啲好鮮嘅粉紅色。", sl: [SL-LHTWC-067], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_paddy_ring }
+      - { id: dlg-lhtwc-present-365, if: not game.eggs_cleared, en: "You crouch. Clusters of pink eggs cling to the stems, just above the water.", zh: "你踎低睇真啲：一嚿嚿粉紅色嘅卵，黐住啲禾稈，啱啱喺水面上面。", sl: [SL-LHTWC-067, SL-FARM-052], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_apple_snail_eggs }
+      - { id: dlg-lhtwc-present-366, if: [game.heard_snail, not game.eggs_cleared], en: "Apple snail eggs: the big snail from abroad the pond worker heard about, years ago. It came after all.", zh: "係福壽螺卵：就係當年魚塘嗰位大叔聽人講嘅外國大田螺。佢真係嚟咗。", sl: [SL-FARM-051], tier: dramatised, epoch: present, note_by: claude, zh_by: claude, image: still_apple_snail_eggs }
+      - { id: dlg-lhtwc-present-367, if: [not game.heard_snail, not game.eggs_cleared, not ch-ecologist.told_snail], en: "Apple snail eggs. A snail from South America, it reached Hong Kong in the early 1980s.", zh: "係福壽螺卵。福壽螺原產南美洲，一九八零年代初先傳到香港。", sl: [SL-FARM-051], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_apple_snail_eggs }
+      - { id: dlg-lhtwc-present-368, if: not game.eggs_cleared, en: "Each cluster hatches in a week or two. In many countries of south-east Asia, this snail is a serious pest of rice.", zh: "每嚿卵一兩個禮拜就孵得出。喺東南亞好多國家，福壽螺都係禾田嘅大害。", sl: [SL-FARM-054, SL-FARM-053], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_apple_snail_eggs }
+      # dlg-lhtwc-present-369 retired 2026-11-17: it knocked all eight at once (cue set_flag game.eggs_cleared); now one at a time (knock:)
+      - { id: dlg-lhtwc-present-395, if: not game.eggs_cleared, en: "They come off with a thumb, one cluster at a time.", zh: "用手指就撥得落，一嚿一嚿咁嚟。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-370, if: game.eggs_cleared, en: "The rice stems are clean of pink. For now.", zh: "啲禾稈而家一點粉紅都冇。暫時啫。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude, image: still_paddy_ring }
+      - { id: dlg-lhtwc-present-371, if: [game.eggs_cleared, not ch-ecologist.told_snail], en: "Picking them off by hand is one way rice farmers keep the snail down.", zh: "用人手一隻隻執走，係耕禾田嘅人壓住福壽螺嘅一個辦法。", sl: [SL-FARM-056], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_paddy_ring }
+  hs_rice_sign:   # the paddy ring's name board (the author, 2026-11-15: readable and clickable). Marker at the board, SW of the
+    range_m: 2.5  # ring (make_scene_lhtwc_present RICE_SIGN, step markers). 2.5 m (the author, 2026-11-15; was 1.8, which showed only within 1.5 m); the prompt nearest the view's centre wins, so the ring's still shows when facing the ring
+    title: { en: Name board, zh: 名牌 }
+    call: { character: ch-ecologist, box: rice, if: [ch-ecologist.met_before, not ch-ecologist.told_rice] }   # she tells the rice in the shade, once (the author, 2026-11-30: "most important to me is the information about the rice and shade, and how birds still come"); after that the board's own line
+    lines:
+      - { id: dlg-lhtwc-present-382, en: "A varnished board on a stake: 稻米田, paddy field. Below, in small letters: Sik Sik Yuen Lady Ho Tung Welfare Centre Eco-Learn Institute.", zh: "一塊上咗油嘅木牌插喺度，凸起嘅木字寫住「稻米田」。下面細字：嗇色園何東夫人醫局．生態研習中心。", sl: [SL-LHTWC-072], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_rice_sign }   # shortened 2026-11-28 (decision 5; was 191 letters, the board's Chinese name twice in the English)
+  hs_herb_sign:   # the herb garden's name board, made like the rice board (the author, 2026-11-15): the same board's back shows
+    range_m: 2.5  # in MVI_5511 0:04-0:08. Marker at the board (make_scene_lhtwc_present HERB_SIGN, step dress)
+    title: { en: Name board, zh: 名牌 }
+    call: { character: ch-ecologist, box: herb_garden, if: [ch-ecologist.met_before, not ch-ecologist.told_herbs] }   # she calls out her own line about it, once (2026-11-25)
+    lines:
+      - { id: dlg-lhtwc-present-383, en: "A varnished board on a post: 中藥園圃, Chinese medicinal herb garden, in raised wooden characters. Underneath, a band of small dark lettering.", zh: "一塊上咗油嘅木牌插喺度：凸起嘅木字寫住「中藥園圃」。下面有一行細細嘅黑字。", sl: [SL-LHTWC-074], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_herb_sign }
+  hs_eco_pond:
+    title: { en: Eco pond, zh: 生態池 }
+    label: { text: Look }   # a place or a plant (the author, 2026-11-28, decision 4: "Read" for words, "Look" for places)
+    lines:
+      - { id: dlg-lhtwc-present-372, en: "Grey boulders and black pebbles ring still, dark water, nearly hidden under floating fern. A ginger lily flowers at one end.", zh: "一圈灰色大石同黑卵石，圍住一池靜靜嘅黑水，水面差唔多俾浮水蕨蓋晒。一頭有棵薑花開緊花。", sl: [SL-LHTWC-069], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-492, en: "The fern on the water is Salvinia natans, a small floating fern with paired round leaves. She says it is native, and that it nearly died out in Hong Kong.", zh: "水面嗰種細蕨係槐葉蘋（Salvinia natans），成對嘅圓葉浮喺水面。佢話係原生嘅，喺香港差啲絕咗種。", sl: [SL-LHTWC-085, SL-ECO-004], tier: sourced, lens_note: "Her words, that it is native and nearly died out here, are told (SL-ECO-004). The species is named in the gardens' operator's own post of 23 Nov 2026 (SL-LHTWC-085), which the author identified as this pond's fern.", epoch: present, note_by: claude, zh_by: claude }   # 2026-11-30 (the author: the pond should name the aquatic fern and the dragonfly; species from their screenshot IMG_1284)
+      - { id: dlg-lhtwc-present-493, en: "A red skimmer, Neurothemis, sits on a boulder with its wings flat. Still water, warm stone, a perch above the fern: this is the dragonflies' favourite place.", zh: "一隻紅蜻（Neurothemis）攤開對翼停喺大石上面。靜水、暖石、浮蕨上面有得停：呢度係蜻蜓最鍾意嘅地方。", sl: [SL-LHTWC-085], tier: dramatised, lens_note: "The dragonflies in the pond scene are the game's own, after the author's photograph of a red skimmer over paddy water at Kwu Tung on 18 Jul 2026 (SL-LHTWC-085); none was photographed at this pond. That they favour this spot is the game's staging.", epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-409, if: ch-pond-worker.heard_fish, en: "The pond man from the bench would have had carp in it.", zh: "換咗當年長櫈上嗰個養魚佬，實會放鯇魚落去。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the fish pond worker is a dramatised composite.", epoch: present, note_by: claude, zh_by: claude }   # 2026-11-24 review
+      - { id: dlg-lhtwc-present-373, if: game.eggs_cleared, en: "You check the rocks at the water's edge for pink. Nothing, today.", zh: "你望吓水邊啲石頭有冇粉紅色。今日冇。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+  hs_fung_shui_wood:   # the leaflet's item 7; the shade is the scene's dressing (handoff 2026-11-12 item 7); its floor is lawn since 2026-11-15 (IMG_5517)
+    title: { en: Fung shui wood, zh: 風水林 }
+    label: { text: Look }   # a place or a plant (the author, 2026-11-28, decision 4: "Read" for words, "Look" for places)
+    lines:
+      - { id: dlg-lhtwc-present-374, en: "Shade, and grass underfoot. The garden's map names this corner Fung Shui Woods, 風水林.", zh: "樹蔭底下，腳底一片草。花園張地圖話呢個角落係風水林。", sl: [SL-LHTWC-068], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+  hs_memorial_garden:  # the leaflet's item 8, placed by the author (2026-11-13); its young trees echo the 1982 planting
+    title: { en: Memorial garden, zh: 紀念園 }
+    label: { text: Look }   # a place or a plant (the author, 2026-11-28, decision 4: "Read" for words, "Look" for places)
+    lines:
+      - { id: dlg-lhtwc-present-477, en: "Young trees with slim trunks, benches by the paving. The garden's map names it 何東夫人紀念園, the Lady Ho Tung Memorial Garden.", zh: "草地上幾棵樹幹幼幼嘅小樹，磚路邊有長櫈。花園張地圖叫呢度做何東夫人紀念園。", sl: [SL-LHTWC-071, SL-LHTWC-068], tier: sourced, epoch: present, note_by: claude, zh_by: claude }   # 2026-11-28 (decision 5): lines 375 and 377 in one box; 376 (the young tree echo) dropped, the star fruit tree owns it. All three retired, never re-used
+  hs_agar_tree:   # the agar tree in the backyard. She tells it herself at her walk's stop there (box native_tree, MVI_5509) since
+                   # 2026-11-25 (2026-11-18 to -25 the read called her lines: call:, removed); before she has, its own first line
+    title: { en: Agar tree, zh: 沉香 }
+    label: { text: Look }   # a place or a plant (the author, 2026-11-28, decision 4: "Read" for words, "Look" for places)
+    range_m: 2.8
+    lines:
+      - { id: dlg-lhtwc-present-397, en: "A young tree on the lawn, its trunk still thin.", zh: "草地上一棵細樹，樹幹仲係幼幼哋。", sl: [], tier: inferred, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-398, if: ch-ecologist.told_agar, en: "An agar tree. Scratch the bark and, as it heals, it makes resin.", zh: "沉香樹。樹皮劃損咗，埋口嗰陣就會生出樹脂。", sl: [SL-ECO-012], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+  hs_farm:        # the farm plots. Her lines here (box farm, MVI_5510) are the last stop of her walk since 2026-11-25 (2026-11-18 to
+                  # -25 the read called them: call:, removed)
+    title: { en: Farm, zh: 農場 }
+    label: { text: Look }   # a place or a plant (the author, 2026-11-28, decision 4: "Read" for words, "Look" for places)
+    range_m: 4.5    # the plots' centre is marked (FARM, +-10 m); the beds spread round it
+    call: { character: ch-ecologist, box: irrigation, if: [ch-ecologist.met_before, not ch-ecologist.told_irrigation] }   # she calls out the gardens' water story, once (the author, 2026-11-30: "she should talk about [irrigation] when you examine the farm"); after that the read's own lines
+    lines:
+      - { id: dlg-lhtwc-present-399, en: "Vegetable beds, and a row of maize.", zh: "幾行菜，仲有一行粟米。", sl: [], tier: inferred, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-408, if: ch-farmer.heard_crops, en: "Greens, the way the farmer on the bench grew them, years ago.", zh: "啲菜，好似當年長櫈上嗰個耕田阿嬸種嗰啲。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the farmer is a dramatised composite.", epoch: present, note_by: claude, zh_by: claude }   # 2026-11-24 review
+
+  # ---- 2026-11-25 (the author, after the gameplay review, work/narrative_check/2026-11-25_present_gameplay/report.md: "do 1.,
+  # 2., then 8 and 9 after. 4. as a look is interesting too"). DRAFT (note_by: claude). The shut building is something to try,
+  # not only to be told: each door answers by what the player did in 1982. That the building is shut at all is the game's
+  # choice (decision 1: "yes"): the lens says what is real (lens_note, SL-LHTWC-078).
+  try_door_east:       # the east door (marker door_exit), at the player's back on arrival from 1982. Its own typed place at handle
+                       # height (targets below): the door markers sit on the floor, where a prompt is out of the view
+    title: { en: East door, zh: 東門 }
+    label:
+      - { text: Try the door }
+    lines:
+      - { id: dlg-lhtwc-present-432, en: "You turn and try the door you came out by. From this side, it does not open.", zh: "你轉身推吓頭先出嚟嗰道門。由呢邊，推唔開。", sl: [], tier: dramatised, lens_note: "In reality the centre is in use: on 1 Aug 2026 its doors stood open and visitors were inside (SL-LHTWC-078, the author's photographs). In this game the building is shut in the present and its rooms are not built (the author, 2026-11-12).", epoch: present, note_by: claude, zh_by: claude, cue: { sound: door_locked } }
+  try_door_front:      # the front door under the name panel (marker door_entrance; was reads_parked hs_door_front, line 327)
+    title: { en: Front door, zh: 正門 }
+    label:
+      - { text: Try the door }
+    lines:
+      - { id: dlg-lhtwc-present-327, en: "The same stone step. You push at the doors. Shut fast, and no one is queuing.", zh: "同一級石階。你推吓道門：閂實咗，亦都冇人排隊。", sl: [], tier: dramatised, lens_note: "In reality the centre is in use: on 1 Aug 2026 its doors stood open and visitors were inside (SL-LHTWC-078, the author's photographs). In this game the building is shut in the present and its rooms are not built (the author, 2026-11-12).", epoch: present, note_by: claude, zh_by: claude, cue: { sound: door_locked } }
+      - { id: dlg-lhtwc-present-433, en: "The clinic closed in 2005, when its roof had got too bad.", zh: "二〇〇五年，屋頂殘到用唔得，醫局就停咗。", sl: [SL-LHTWC-024], tier: sourced, lens_note: "The 2017 heritage study gives 2005 and the roof (SL-LHTWC-024). A government report of 2013 still called the building a working out-patient clinic (SL-LHTWC-047): the two sources disagree, and the heritage study is followed here.", epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-434, if: ch-nurse.met_before, en: "Number forty-four. Nobody is calling.", zh: "四十四號。冇人叫。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the nurse and queue card forty-four are invented (SL-LHTWC-059).", epoch: present, note_by: claude, zh_by: claude }
+  hs_garage_present:   # the Bungalow's garage, where the crate stood in 1982 (sc-lhtwc-1982 hs_garage_crate; targets below)
+    title: { en: Garage, zh: 車房 }
+    label:
+      - { text: Try the door }
+    lines:
+      - { id: dlg-lhtwc-present-435, en: "The Bungalow's garage, built for the clinic's ambulance. Shut, like the rest.", zh: "平房嘅車房，當年起嚟泊醫局架救護車。同其他門一樣，閂埋咗。", sl: [SL-LHTWC-007], tier: sourced, lens_note: "The garage and its ambulance are the 1932 works' (SL-LHTWC-007). In reality the centre is in use: on 1 Aug 2026 its doors stood open and visitors were inside (SL-LHTWC-078, the author's photographs). In this game the building is shut in the present and its rooms are not built (the author, 2026-11-12).", epoch: present, note_by: claude, zh_by: claude, cue: { sound: door_locked } }
+      - { id: dlg-lhtwc-present-436, if: game.returned_crate, en: "A crate of empty soy sauce bottles stood in here once. You carried it in to the woman from the yards.", zh: "呢度以前擺過一箱豉油空樽。係你搬咗入去俾醬園嗰個阿嬸嘅。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: nothing records what stood in the garage in 1982. The crate and the soy sauce worker are dramatised.", epoch: present, note_by: claude, zh_by: claude }
+  # the Bungalow's courtyard, the one door in the present that opens (kit_present.py part courtyard). The author, 2026-11-27:
+  # the sauce-vat picture "inside the courtyard on the wall ... to reward players for going in here", on the west wall, the
+  # door's side, left of the door as you face it (the vats' side); and "a readable icon on the soy sauce vats ... if you
+  # moved the soy sauce crate in 1982 it recalls that you did that". The picture is drawn by the page (page file frames:)
+  # hs_court_picture (2026-11-27, the courtyard's "second print"): retired the same day when the soy sauce pair itself moved
+  # into the courtyard (the author: "remove the old soy sauce plaque and picture ... so there isnt a duplicate"); the
+  # picture and card are read at plaque_gallery_10 and _09 (typed targets below). dlg-lhtwc-present-469 retired, never re-used
+  hs_vat_lids:   # the vats and lids at the courtyard's south wall (IMG_5538; marker from kit_present.py part courtyard, in the 26 Nov bake)
+    title: { en: Vats and lids, zh: 醬缸同竹蓋 }
+    label: { text: Look }
+    page_only: true      # its marker is this page's glb (the 1982 page's present view has none)
+    lines:
+      - { id: dlg-lhtwc-present-470, en: "Two glazed sauce vats, one upside down, and three woven lids: two stacked on the floor, one on the other vat.", zh: "兩個上釉醬缸，一個反轉咗；三個竹織尖蓋，兩個疊喺地下，一個冚喺另一個缸上面。", sl: [SL-LHTWC-079], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-471, if: game.returned_crate, en: "In 1982 you carried a crate of empty soy sauce bottles to the woman from the yards. Back to vats like these.", zh: "一九八二年，你幫醬園嗰個阿嬸搬咗一箱豉油空樽。就係返去呢啲缸度。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the crate and the soy sauce worker are dramatised. These vats are real (SL-LHTWC-079), but not hers.", epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-472, if: [game.has_crate, not game.returned_crate], en: "In 1982 you picked up a crate of empty soy sauce bottles in the garage. Did it ever get back to the yards?", zh: "一九八二年，你喺車房執起過一箱豉油空樽。佢最後有冇返到醬園呢？", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the crate is dramatised. These vats are real (SL-LHTWC-079).", epoch: present, note_by: claude, zh_by: claude }
+
+  # the painted tree plates (proposal 8): parked while their markers stood 18-20 m from their trees; the markers were moved to
+  # the trees on 2026-11-17 (commit a89beae) and again in the garden pass, and are at the trees in the exported scene
+  hs_tree_tag_bauhinia:
+    title: { en: Name plate, zh: 樹牌 }
+    lines:
+      - { id: dlg-lhtwc-present-380, en: "A hand-painted plate on the dark trunk: pink flowers, and 宮粉羊蹄甲. Leaves hide most of the English.", zh: "黑實實嘅樹幹上面釘住塊手繪木牌：畫住粉紅色嘅花，寫住「宮粉羊蹄甲」。英文名俾啲葉遮住咗大半。", sl: [SL-LHTWC-070], tier: sourced, epoch: present, note_by: claude, zh_by: claude , image: still_bauhinia_plate }
+      - { id: dlg-lhtwc-present-494, en: "The Chinese name, 宮粉羊蹄甲, is the orchid tree: Bauhinia variegata. That is the English the leaves hide.", zh: "「宮粉羊蹄甲」就係洋蘭樹，學名 Bauhinia variegata。呢個就係被葉遮住嘅英文名。", sl: [SL-LHTWC-083], tier: inferred, lens_note: "The plate's English half is hidden by leaves in the photograph (SL-LHTWC-070). The name is read from its Chinese and from LandsD's label for the same tree (SL-LHTWC-083).", epoch: present, note_by: claude, zh_by: claude }
+  hs_tree_tag_frangipani:
+    title: { en: Name plate, zh: 樹牌 }
+    lines:
+      - { id: dlg-lhtwc-present-381, en: "A painted plate in the fork of the branches: FRANGIPANI, 雞蛋花, over pink and yellow flowers.", zh: "樹椏中間夾住塊手繪木牌：FRANGIPANI，雞蛋花，畫住粉紅同黃色嘅花。", sl: [SL-LHTWC-070], tier: sourced, epoch: present, note_by: claude, zh_by: claude , image: still_frangipani_plate }
+      - { id: dlg-lhtwc-present-495, en: "Frangipani is the genus Plumeria. The plate gives no species.", zh: "雞蛋花屬於 Plumeria 屬。木牌冇寫係邊一種。", sl: [SL-LHTWC-084], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+  plaque_gallery_11:   # the school's frame (proposal 8): the gallery's one picture of something that ended after 1982 (its marker is
+                       # the export's own since the 27 Nov bake; the typed target retired 2026-11-29)
+    title: { en: School, zh: 學校 }
+    lines:
+      - { id: dlg-lhtwc-present-316, en: "A long, pale school under a gabled roof, three flagpoles on the parapet, the name across it: 古洞公立愛華學校, Kwu Tung Public Oi Wah School.", zh: "一座長長嘅白色校舍，金字頂，女兒牆上三支旗杆，牆上寫住：古洞公立愛華學校。", sl: [SL-GAL-006], tier: inferred, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-317, en: "After the 1983 clearance it lost its pupils. It closed in 2006.", zh: "一九八三年清拆之後，學生少咗；二〇〇六年，學校停辦。", sl: [SL-EST-047], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-437, if: ch-entrance-villager.heard_huts, en: "The summer before that clearance, the old villager's hut was measured and given a number.", zh: "清拆之前嗰個夏天，門口嗰位老村民間寮屋，俾人度過，編咗號。", sl: [SL-TEN-025], tier: dramatised, lens_note: "A callback to the 1982 scene: the old villager is a dramatised composite. The squatter survey of 1982 is real (SL-TEN-025).", epoch: present, note_by: claude, zh_by: claude }
+      # the card beside it, word for word, read here again (the author, 2026-12-10: "go back to making present day text read all the information from the plaque instead of hiding it in the notebook"); its page stays too
+      - { id: dlg-lhtwc-present-355, en: "The \"Kwu Tung Public Oi Wah School\" is located south of Kwu Tung Village. It is one of the primary schools in the area. \"Kwu Tung Public Oi Wah School\" had three generations of school buildings.", zh: "「古洞公立愛華學校」位於古洞村以南，是區內的小學之一。「古洞公立愛華學校」先後有三代校舍。", sl: [SL-GAL-006], tier: inferred, epoch: present, quote: card, transcribed_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-356, en: "The first generation was a semi-private school called \"Yan Wah Lo\" established by Indonesian Chinese immigrant Yeung Ang Yau in 1933. It aimed to provide education opportunities for underprivileged children in the vicinity at affordable tuition fees.", zh: "第一代為半私立學校「Yan Wah Lo」，由印尼華僑 Yeung Ang Yau 於1933年創辦，旨在以低廉學費為附近的貧苦兒童提供教育機會。", sl: [SL-GAL-006], tier: inferred, epoch: present, quote: card, transcribed_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-357, en: "The second generation (depicted in this image) was located next to the Kwu Tung Market and carried on the spirit of \"Yan Wah Lo\" by incorporating the character \"華\" (\"Wah\" in Chinese) to form \"愛華\" (\"Love Wah\" in Chinese). The third generation was situated within Kwu Tung Village.", zh: "第二代校舍（即圖中所見）位於古洞街市旁，承傳「Yan Wah Lo」的精神，取其「華」字，合成「愛華」之名。第三代校舍則位於古洞村內。", sl: [SL-GAL-006], tier: inferred, epoch: present, quote: card, transcribed_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-358, en: "In 2005, the school underwent renovations, including mural paintings on the exterior walls and the installation of a refurbished basketball court. Unfortunately, due to the lack of one student in 2006, the school was forced to close down.", zh: "2005年，學校進行翻新工程，包括在外牆繪畫壁畫及翻新籃球場。可惜於2006年因差一名學生，學校被迫停辦。", sl: [SL-GAL-006], tier: inferred, epoch: present, quote: card, transcribed_by: claude, zh_by: claude }
+    # its caption card P12 (the author, 2026-11-28, decision 1: one click per picture): the card's page comes with this read;
+    # the card stays on the wall, not clickable (its own read, line dlg-lhtwc-present-421, retired, never re-used)
+    notebook:
+      id: nb-card-p12
+      title: "Caption card: \"Kwu Tung Public Oi Wah School\" (1962)"
+      summary_zh: "「古洞公立愛華學校」位於古洞村以南，是區內的小學之一。「古洞公立愛華學校」先後有三代校舍。第一代為半私立學校「Yan Wah Lo」，由印尼華僑 Yeung Ang Yau 於1933年創辦，旨在以低廉學費為附近的貧苦兒童提供教育機會。第二代校舍（即圖中所見）位於古洞街市旁，承傳「Yan Wah Lo」的精神，取其「華」字，合成「愛華」之名。第三代校舍則位於古洞村內。2005年，學校進行翻新工程，包括在外牆繪畫壁畫及翻新籃球場。可惜於2006年因差一名學生，學校被迫停辦。"
+      summary: "The \"Kwu Tung Public Oi Wah School\" is located south of Kwu Tung Village. It is one of the primary schools in the area. \"Kwu Tung Public Oi Wah School\" had three generations of school buildings. The first generation was a semi-private school called \"Yan Wah Lo\" established by Indonesian Chinese immigrant Yeung Ang Yau in 1933. It aimed to provide education opportunities for underprivileged children in the vicinity at affordable tuition fees. The second generation (depicted in this image) was located next to the Kwu Tung Market and carried on the spirit of \"Yan Wah Lo\" by incorporating the character \"華\" (\"Wah\" in Chinese) to form \"愛華\" (\"Love Wah\" in Chinese). The third generation was situated within Kwu Tung Village. In 2005, the school underwent renovations, including mural paintings on the exterior walls and the installation of a refurbished basketball court. Unfortunately, due to the lack of one student in 2006, the school was forced to close down."
+      sl: [SL-GAL-006]
+      tier: inferred
+      src_note: "The card's own English, word for word (transcribed by Claude from the author's photo of 1 Aug 2026); the Chinese is our translation (the Chinese card was not photographed)."
+      from_lines: [dlg-lhtwc-present-355, dlg-lhtwc-present-356, dlg-lhtwc-present-357, dlg-lhtwc-present-358]
+
+  # ---- looks over the edge (proposal 4; the author, 2026-11-25: "4. as a look is interesting too"): the view turns outward
+  # to what replaced the surroundings of 1982. Typed targets (below) until they are markers
+  look_east_wall:
+    title: { en: Over the wall, zh: 圍牆外面 }
+    range_m: 4.5
+    label:
+      - { text: Look over the wall }
+    lines:
+      - { id: dlg-lhtwc-present-438, en: "Over the wall, pale houses among their own trees.", zh: "圍牆外面，樹影之間係一間間淺色嘅屋。", sl: [SL-LHTWC-045], tier: sourced, epoch: present, note_by: claude, zh_by: claude, cue: { camera: view_valais } }
+      - { id: dlg-lhtwc-present-439, en: "A housing estate, called Valais. A card on the verandah says its land was Lady Ho Tung's own farm, Tung Ying Hok Po, sold in 1989.", zh: "係個屋苑，叫天巒。走廊張咭話，嗰笪地以前係何東夫人自己嘅農場「東英學圃」，一九八九年賣咗。", sl: [SL-LHTWC-045, SL-GAL-003], tier: inferred, lens_note: "That Valais borders the site on the east is the 2017 heritage study's (SL-LHTWC-045). That the farm became Valais, and the year 1989, are the exhibition card's own text (SL-GAL-003), not checked against another source.", epoch: present, note_by: claude, zh_by: claude }
+  look_gate_towers:
+    title: { en: Beyond the gate, zh: 閘口外面 }
+    range_m: 4.5
+    label:
+      - { text: Look out }
+    lines:
+      - { id: dlg-lhtwc-present-440, en: "Over the gate and the trees, towers under cranes.", zh: "閘口同樹頂上面，係幾座起緊嘅高樓，上面仲有天秤。", sl: [SL-STL-071], tier: inferred, lens_note: "The towers are drawn as plain massing: footprints traced from the 2025 aerial photograph, heights judged from the author's photographs (inferred). The lot, FSSTL 279, was sold as a private housing site in May 2021 (SL-STL-071).", epoch: present, note_by: claude, zh_by: claude, cue: { camera: view_lot279 } }
+      - { id: dlg-lhtwc-present-441, en: "Across the highway: the new town, going up.", zh: "公路對面：新市鎮，起緊。", sl: [SL-LHTWC-075, SL-STL-071], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-442, if: ch-ecologist.told_village, en: "Your village is on that side.", zh: "你條村就喺嗰邊。", sl: [], tier: dramatised, lens_note: "The player's village is the game's: the player is a villager of Kwu Tung, north of the highway (docs/villager_kit.md).", epoch: present, note_by: claude, zh_by: claude }
+
+  # ---- 2026-11-25, second pass (the author: "1. yes use this image ... lets continue with the recommendations")
+  look_in_side_room:   # the north window east of the front door: the side room, where the soy sauce worker sat in 1982 (her spot
+                       # E 828248.5 N 840344.7; fireplace B E 828249.9 N 840343.5). The picture is the author's (still_fireplace_present)
+    title: { en: Window, zh: 窗 }
+    label:
+      - { text: Look in }
+    lines:
+      - { id: dlg-lhtwc-present-453, en: "You shade your eyes against the glass. The fireplace is still there: olive tiles, a white mantel.", zh: "你用手遮住眼，貼住玻璃望入去。個壁爐仲喺度：橄欖綠色嘅瓷磚，白色嘅爐架。", sl: [SL-LHTWC-078, SL-LHTWC-036], tier: sourced, lens_note: "The photograph was taken inside this room by the author on 1 Aug 2026, not through the glass. In reality the centre is in use: on 1 Aug 2026 its doors stood open and visitors were inside (SL-LHTWC-078, the author's photographs). In this game the building is shut in the present and its rooms are not built (the author, 2026-11-12).", epoch: present, note_by: claude, zh_by: claude, image: still_fireplace_present }
+      - { id: dlg-lhtwc-present-454, en: "Over it now, a television. In front, a trolley of seedlings, soil and dead leaves.", zh: "而家上面掛住部電視。前面一架手推車，擺住樹苗、泥同枯葉。", sl: [SL-LHTWC-078], tier: sourced, epoch: present, note_by: claude, zh_by: claude, image: still_fireplace_present }
+      - { id: dlg-lhtwc-present-455, if: ch-soy-worker.met_before, en: "In 1982 the woman with the cut hand waited in this room.", zh: "一九八二年，隻手割親嗰個阿嬸，就係喺呢間房等。", sl: [], tier: dramatised, lens_note: "A callback to the 1982 scene: the soy sauce worker is a dramatised composite.", epoch: present, note_by: claude, zh_by: claude, image: still_fireplace_present }
+  hs_fern_bed:         # the fern bed in the gap (make_scene AI_BEDS[1]; MVI_5511): she calls out her own lines about the bird's-nest fern, once
+    title: { en: Fern bed, zh: 蕨圃 }
+    label: { text: Look }   # a place or a plant (the author, 2026-11-28, decision 4: "Read" for words, "Look" for places)
+    call: { character: ch-ecologist, box: birds_nest, if: [ch-ecologist.met_before, not ch-ecologist.told_birdsnest] }
+    range_m: 3.2
+    lines:
+      - { id: dlg-lhtwc-present-451, en: "Ferns, thick in the shade: sword ferns, and the broad green rosettes of bird's-nest ferns among them.", zh: "樹蔭底下一大片蕨：劍蕨之間，仲有一棵棵闊葉、好似雀巢咁嘅雀巢蕨。", sl: [SL-ECO-021], tier: inferred, epoch: present, note_by: claude, zh_by: claude }
+  look_insect_hotel:   # the insect hotel at the Bungalow's south wall by the three bins (the author, 2026-12-04: "there should be a new marker on
+                       # the insect box we can click: Look. and then: 'Wow, an insect hotel. Lots of bugs can live here.' or something like that").
+                       # Marker: game/test/sc-lhtwc-present-lit.yaml markers_add until the gardens bake; for the bake,
+                       # tools/blender/lhtwc_present_marker_insect_hotel_2026_12_04.py. The hotel's form is from the author's photos (IMG_5518,
+                       # MVI_5511) but has no source row, and nothing records who built it or what lives in it: no SL-id, no lens read
+    title: { en: Insect hotel, zh: 昆蟲酒店 }
+    label: { text: Look }   # a place or a thing, not words to read (decision 4, 2026-11-28)
+    page_only: true      # its marker is this page's (the 1982 page's present view has none)
+    range_m: 3.2
+    lines:
+      - { id: dlg-lhtwc-present-498, en: "An insect hotel: little rooms of hollow stems, logs, pine cones and twigs.", zh: "一間昆蟲酒店：一格格細細嘅房，塞滿空心草莖、木頭、松果同樹枝。", sl: [], tier: dramatised, lens_note: "The game's own look at the insect hotel, drawn from the author's photographs of 1 Aug 2026 (IMG_5518, MVI_5511). Who built it, and what lives in it, is not recorded.", epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-499, en: "Lots of bugs can live here.", zh: "好多蟲仔都可以喺度住。", sl: [], tier: dramatised, epoch: present, note_by: author, zh_by: claude }   # the author's own words (2026-12-04), "Wow, an" left out (a plain look); a general line, no fact
+
+  # ---- "Look closer" reads for the grounds (proposal 10): the lens's own reads, as 1982 has three
+  lens_grounds:
+    marker: hs_grandmother_spot
+    lens: true
+    title: { en: "The grounds · the record", zh: 園地 · 記錄 }
+    lines:
+      - { id: dlg-lhtwc-present-458, en: "A heritage study of 2017 found the building little altered in eighty years, and its grounds changed a lot: \"from an open space to a forest land\".", zh: "二〇一七年嘅文物影響評估話，座屋八十年嚟冇點改過，但係周圍嘅園地變咗好多：「由空地變成樹林」。", sl: [SL-LHTWC-025], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-459, en: "On the earliest aerial photograph, of 1945, there are fewer trees and more fields round it.", zh: "一九四五年最早嗰張航空照片入面，周圍樹少啲，田多啲。", sl: [SL-LHTWC-016], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-460, en: "No source we have records these grounds as they were in 1982. The lawn you stood on then was read off an aerial photograph.", zh: "我哋手上嘅資料，冇一份記低一九八二年呢個園地係點。你當年企過嗰塊草地，係由航空照片睇出嚟嘅。", sl: [SL-LHTWC-060], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+  lens_name_panel_present:
+    marker: plaque_name_panel
+    lens: true
+    title: { en: "Name panel · the record", zh: 名牌 · 記錄 }
+    lines:
+      - { id: dlg-lhtwc-present-461, en: "The clinic closed in 2005. In December 2009 the building was confirmed a Grade 2 historic building.", zh: "醫局二〇〇五年停辦。二〇〇九年十二月，座屋獲確認為二級歷史建築。", sl: [SL-LHTWC-024, SL-LHTWC-048], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-462, en: "The name on the board by the rice today: Sik Sik Yuen Lady Ho Tung Welfare Centre Eco-Learn Institute.", zh: "而家禾田邊塊木牌上面嘅名：嗇色園何東夫人醫局．生態研習中心。", sl: [SL-LHTWC-072], tier: sourced, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-464, en: "In reality its doors open to visitors. In this game they are shut, and the rooms behind them are not built.", zh: "現實入面，中心係開放俾人參觀嘅。喺呢個遊戲入面，啲門閂咗，入面啲房都冇起到。", sl: [SL-LHTWC-078], tier: sourced, lens_note: "The author was inside on 1 Aug 2026 (SL-LHTWC-078). The shut building is the author's decision for the game (2026-11-12).", epoch: present, note_by: claude, zh_by: claude }
+  hs_plant_building:   # the plant building's door, clickable (the author, 2026-11-30: "this is the plant building. the door is locked"); the lens read below keeps the record's doubt
+    title: { en: Plant building, zh: 機房 }
+    range_m: 6
+    label:
+      - { text: Try the door }
+    lines:
+      - { id: dlg-lhtwc-present-496, en: "This is the plant building: a plain, pale concrete block by the gate.", zh: "呢度係機房：閘口側邊一座平平無奇、淺色嘅石屎屋。", sl: [SL-LHTWC-064], tier: inferred, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-497, en: "You try the steel door. It is locked, and the hum behind it is the only sign that anything inside is running.", zh: "你拉吓道鐵門：鎖咗。門後面嗰下嗡嗡聲，係唯一話俾你知入面有嘢開緊嘅聲音。", sl: [], tier: dramatised, lens_note: "That the door is locked and something hums inside is the game's staging. That a plant building stands here is inferred (SL-LHTWC-064).", epoch: present, note_by: claude, zh_by: claude }
+  lens_plant_building:   # un-parked as a lens read only (was reads_parked hs_plant_building): "this may be it" is the record's own doubt
+    marker: hs_plant_building
+    lens: true
+    range_m: 6
+    title: { en: "Plant building · the record", zh: 機房 · 記錄 }
+    lines:
+      - { id: dlg-lhtwc-present-378, en: "A plain, pale concrete block by the gate.", zh: "閘口側邊一座平平無奇、淺色嘅石屎屋。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-379, en: "A 2017 heritage study proposed swapping a steel shelter for a new annex, for services and toilets. This may be it.", zh: "二〇一七年一份文物影響評估建議拆咗一個鐵棚，起過一座附翼放機房同廁所。可能就係呢座。", sl: [SL-LHTWC-064], tier: inferred, epoch: present, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-present-463, en: "A metal shelter was put up at this entrance in 2000. It is gone.", zh: "二〇〇〇年，呢個入口起過一個鐵棚。而家冇咗。", sl: [SL-LHTWC-023, SL-LHTWC-064], tier: inferred, lens_note: "The shelter of 2000 is sourced (SL-LHTWC-023), and its removal was proposed in 2017 (SL-LHTWC-064). That it is gone is read from the author's photographs of 2026, which show none.", epoch: present, note_by: claude, zh_by: claude }
+
+# Written but NOT clickable; the game ignores this section. (The cards were made clickable 2026-11-14; the school, the front
+# door and the tree plates 2026-11-25.)
+reads_parked:
+  hs_window_north:   # both eras: from outside, looking in; 1982 read 207. Parked 2026-11-15 (the author: is it needed? with the bench line gone it only says the hall is empty; the name panel already says the doors are shut).
+                     # 2026-11-25: the "Look in" was built at the side room's window instead, with the author's photograph (reads
+                     # look_in_side_room; the author: "yes use this image"). This hall window stays parked
+    title: { en: Window, zh: 窗 }
+    lines:
+      - { id: dlg-lhtwc-present-324, en: "You shade your eyes against the glass. Inside, the hall is empty.", zh: "你用手遮住眼，貼住玻璃望入去。大堂空蕩蕩。", sl: [], tier: dramatised, epoch: present, note_by: claude, zh_by: claude }
+      # dlg-lhtwc-present-325 ("The bench where you waited. Number forty-four.") removed 2026-11-15: the bench is not visible through the window (the author). Id retired, never reused
+  # 2026-11-25: plaque_gallery_11 (the school), hs_door_front (now try_door_front) and the two tree plates were promoted to
+  # reads: above. hs_tree_tag_carambola stays silent: the star fruit tree's plate is read at hs_tree_courtyard (line 321; one
+  # fact, one owner), and its marker (E 828242 N 840357) is not at that tree. Recommend deleting the marker.
+  # hs_plant_building is a lens read since 2026-11-25 (reads lens_plant_building).
+
+# Look targets (view_*, try_*, look_*) and the reads hs_fern_bed, hs_garage_present, hs_grandmother_spot: markers in the
+# exported scene since 2026-11-29 (kit_present.py part_targets; were typed here 2026-11-25..29).
+targets:   # deliberate typed places (release m): the frames' prompts at the frames' height
+  plaque_gallery_17: { x: 246.12, y: 16.92, z: 1094.38 }   # the Tung Ying Hok Po picture, straight over its card P05's marker (exported 2026-11-27: x 246.12, z 1094.38) at the frames' height (16.92); the photo is centred over its two cards, so within 0.2 m along the wall (2026-11-28)
+  plaque_gallery_11: { x: 243.8, y: 16.92, z: 1094.1 }    # the school's frame, beside its card P12 on the Main Block's south wall (checked in the game, 2026-11-25)

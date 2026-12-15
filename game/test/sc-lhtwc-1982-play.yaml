@@ -1,0 +1,75 @@
+# PLAYABLE PREVIEW of the 1982 scene: the real cast, dialogue and door rule (story/scenes/sc-lhtwc-1982.yaml) in the
+# exported Blender scene (tools/blender/export_preview_1982.py). Preview, not final lighting: unbaked, flat colours,
+# tree stand-ins. Every marker (spots, doors, plaques, hotspots) is read from the glb, none is typed here.
+# Open with game/test/?scene=sc-lhtwc-1982-play (2026-11-12)
+
+include:
+  - ../../story/scenes/sc-lhtwc-1982.yaml
+
+scene:
+  id: sc-lhtwc-1982-play
+  title: Lady Ho Tung Welfare Centre, December 1982 (preview)
+  epoch: 1982-12
+  dialogue_folder: ../../story/dialogue/
+  environment: game/assets/scenes/sc-lhtwc-1982-preview.glb   # repository-relative; local only (gitignored, 26 MB)
+  start_marker: spot_player_start_1982
+  badge: Preview, not final lighting
+  start_title: Lady Ho Tung Welfare Centre, December 1982
+  start_note: "Preview, not final lighting: unbaked flat colours and tree stand-ins. The nurse, the grandmother, the farmer
+    and the fish pond worker are their built models; the other villagers are placeholder figures until their animations exist."
+
+reads_eras:             # the present's reads on the present model's markers, shown only after the jump (the star fruit
+  present: ../../story/scenes/sc-lhtwc-present.yaml   # tree and its Carambolo plate, the gallery, the name panel...)
+
+environments:           # the present's own model, swapped in at the time jump (route A: the rough preview, unbaked;
+  present: game/assets/scenes/sc-lhtwc-present-preview.glb   # tools/blender/export_preview_present.py; local only, gitignored)
+
+player:
+  walk_m_s: 1.6          # a person's pace (2026-11-20, the author: slower, so the audience sees the scenery; was 5.6)
+  run_multiplier: 2.5    # Shift: 4.0 m/s (was x3 of 5.6)
+  eye_m: 1.6
+  radius_m: 0.22         # the body: half a shoulder width, so the model's narrow doorways pass
+  step_m: 0.3            # the highest step taken without a stair; bench seats (0.42 m) block
+
+sun:                     # the December 1982 photo's sun: 21 Dec 1982, 12:41 HKT
+  azimuth_deg: 186
+  elevation_deg: 44
+
+bounds:                  # the walk area per era, outdoors only (inside, the walls do it); from outside it, only inwards
+  1982-12:               # round the lawn and the whole building (EPSG:2326). The author, 2026-11-13: walk round both sides
+    polygon:             # and behind it. Was an ellipse round E 828250 N 840355 (north 15, west 25, east 35, south 30),
+      - [828225.0, 840365.0]   # which pinched at the building's corners. The north half keeps that ellipse's lawn;
+      - [828232.3, 840375.6]   # the sides run 10 m clear of the walls (E 828235-828275) and the back edge,
+      - [828250.0, 840380.0]   # N 840321, is about 7 m behind the building's back (N 840328.4)
+      - [828274.7, 840375.6]   # 2026-11-18 the author: "extend the boundary map northward by 10 meters": the north
+      - [828285.0, 840365.0]   # arc moved 10 m north (was N 840355 / 840365.6 / 840370), the sides lengthened to meet it
+      - [828285.0, 840321.0]
+      - [828225.0, 840321.0]
+    call: { character: ch-grandmother, box: call_back }     # she calls you back and points out the front door
+    cooldown_s: 8
+  present:               # the gardens: the site as the HIA draws it (Fig 14, on TDOP 2025), as modelled in
+    polygon:             # tools/blender/make_scene_lhtwc_present.py SITE_POLY, with its east edge moved 10 m east
+      - [828230.6, 840398.7] # (the author, 2026-11-12: the present walk will reach further that way; was E 828277.1, 828271.9)
+      - [828287.1, 840368.0]
+      - [828281.9, 840314.0]
+      - [828226.6, 840316.7]
+    call: { character: ch-ecologist, box: call_back }   # she calls out from the paddy (the author, 2026-11-16), as the grandmother does in 1982
+    cooldown_s: 8
+
+haze:                    # closes before the terrain's cut edge (110 m round the centre); beyond it, a ground skirt
+  near_m: 35
+  far_m: 95
+
+surfaces:
+  default: paving
+  by_mesh:               # what's underfoot, by the name of the mesh the floor ray hits
+    - { match: "lawn|terrain|grass", surface: grass }
+    - { match: "FloorInt|Vinyl|Tiles", surface: terrazzo }
+    - { match: "Wood|planks", surface: wood }
+
+doors:
+  door_exit:
+    leaves: [Door_MB_16_L, Door_MB_16_R]   # the model's east double door: shut while locked
+    opens_by_itself: true  # it opens the moment its rule holds, and says where it is (the author, 2026-11-12)
+    open_extra_deg: 60     # swings on past the model's pose, back towards the wall: easier to walk through (the author, 2026-11-12)
+    opened_toast: The east door, at the end of the corridor behind the hall, is open

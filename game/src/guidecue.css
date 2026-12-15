@@ -1,0 +1,42 @@
+/* ---------- CUES (in-world guidance, 2026-11-28; game/src/guidecue.js; an experiment, note_by: claude) ----------
+   The step said large for a few seconds (.cue-line), the heading strip (.cue-strip), the turn box over the key map
+   (.cue-turn). The controls panel's own dark glass and type; the one colour is the goal's (--cue-ink: the key map's
+   route.goal_colour, lightened to read on the glass; set by the scene runner). T hides all of it (body.cue-off) */
+.cue-line { position: absolute; left: 50%; z-index: 17; max-width: min(760px, calc(100% - 520px)); box-sizing: border-box; pointer-events: none; text-align: center;
+  padding: 10px 22px 11px; border-radius: 10px; background: rgba(0, 0, 0, 0.5); color: #f6f1e7;
+  font: 500 23px/1.35 'Noto Sans TC', 'PingFang HK', sans-serif; letter-spacing: 0.005em; text-wrap: balance;
+  transform: translateX(-50%); opacity: 0; }
+.cue-line.cue-bottom { bottom: 92px; }
+.cue-line.cue-top { top: 76px; }
+.cue-line[hidden] { display: none; }
+.cue-line .cue-zh { font-size: 17px; font-weight: 400; letter-spacing: 0.05em; opacity: 0.9; margin-top: 1px; }
+.cue-line .cue-zh:empty { display: none; }
+.cue-line .cue-w { font-weight: 600; color: var(--cue-ink, #9fc3ff); }
+.cue-line .cue-sep { opacity: 0.5; margin: 0 2px; }
+.cue-line.cue-in { animation: cue-in 0.4s ease-out forwards; }
+.cue-line.cue-out { animation: cue-out 0.5s ease-in forwards; }
+@keyframes cue-in { 0% { opacity: 0; transform: translate(-50%, 10px); } 100% { opacity: 1; transform: translateX(-50%); } }
+/* away: folded towards the small line "Next: ..." (--cue-fx, --cue-fy: the way there, set as it goes) */
+@keyframes cue-out { 0% { opacity: 1; transform: translateX(-50%); } 100% { opacity: 0; transform: translate(calc(-50% + var(--cue-fx, 0px)), var(--cue-fy, -8px)) scale(0.5); } }
+/* the small line takes it: a short pulse of its glass */
+.gd.gd-took { animation: gd-took 0.9s ease-out; }
+@keyframes gd-took { 0% { background: rgba(0, 0, 0, 0.42); } 25% { background: rgba(92, 104, 122, 0.82); } 100% { background: rgba(0, 0, 0, 0.42); } }
+
+.cue-strip { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 12; pointer-events: none; transition: opacity 0.25s; }
+.cue-strip[hidden] { display: none; }
+body.cue-toast .cue-strip { opacity: 0; }   /* a toast has the top centre */
+
+.cue-turn { position: absolute; z-index: 19; right: var(--cue-turn-right, 34px); bottom: var(--cue-turn-bottom, 300px); width: var(--cue-turn-width, 210px); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; gap: 10px; pointer-events: none; padding: 6px 12px 7px; border-radius: 8px; background: rgba(0, 0, 0, 0.5); color: #f6f1e7;
+  font: 500 15px/1.25 'Noto Sans TC', 'PingFang HK', sans-serif; transition: opacity 0.25s; }
+.cue-turn[hidden] { display: none; }
+.cue-turn svg { flex: 0 0 26px; width: 26px; height: 26px; fill: none; stroke: var(--cue-ink, #9fc3ff); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; color: var(--cue-ink, #9fc3ff); }
+.cue-turn div { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.cue-turn b { font-weight: 500; }
+.cue-turn span { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cue-turn span:empty { display: none; }
+
+body.talking .cue-line, body.talking .cue-strip, body.talking .cue-turn,
+body.cue-away .cue-line, body.cue-away .cue-strip, body.cue-away .cue-turn { opacity: 0 !important; animation: none; }
+html.dev .cue-line { max-width: min(640px, calc(100% - 900px)); }
+@media (prefers-reduced-motion: reduce) { .cue-line.cue-in, .cue-line.cue-out, .gd.gd-took { animation-duration: 0.01s; } }

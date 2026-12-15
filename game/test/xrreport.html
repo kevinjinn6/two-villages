@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwu Tung North: headset report</title>
+<!-- THE HEADSET'S REPORT (r24, 2026-12-08; note_by: claude): everything this browser kept about its last loads, VR sessions,
+     presses and films (game/src/xrreport.js), readable in the headset's browser without loading any scene, and copied, saved
+     or shared from here. A record, not a diagnosis. Nothing of the game's progress is read or changed -->
+<style>
+  html, body { margin: 0; background: #101110; color: #ece8dc; font: 17px/1.5 "Noto Sans TC", system-ui, sans-serif; }
+  #top { position: sticky; top: 0; background: #181a18; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.15); z-index: 2; }
+  h1 { font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  button, a.btn { font: 500 18px system-ui, sans-serif; padding: 12px 20px; border-radius: 9px; border: 1px solid rgba(255,255,255,.45); background: #e9d9a6; color: #1d1a12; cursor: pointer; text-decoration: none; }
+  button.alt, a.btn.alt { background: transparent; color: #ece8dc; }
+  #note { opacity: .75; font-size: 14px; margin-top: 8px; }
+  pre { margin: 0; padding: 16px 18px; font: 14px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>
+<div id="top">
+  <h1>Headset report</h1>
+  <div class="row">
+    <button id="copy" type="button">Copy all</button>
+    <button id="save" type="button">Save as a file</button>
+    <button id="share" type="button" class="alt">Share…</button>
+    <button id="reload" type="button" class="alt">Refresh</button>
+    <a class="btn alt" id="back" href="../../index.html">Back</a>
+    <button id="clear" type="button" class="alt">Clear the report…</button>
+  </div>
+  <div id="note">What this browser kept about its last loads, VR sessions, presses and films. It does not say what caused a fault.</div>
+</div>
+<pre id="out">Reading…</pre>
+<script type="module">
+  import { reportText, copyReport, saveReport, shareReport } from '../src/xrreport.js?v=20261208r28';
+  const $ = (id) => document.getElementById(id);
+  let text = '';
+  const build = new URL(import.meta.url).searchParams.get('v') || null;
+  const show = () => { text = reportText({ build: '20261208r28' }); $('out').textContent = text; };
+  show();
+  const flash = (b, w) => { const t = b.textContent; b.textContent = w; setTimeout(() => { b.textContent = t; }, 2500); };
+  $('copy').onclick = async () => flash($('copy'), await copyReport(text));
+  $('save').onclick = () => flash($('save'), saveReport(text));
+  $('share').onclick = async () => flash($('share'), await shareReport(text));
+  $('reload').onclick = show;
+  // back: where the player came from (the game's loading card, the viewer), else the homepage
+  const from = new URLSearchParams(location.search).get('from');
+  if (from && /^[\w./?&=%-]+$/.test(from)) { $('back').href = from; $('back').textContent = 'Back (load the scene)'; }
+  else if (document.referrer && new URL(document.referrer).origin === location.origin) $('back').href = document.referrer;
+  $('clear').onclick = () => {
+    if (!confirm('Clear the kept report on this headset? (Your game progress is not touched.)')) return;
+    for (const k of ['gpnt.boot.mirror.v1', 'gpnt.xrlog.v1', 'gpnt.view360.xrlog.v1']) { try { localStorage.removeItem(k); } catch (e) { /* */ } }
+    show();
+  };
+</script>
+</body>
+</html>

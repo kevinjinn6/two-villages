@@ -1,0 +1,33 @@
+# Words the text box colours, as in Ocarina of Time: places in blue, names in orange.
+# The colours are in game/ui_style.yaml (place_colour, name_colour), per style and era.
+#
+# - Add a word by adding a line. English matches whole words, exactly as written (capitals count);
+#   Chinese matches anywhere in the line.
+# - The longest entry wins: "Lady Ho Tung Welfare Centre" is one place, not a name inside a place.
+# - Leave out a Chinese form you're unsure of; add it when the Cantonese lines are checked.
+
+places:
+  - { en: Lady Ho Tung Welfare Centre, zh: 何東夫人醫局 }   # zh: the everyday spoken form (the grandmother's lines 172, 174 say it this way, and it colours there)
+  - { en: Lady Ho Tung centre, zh: 何東麥夫人醫局 }   # a place, so her name isn't coloured as a person's in "the Lady Ho Tung centre" (the grandmother's line); zh: the name panel's inscription (SL-LHTWC-032)
+  - { en: Long Valley, zh: 塱原 }
+  - { en: Ho Sheung Heung, zh: 河上鄉 }
+  - { en: Kwu Tung North, zh: 古洞北 }
+  - { en: Kwu Tung, zh: 古洞 }
+  - { en: Shek Tsai Leng, zh: 石仔嶺 }
+  - { en: Tong Kok }
+  - { en: Fung Kong }
+  - { en: Yin Liu, zh: 煙寮 }
+  - { en: Yin Kong, zh: 燕崗 }
+  - { en: Kam Tsin, zh: 金錢村 }
+  - { en: Sheung Shui, zh: 上水 }
+  - { en: Sheung Yue River, zh: 雙魚河 }
+  - { en: Castle Peak Road, zh: 青山公路 }
+
+names:
+  - { en: Sir Robert Ho Tung, zh: 何東爵士 }
+  - { en: Lady Ho Tung, zh: 何東夫人 }
+  - { en: Sir Robert }
+  - { en: Mak Sau-ying, zh: 麥秀英 }
+  - { en: Ho Tung, zh: 何東 }
+  - { en: Hau Clan, zh: 侯族 }
+  - { en: Hau, zh: 侯家 }

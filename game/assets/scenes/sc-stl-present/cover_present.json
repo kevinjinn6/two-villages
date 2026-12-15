@@ -1,0 +1,345 @@
+{
+ "scene": "sc-stl-present",
+ "epoch": "present",
+ "bounds_EN": [
+  828550,
+  840539,
+  828677,
+  840705
+ ],
+ "res_m": 0.2,
+ "size": [
+  635,
+  830
+ ],
+ "channels": {
+  "R": "where cover may grow: instance density / full_plants_per_m2, clamped to 1",
+  "G": "long grass (shoulder and verge) share of the density; 0 = the yard slab's small weeds",
+  "B": "0 (unused)"
+ },
+ "full_plants_per_m2": 4.5,
+ "sigma_m": 0.4,
+ "instances": {
+  "stl_shoulder_grass": 2863,
+  "stl_beyond_weeds": 134,
+  "stl_square_weeds": 254
+ },
+ "instances_total": 3251,
+ "skipped_not_in_set": {},
+ "zones": {
+  "long": {
+   "instances": 2997,
+   "R_at_instances_p10_p50_p90": [
+    0.32,
+    0.63,
+    1.0
+   ],
+   "species": {
+    "strands": {
+     "n": 1034,
+     "share": 0.345,
+     "blender_scale_p10_p90": [
+      1.29,
+      2.4
+     ],
+     "height_m_p10_p90": [
+      0.22,
+      0.42
+     ],
+     "shader_size_factor_median": 0.72
+    },
+    "poa": {
+     "n": 789,
+     "share": 0.263,
+     "blender_scale_p10_p90": [
+      0.45,
+      0.86
+     ],
+     "height_m_p10_p90": [
+      0.17,
+      0.32
+     ],
+     "shader_size_factor_median": 0.75
+    },
+    "crab": {
+     "n": 587,
+     "share": 0.196,
+     "blender_scale_p10_p90": [
+      0.18,
+      0.34
+     ],
+     "height_m_p10_p90": [
+      0.15,
+      0.28
+     ],
+     "shader_size_factor_median": 0.72
+    },
+    "carpet": {
+     "n": 400,
+     "share": 0.133,
+     "blender_scale_p10_p90": [
+      0.14,
+      0.28
+     ],
+     "height_m_p10_p90": [
+      0.12,
+      0.24
+     ],
+     "shader_size_factor_median": 0.71
+    },
+    "mugwort": {
+     "n": 187,
+     "share": 0.062,
+     "blender_scale_p10_p90": [
+      0.34,
+      0.65
+     ],
+     "height_m_p10_p90": [
+      0.36,
+      0.7
+     ],
+     "shader_size_factor_median": 0.74
+    }
+   }
+  },
+  "short": {
+   "instances": 254,
+   "R_at_instances_p10_p50_p90": [
+    0.22,
+    0.25,
+    0.42
+   ],
+   "species": {
+    "strands": {
+     "n": 77,
+     "share": 0.303,
+     "blender_scale_p10_p90": [
+      0.85,
+      1.43
+     ],
+     "height_m_p10_p90": [
+      0.15,
+      0.25
+     ],
+     "shader_size_factor_median": 0.5
+    },
+    "poa": {
+     "n": 63,
+     "share": 0.248,
+     "blender_scale_p10_p90": [
+      0.3,
+      0.52
+     ],
+     "height_m_p10_p90": [
+      0.11,
+      0.19
+     ],
+     "shader_size_factor_median": 0.5
+    },
+    "crab": {
+     "n": 50,
+     "share": 0.197,
+     "blender_scale_p10_p90": [
+      0.12,
+      0.2
+     ],
+     "height_m_p10_p90": [
+      0.1,
+      0.17
+     ],
+     "shader_size_factor_median": 0.5
+    },
+    "carpet": {
+     "n": 43,
+     "share": 0.169,
+     "blender_scale_p10_p90": [
+      0.09,
+      0.17
+     ],
+     "height_m_p10_p90": [
+      0.08,
+      0.15
+     ],
+     "shader_size_factor_median": 0.5
+    },
+    "mugwort": {
+     "n": 21,
+     "share": 0.083,
+     "blender_scale_p10_p90": [
+      0.24,
+      0.41
+     ],
+     "height_m_p10_p90": [
+      0.26,
+      0.43
+     ],
+     "shader_size_factor_median": 0.5
+    }
+   }
+  }
+ },
+ "ground_mPD_at_instances": {
+  "min": 7.44,
+  "max": 13.2,
+  "note": "the instances' own z (0.01 m under the work file's ground); the game takes heights from the baked scene, not from here"
+ },
+ "implies": {
+  "plants_whole_map": 3225,
+  "instances_within_22_m_of_the_walk_max": 595,
+  "instances_within_22_m_of_the_walk_median": 504,
+  "grid_cells_in_the_disc": 7180,
+  "clamped_share_of_instances": 0.093
+ },
+ "scene_file_groundcover": {
+  "set": "game/assets/groundcover/gc-verge-stl/",
+  "grows_on": "^bk_stl_ground_|^bk_stl_shoulders|^bk_terrain_near",
+  "bounds_m": [
+   550.0,
+   725.0,
+   677.0,
+   891.0
+  ],
+  "cover_map": {
+   "url": "game/assets/scenes/sc-stl-present/cover_present.png",
+   "bounds_EN": [
+    828550,
+    840539,
+    828677,
+    840705
+   ]
+  },
+  "radius_m": 22.0,
+  "spacing_m": 0.47,
+  "density": 0.994,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "shade_power": 1.0,
+  "mix": [
+   {
+    "id": "strands",
+    "zone": "long",
+    "weight": 0.34,
+    "cover": 1,
+    "scale": [
+     1.79,
+     3.33
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "poa",
+    "zone": "long",
+    "weight": 0.26,
+    "cover": 1,
+    "scale": [
+     0.6,
+     1.15
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "crab",
+    "zone": "long",
+    "weight": 0.2,
+    "cover": 1,
+    "scale": [
+     0.25,
+     0.47
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "carpet",
+    "zone": "long",
+    "weight": 0.13,
+    "cover": 1,
+    "scale": [
+     0.2,
+     0.39
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "mugwort",
+    "zone": "long",
+    "weight": 0.06,
+    "cover": 1,
+    "scale": [
+     0.46,
+     0.88
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "strands",
+    "zone": "short",
+    "weight": 0.3,
+    "cover": 1,
+    "scale": [
+     1.7,
+     2.86
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "poa",
+    "zone": "short",
+    "weight": 0.25,
+    "cover": 1,
+    "scale": [
+     0.6,
+     1.04
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "crab",
+    "zone": "short",
+    "weight": 0.2,
+    "cover": 1,
+    "scale": [
+     0.24,
+     0.4
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "carpet",
+    "zone": "short",
+    "weight": 0.17,
+    "cover": 1,
+    "scale": [
+     0.18,
+     0.34
+    ],
+    "top_from_deg": 28
+   },
+   {
+    "id": "mugwort",
+    "zone": "short",
+    "weight": 0.08,
+    "cover": 1,
+    "scale": [
+     0.48,
+     0.82
+    ],
+    "top_from_deg": 28
+   }
+  ]
+ },
+ "source": {
+  "blend": "work/blender/sc-stl-present.blend",
+  "blend_saved": "2026-11-17 01:46",
+  "read_from_copy": "work/blender/sc-stl-present-covercopy.blend",
+  "open_attempts": 1,
+  "blender": "5.2.2 LTS",
+  "script": "tools/blender/stl_cover_map.py"
+ },
+ "made": "2026-11-17 01:50",
+ "note_by": "claude",
+ "verification": "unchecked",
+ "tier": "analogue (where the grass stands: the scene script's drawing, stl_dress_present.py; the grass is botaniq cards)"
+}

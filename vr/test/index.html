@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VR test links (r29)</title>
+<!-- (2026-12-08; note_by: claude) Published as vr/test/index.html (the source: tools/vr_test_page.html). r24 diagnostic, r25 the
+     recovery-hold repair, r29 A / X confirms the lit button (the viewer's Back) and the headset's evidence lens on by default (live: the world not frozen), r28 a grip no longer blocks the trigger fallback in the films, r27 the Shek Tsai Leng loading repair (headset materials before the uploads, the desktop-only textures
+     not kept), the viewer's Back, the Quest browser sent to the headset page. Ordinary links for the Quest Browser, no USB, no
+     casting. Every page keeps its log on the headset; the report page shows them all, to copy or save. -->
+<style>
+body{background:#14161a;color:#eee;font:21px/1.4 system-ui;margin:0;padding:26px 34px;max-width:1100px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:23px;margin:26px 0 8px}p{margin:0 0 14px}.note{color:#aab;font-size:18px}
+ol{padding-left:1.2em}li{margin:0 0 20px}
+a.b{display:inline-block;background:#2b3a4f;color:#f3e7bd;text-decoration:none;padding:15px 20px;border-radius:10px;margin:6px 10px 0 0;font-weight:600}
+a.r{background:#5a4a1f}
+a.b:active{background:#4a6286}.do{color:#cfd3da;font-size:18px;display:block;margin-top:6px}
+</style>
+<h1>VR test links: release r29</h1>
+<p class="note">Four short steps, in this order, in one tab. At the end (or whenever something goes wrong), open <b>the report</b>
+and press <b>Save as a file</b> (or <b>Copy all</b>), then send it. A loading card that says <b>Waiting for you to load the scene</b>
+stays as long as you need; <b>Load the scene</b> goes on.</p>
+
+<ol>
+<li><b>Shek Tsai Leng in VR</b> (r27 asks for about a quarter less texture memory here)<br>
+ <a class="b" href="../../game/test/index.html?scene=sc-stl-present-lit&amp;from=sc-lhtwc-present-lit&amp;xr">1 · STL in VR</a>
+ <span class="do">Does it reach the start card and Enter VR? Walk a little. <b>New in r29:</b> the evidence lens starts on (the small map's button reads <b>Lens on</b>); birds and insects still move, the music and overheard talk go on. <b>X</b> turns it off and on. In the gardens or Shek Tsai Leng, walk to where a building of 1982 stood: <b>Look closer · 1982</b> should show there (no outline is drawn in the headset); pull the trigger to read it. <b>Only if it stops while loading:</b> the smaller
+ textures instead (the same scene, light, people and story):</span>
+ <a class="b" href="../../game/test/index.html?scene=sc-stl-present-lit&amp;from=sc-lhtwc-present-lit&amp;xr&amp;xrtex=lo">1b · STL in VR, small textures</a></li>
+<li><b>The homepage on the headset</b><br>
+ <a class="b" href="../../index.html">2 · the homepage</a>
+ <span class="do">Press <b>Start in the present</b>. The address should gain <b>&amp;xr</b> and the page show its VR button (the
+ headset page, not the desktop one). You need not play it.</span></li>
+<li><b>The 360 viewer's Back</b><br>
+ <a class="b" href="../../game/test/view360.html?film=stl">3 · STL 360</a>
+ <span class="do">Enter VR. Point at <b>Back</b> and press <b>A</b> (r28's log showed A replaying here; r29 should go to the homepage). Open it again, point at <b>Back</b> and pull the trigger. If you are still in the film 3 seconds later, press <b>B</b>.
+ The flat page's status line now says whether its log is <b>kept</b> on this browser.</span></li>
+<li><a class="b r" href="../../game/test/xrreport.html">4 · The report (save it)</a>
+ <span class="do">It now lists the viewer's runs and a <b>STORAGE</b> section (whether the headset refused to keep a log).</span></li>
+</ol>

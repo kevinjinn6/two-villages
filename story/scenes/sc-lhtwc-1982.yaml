@@ -1,0 +1,387 @@
+# Lady Ho Tung Welfare Centre, December 1982: the front lawn, the hall, the side room, the corridor.
+# Who is here, the exit door's rule, the overheard lines and the reads (typed text on markers). Positions come from the
+# Blender scene's exported glb (markers spot_*, door_exit, door_treatment, plaque_*, hs_*: CLAUDE.md section 7), never
+# from coordinates typed here.
+
+scene:
+  id: sc-lhtwc-1982
+  title: Lady Ho Tung Welfare Centre, December 1982
+  epoch: 1982-12
+  dialogue_folder: ../dialogue/
+  markers_from: the glb exported from sc-lhtwc-1982.blend (not exported yet)
+
+
+arrival_title:          # the name card on arrival (the author, 2026-11-17: the same style as Shek Tsai Leng's, both epochs):
+                        # one per era, as this page can jump live into the present (game/test/test_scene.js arrival)
+                        # 1982 zh = the 1933 lintel over the front door, 何東麥夫人醫局 (SL-LHTWC-032; the author, 2026-11-24:
+                        # what a visitor read over the door); the present keeps the graded-list form 何東夫人醫局 (SL-LHTWC-048)
+  '1982-12': { en: Lady Ho Tung Welfare Centre, zh: 何東麥夫人醫局, sub_en: December 1982, sub_zh: 一九八二年十二月, on_start: true }
+  present: { en: Lady Ho Tung Welfare Centre, zh: 何東夫人醫局, sub_en: Present, sub_zh: 現在,
+             note: "Present-day scenes set c. 2024 · built from 2026 fieldwork", on_start: true }
+
+# the clinic's murmur (game/src/music.js room; the author, 2026-11-17: "the chatter is still on even outside the centre"):
+# heard only in the Main Block's rooms, quieter on its verandahs, front eaves and the walkway, off elsewhere (it used to
+# play under any roof: the Bungalow, the outbuildings, village houses). Plan (a, b) in the HIA frame, as the atmosphere's
+# wall_floor (core walls a 1.736 / 17.54, south wall b -11.84)
+sound_room:
+  frame: [236.17, 1081.19, 0.996657, 0.081702]
+  rooms: [[0.08, 19.58, -12.2, -0.08]]
+  near: [[-1.0, 20.6, -15.0, -12.2], [-1.0, 1.74, -12.3, -4.9], [17.54, 20.6, -12.3, -4.9], [-1.0, 20.9, -0.08, 0.9], [19.6, 26.0, -7.3, -4.9]]
+  near_gain: 0.35
+
+# "where next" on the notebook's Map tab (the author, 2026-11-17: option A of work/mockup/keymap_stuck/, after one minute
+# without progress): the first goal of the era not done; its pins at the cast's spots or markers. Wording: Claude's,
+# from the door's hint; a game aid, not evidence
+goals:
+  stuck_s: 60
+  list:
+    # GUIDE (missions, 2026-11-27): each goal names its mission in story/missions.yaml and keeps only its PLACE here (at, via);
+    # its words (the key map's label and "where") and its done rule are the mission's. The first of this era that is open
+    # is shown at once, on the key map and as the line "Next: ..." (T hides both; then the pin comes after stuck_s, as before).
+    # Two steps added before the patients: the old woman on the lawn and the nurse (each passed by once the player has gone on)
+    - { epoch: 1982-12, mission: ms-1982-old-woman, at: [ch-grandmother] }
+    - { epoch: 1982-12, mission: ms-1982-nurse, at: [ch-nurse] }
+    - epoch: 1982-12
+      mission: ms-1982-patients
+      at: [{ at: ch-farmer, unless: ch-farmer.met_before }, { at: ch-pond-worker, unless: ch-pond-worker.met_before }, { at: ch-soy-worker, unless: ch-soy-worker.met_before }]
+    - { epoch: 1982-12, mission: ms-1982-villager, at: [ch-entrance-villager] }
+    - { epoch: 1982-12, mission: ms-1982-east-door, at: [door_exit], dest: [door_exit_in] }   # dest: the way on the key map runs to 2 m inside the door, through the corridor (the author, 2026-11-30: "we can only go through the corridor"); the pin stays at the door
+
+cast:
+  - ch-grandmother
+  - ch-nurse
+  - ch-farmer
+  - ch-pond-worker
+  - ch-soy-worker
+  - ch-entrance-villager
+  - ch-crowd
+
+doors:
+  door_exit:          # the east door at the end of the corridor (scene brief, decided 2026-11-11)
+    opens_if:
+      all:
+        - ch-entrance-villager.met_before
+        - { at_least: 2, of: [ch-farmer.met_before, ch-pond-worker.met_before, ch-soy-worker.met_before] }
+    locked: { character: ch-nurse, box: not_yet }
+    event: { time_shift: present }
+    hint: Talk to at least two of the three patients (the farmer and the fish pond worker on the bench, the soy sauce worker in the side room), then to the old villager by the front door.
+
+overheard:            # conversations that play when the player comes near; no Talk prompt. No "near": anywhere in the
+                      # scene; "if": a flag condition (same syntax as a door's opens_if)
+  - { id: arrive, character: ch-crowd, box: crowd_arrive, near: spot_crowd_c_1982, radius_m: 3.4, look: false, once: true }   # the woman in the cardigan, as the player comes into the hall (the author, 2026-11-15)
+  - { id: bench, character: ch-farmer, box: bench_exchange, near: spot_farmer_1982, radius_m: 3, once: true, sound: bench_creak }   # sound: the bench creaks as it begins (2026-11-28, the author: "accept bench creak"; ?benchcreak=0)   # 3 m and looking at the pair; the lines float over each speaker (2026-11-12)
+  - { id: door8, character: ch-nurse, box: not_in_there, near: door_treatment, radius_m: 1.6, once: true }   # Door 8, the Treatment Room: shut (2026-11-12)
+  - { id: call_number, character: ch-nurse, box: call_number, if: ch-entrance-villager.met_before, once: true }   # she calls the player's card (no. 44: 四 sounds like 死, double bad luck; the author, 2026-11-12)
+  - { id: call_planted, character: ch-nurse, box: call_again, if: game.planted_door_open, once: true }   # planted after the door opened: she calls again, the cue to move on (the author, 2026-11-15)
+
+crowd:                # each crowd body (ch-crowd figures:) says its box when the player is within radius_m and looking at
+                      # it, over its head; then that body rests every_s seconds (2026-11-12: no timer, no shared 7 m)
+  character: ch-crowd
+  boxes: [crowd_1, crowd_2, crowd_3, crowd_4]
+  near: spot_crowd_1982
+  radius_m: 3.5
+  every_s: [30, 50]
+
+items:                # things given in conversation (cue event give_item: <key>): sets the flag, shows "You got ..."
+  # got: (2026-11-24, the author: "follow verbal text dialogue of ocarina of time how they interact with objects.
+  # use that for the draft text. not cheeky, just to the point with some feeling. they are just on what we handle") the
+  # item's own words in the text box when it comes into the player's hands, in place of the "You got ..." toast: what
+  # you got, how it is in the hand, what it is for. Only the three things handled (the young tree, the bamboo, the
+  # crate). Built as a draft and switched on the same day (the author: "switch it on for everyone and push");
+  # ?itemtext=0 gives the toast back, to compare; draft: true on a got: would put it behind ?draft=1 again. Claude's
+  # wording and Cantonese, for the author to rewrite; dramatised, no facts (work/claim_check/, 2026-11-24)
+  sapling:   # from the old woman
+    flag: game.has_sapling
+    flash: { kind: sapling, node: pf_herotree_lawn1982_young_tree, relight: true, size_m: 0.62,   # lifted up on screen for a moment as she gives it (2026-11-26, the author: like Zelda); the planted hero tree itself, relit (2026-11-27: "maybe a botaniq tree")
+             look: 2b, maps_glb: game/assets/items/pf_herotree_lawn1982_young_tree_maps.glb }   # look 2b (the author, 2026-12-07: "it reads flat and not realistic"; then "option 2b robinia plus normal looks fine"; "maybe the bark also needs a detail pass"): shade in the crown, light through the leaves, the leaf's own normal map and the bark's finer image and normal map from maps_glb (botaniq Robinia; runtime patch young-tree-leaf-normal). ?flashlook=1 the old look, ?flashbark=0 the bark as shipped. Analogue
+    name: { en: a young star fruit tree, zh: 一棵楊桃苗 }
+    got: { id: dlg-lhtwc-1982-271, title: { en: Young star fruit tree, zh: 楊桃苗 },
+           en: "You got a young star fruit tree! It is light in your hands, its roots still damp. It should go in the ground soon.",
+           zh: "你攞到一棵楊桃苗！拎上手好輕，啲根仲濕濕哋。要快啲種落地。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+  stake:     # from the farmer
+    flag: game.has_stake
+    name: { en: a bamboo cane and some string, zh: 一條竹同埋啲繩 }
+    got: { id: dlg-lhtwc-1982-272, title: { en: Bamboo cane and string, zh: 竹同繩 },
+           en: "You got a bamboo cane and some string! The bamboo is dry and strong. It will hold a young tree against the wind.",
+           zh: "你攞到一條竹同埋啲繩！條竹又乾又硬淨。有佢撐住，棵樹仔就唔怕風。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+  # the farmer's hoe (鋤頭; the author, 2026-11-30: "if it is more historically accurate you could use that. single gift is fine
+  # from farmer, perhaps the hoe is waiting outside against the wall of the bungalow?"): the farmer gives the cane and string
+  # and says where her hoe is; it leans against the Bungalow's west wall at the end of the walkway, beside the bare earth
+  # (plant.hoe). Drawn at load like the stake (no bake), its node plant_hoe; hidden once taken, back at the wall once the tree
+  # is planted (left_if). The planting waits for it (plant.act.if). A hoe, not a spade: the village farmer's everyday tool.
+  # Dramatised, as the whole quest; the hoe's look is analogue (no source shows hers)
+  hoe:
+    flag: game.has_hoe
+    node: plant_hoe
+    left_if: game.planted_tree
+    flash: { relight: true, fill: 0.2, size_m: 0.6, tilt_deg: 35 }   # lifted up on screen as you take it, as the crate and the young tree are
+    name: { en: the farmer's hoe, zh: 耕田阿嬸把鋤頭 }
+    got: { id: dlg-lhtwc-1982-289, title: { en: Hoe, zh: 鋤頭 },
+           en: "You got the farmer's hoe! The handle is worn smooth where her hands go. There is still dry earth on the blade.",
+           zh: "你攞到耕田阿嬸把鋤頭！個柄俾佢揸到滑捋捋。鋤頭口仲黐住啲乾泥。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+  # the garage's find (the author, 2026-11-16): taken at hs_garage_crate, carried to the soy sauce worker (ch-soy-worker
+  # crate, sets game.returned_crate), met again at Shek Tsai Leng (docs/stl_scene_brief.md, addendum 2026-11-16). node: its
+  # own node in the baked glb (prompt_f_dress_1982.soy_crate, prompt_f_bake KEEP_SEPARATE), hidden once taken. Dramatised
+  # returned: once the worker has it (game.returned_crate) a copy stands at her feet, on the marker hs_crate_returned
+  # (prompt_f_dress_1982._crate_returned_marker); there is no second crate before that (the author, 2026-11-16)
+  crate:
+    flag: game.has_crate
+    name: { en: a crate of empty soy sauce bottles, zh: 一箱豉油吉樽 }
+    node: pf_garage_crate
+    flash: { size_m: 0.34 }
+    returned: { if: game.returned_crate, marker: hs_crate_returned }
+    carry: { slot: bottle_clink }   # while it is in the player's hands (flag set, not yet returned) the bottles clink softly as the
+                                    # player walks (the author, 2026-11-28: "how about glass clinking when walking with the soy sauce
+                                    # crate until we give it to the soy sauce worker"): the game's own clink, on some footfalls only,
+                                    # never when standing (test_scene.js carryStep; its gain and how often: ui_style.yaml
+                                    # sound.crate_clink). Generated, analogue. ?crateclink=0 leaves it out
+    got: { id: dlg-lhtwc-1982-270, title: { en: Crate of empties, zh: 一箱吉樽 },
+           en: "You got the crate of empties! The bottles knock together when you move. Take it to the worker in the side room.",
+           zh: "你攞到嗰箱吉樽！一郁，啲樽就撞到叮叮聲。攞去畀側邊間房嗰個醬園工人啦。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+    # The crate picked up by hand (2026-11-24: "build the gating and two step action"; game/src/crateact.js). Built as a
+    # draft and APPROVED the same day (the author: "switch it on for everyone and push"): on for every player;
+    # ?crateact=0 gives the garage's read back, to compare; draft: true would put it behind ?draft=1. The crate waits for the
+    # worker: until the soy sauce worker has spoken of it (flag asked, set by ch-soy-worker greet / greet_again) the
+    # garage's read only notices it (its sourced line about the garage, then notice:); after that the prompt is
+    # "Pick up": the camera crouches to the crate, the bottle lying on the floor is put back (press), the crate is
+    # lifted (hold), and the item's words (got:) follow. The model's own lying bottle is the one moved. Dramatised
+    act:
+      read: hs_garage_crate          # the read this takes over while the crate is still there
+      asked: game.crate_asked
+      labels: { look: Look, take: Pick up }
+      notice_from_read: [dlg-lhtwc-1982-242]   # the garage's own line stays first (sourced, SL-LHTWC-007)
+      notice:
+        - { id: dlg-lhtwc-1982-268, en: "A crate of empty soy sauce bottles. One bottle has rolled out onto the floor.", zh: "一箱豉油吉樽。有一個樽碌咗出嚟，瞓喺地下。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+        - { id: dlg-lhtwc-1982-269, en: "Someone put it down in a hurry. It is not yours to move.", zh: "似係有人趕住擺低。唔係你嘅嘢，唔好亂郁。", sl: [], tier: dramatised, note_by: claude, zh_by: claude }
+      eye_m: 0.78             # the crouched eye over the floor
+      from_m: [0.8, 1.1]      # how far from the crate the camera crouches (on the player's own side)
+      lift_m: 0.3
+      steps:
+        - { id: bottle, en: Put the bottle back }
+        - { id: lift, en: Lift the crate, hold_s: 1.0 }
+
+plant:                # the young tree stays hidden until the player plants it (cue event plant: tree | stake; read
+                      # hs_tree_courtyard). Dramatised, as the sapling itself. The stake is drawn here, not baked.
+  marker: hs_tree_courtyard
+  tree: pf_herotree_lawn1982_young_tree          # node in the baked glb (prompt_f_dress_1982.young_tree)
+  flag: game.planted_tree
+  light_floor: 0.28   # ... or as much as brings its bark's baked light up to 0.28 (it bakes at ~0.03 under the gap's trees)
+  lift: 1.5           # the young tree and stake brighter than their bake: the spot read too dark (the author, 2026-11-15; analogue)
+  maps_glb: game/assets/items/pf_herotree_lawn1982_young_tree_maps.glb   # the planted tree takes the pop-up's maps (look 2b, 2026-12-07; runtime patch young-tree-leaf-normal): leaf normal, bark image and normal, as relief under its baked light
+  leaf_normal_k: 0.5  # how strongly (light x 1 + k (n'.up - n.up), held to 0.75..1.25); ?plantnormal=0 off. Analogue
+  pool: { radius_m: 1.8, strength: 2.4, rgb: [1.0, 0.93, 0.8], pulse: 0.35 }   # a soft light pool over the bare earth (x up to 3.4); breathes while the sapling is carried
+  after: { if: ch-entrance-villager.met_before, set: game.planted_door_open }   # planted once the door is open: the nurse calls again (overheard call_planted)
+  stake: { E: 828260.35, N: 840344.97, height_m: 1.9 }   # as prompt_f_dress_1982.young_tree: 8 cm east of the trunk
+  # the farmer's hoe (items.hoe), leaning against the Bungalow's west wall 1.4 m east of the spot: its head on the paving at
+  # E/N, the handle leaning toward_deg (the wall's normal, the HIA frame's 94.7 deg) by lean_deg onto the wall. The wall's face
+  # was found on the walk's collision (2026-11-30: x 261.77 at z 1086.2). TEMPORARY typed place until the marker hs_hoe is in
+  # the exported glb (proposed_markers); then read it from there
+  hoe: { E: 828261.36, N: 840343.80, toward_deg: 94.7, lean_deg: 20, handle_m: 1.15 }
+  present_strip:              # not planted -> no star fruit tree in the present (the author, 2026-11-15; counterfactual: the
+                              # read says so in the lens). The preview present model's merged trees (the live jump):
+    - { mesh: preview_trees, radius_m: 1.8, max_h_m: 6.0 }   # the gap's banyan crown overhangs: keep to the star fruit's height
+  # The planting done by hand instead of read (game/src/plantact.js; note_by: claude). Built as a draft on 2026-11-24
+  # ("build the planting interaction ... as a draft") and APPROVED the same day (the author: "this is good"; "yes, switch
+  # it on for everyone"): on for every player. ?plantact=0 in the URL gives the read's three lines
+  # (dlg-lhtwc-1982-224..226) back, to compare; draft: true would put it behind ?draft=1 again. "Plant" crouches the camera to the
+  # bare earth, then five prompts: dig (hold), set the tree in, press the earth down (hold), push in the bamboo (hold),
+  # tie it. The tree stands crooked until it is tied (the old woman's line 178: the wind). Then the read's closing line.
+  # The prompts' wording is Claude's, from lines 224-225, which this replaces on screen. Dramatised, as the whole quest
+  act:
+    if: [game.has_stake, game.has_hoe, not game.planted_tree]   # the hoe too (2026-11-30)
+    eye_m: 0.8             # the crouched eye over the ground
+    from_m: [0.95, 1.25]   # how far from the spot the camera crouches (on the player's own side)
+    look_m: 0.3            # it looks at the trunk's foot, this far up
+    # second pass (the author, 2026-11-24: "make the string easier to see. the hole doesn't look realistic. the tree base
+    # with ground also doesn't look photorealistic"): the baked patch of turned earth is itself dug, heaped and firmed
+    # (its own soil image and baked light; darker where freshly turned, deep, or against the trunk), with loose clods
+    # and a root ball; the string is twine wound in a figure of eight where trunk and cane stand closest, and the camera
+    # comes close for it. All analogue drawing of a dramatised act
+    ground_material: pf_plant_soil_turned   # the patch's material in the baked glb (prompt_f_dress_1982 young_tree's earth)
+    hole_r_m: 0.16
+    hole_depth_m: 0.17
+    heap_h_m: 0.085        # the dug earth's heap
+    pool_h_m: 0.11         # the light pool's plane over the spot (was 0.03: the heap went dark above it; the tree and cane are drawn after it now)
+    clods: 80
+    tie_h_m: [0.55, 1.0]   # the string is tied between these heights, where the trunk is nearest the cane
+    twine_r_m: 0.0026
+    tie_view: { dist_m: 0.42, up_m: 0.07 }   # the camera for the tie: this far from the string, this far above it
+    lean_rad: 0.13         # the unstaked tree's lean (about 7 degrees)
+    after_lines: [dlg-lhtwc-1982-226]   # "Its trunk is thinner than your wrist. But it stands."
+    steps:
+      - { id: dig, en: Dig, hold_s: 1.6 }
+      - { id: set, en: Set the tree in }
+      - { id: firm, en: Press the earth down, hold_s: 1.2 }
+      - { id: stake, en: Push in the bamboo, hold_s: 1.4 }
+      - { id: tie, en: "Tie it, loosely" }
+
+proposed_markers:     # not yet in sc-lhtwc-1982.blend: for the session that owns Blender (EPSG:2326)
+  hs_hoe: { E: 828261.48, N: 840343.79, mPD: 15.8, note: "the farmer's hoe against the Bungalow's west wall (plant.hoe; the author, 2026-11-30): a read's place, at the handle's middle" }
+  spot_crowd_1982: { E: 828241.5, N: 840345.0, note: "the middle of the waiting hall, where the crowd's lines come from" }
+  view_long_valley: { E: 829700.0, N: 841250.0, mPD: 12.0, note: "a look target, not a placement: the old woman's camera cue on 'just over there, in Long Valley' (dlg-lhtwc-1982-170; the author, 2026-11-24). Long Valley's western fields east of Ho Sheung Heung, ~1.7 km NE of the lawn; approximate (inferred), only the bearing matters" }
+
+targets:              # camera-cue look targets. TEMPORARY until view_long_valley above is a marker in the exported glb (then delete
+                      # this): x = E - 828 000, y = mPD, z = 841 430 - N (CLAUDE.md s5), from the proposed marker's E/N
+  view_long_valley: { x: 1700.0, y: 12.0, z: 180.0 }
+  hs_hoe: { x: 261.48, y: 15.8, z: 1086.21 }   # TEMPORARY, from proposed_markers hs_hoe (2026-11-30)
+
+# Reads: typed text for a marker, shown with a "Read" prompt (review 5D3, the author 2026-11-12). Keyed by marker name;
+# title = the name tab over the text box. 1982 reads are typed text only: no image (the HIA's photos are reference-only,
+# the author's are 2026). They are narration in the lens voice: they may state dated facts, each with its SL-id.
+# Lady Ho Tung's gift is told here only, on her portrait, never in dialogue. All wording: Claude's draft.
+reads:
+  plaque_name_panel:
+    title: { en: Name panel, zh: 名牌 }
+    lines:
+      - { id: dlg-lhtwc-1982-200, en: "Over the door: LADY HO TUNG WELFARE CENTRE, 何東麥夫人醫局.", zh: "門楣上面寫住：何東麥夫人醫局，LADY HO TUNG WELFARE CENTRE。", sl: [SL-LHTWC-032], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }   # surveyed in 2016 on the 1933 lintel; there in 1982 by inference
+      # dlg-lhtwc-1982-201 ("麥 is Mak: Lady Ho Tung was Mak Sau-ying, 1865-1944.") retired 2026-11-26 (the author: the name panel
+      # keeps the one line, the second read too machine-like); id never re-used
+  plaque_portrait_lady_ho_tung:
+    title: { en: Ceramic photograph, zh: 瓷相 }
+    lines:
+      - { id: dlg-lhtwc-1982-202, en: "Lady Ho Tung, Mak Sau-ying. A ceramic photograph, fixed beside the Treatment Room door in 1957.", zh: "何東夫人麥秀英。呢幅瓷相一九五七年鑲喺治療室門口側邊。", sl: [SL-LHTWC-018, SL-LHTWC-004], tier: sourced, epoch: 1982-12, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-1982-203, en: "In 1931 she gave the land for this centre.", zh: "一九三一年，佢捐出呢幅地起呢間醫局。", sl: [SL-TEN-048, SL-LHTWC-002], tier: sourced, epoch: 1982-12, note_by: claude, zh_by: claude }   # the HIA's p. 23 names Sir Robert as donor (SL-LHTWC-002 note); p. 30 and the 1931 report name her
+  plaque_portrait_sir_robert:
+    title: { en: Ceramic photograph, zh: 瓷相 }
+    lines:
+      - { id: dlg-lhtwc-1982-204, en: "Sir Robert Ho Tung. A ceramic photograph, fixed here in 1957, across the door from his wife's.", zh: "何東爵士。呢幅瓷相一九五七年鑲喺度，同何東夫人嗰幅分喺門口兩邊。", sl: [SL-LHTWC-018], tier: sourced, epoch: 1982-12, note_by: claude, zh_by: claude }
+  plaque_sign_registration:
+    title: { en: Signs, zh: 指示牌 }
+    lines:
+      - { id: dlg-lhtwc-1982-205, en: "Wooden arrow signs: 往登記處 TO REGISTRATION OFFICE, 往換藥室 TO DRESSING ROOM.", zh: "木箭咀指示牌：往登記處 TO REGISTRATION OFFICE，往換藥室 TO DRESSING ROOM。", sl: [SL-LHTWC-035], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }   # undated; "original" is the HIA's judgement
+  hs_window_north:
+    title: { en: Window, zh: 窗 }
+    lines:
+      - { id: dlg-lhtwc-1982-207, en: "There used to be lots of rice paddies in the fields. Now there are hardly any.", zh: "以前呢度啲田好多都係禾田，而家幾乎冇晒。", sl: [SL-FARM-018, SL-FARM-022, SL-FARM-027, SL-FARM-041, SL-FARM-034], tier: inferred, epoch: 1982-12, note_by: author, zh_by: claude }   # the author's wording, 2026-11-12. Two rice crops a year in 1959 (018, 027; HSH acreage 022); ~280 acres territory-wide by 1979 (041); Long Valley's switch to cash crops (034)
+  # ---- lens reads (the author, 2026-11-24: "build lens ideas 1-3"): offered only while the evidence lens is on ("Look
+  # closer"), on the same markers as the reads above; what the record holds and how sure it is. Claude's wording,
+  # claim-check pending
+  lens_name_panel:
+    marker: plaque_name_panel
+    lens: true
+    title: { en: "Name panel · the record", zh: 名牌 · 記錄 }
+    lines:
+      - { id: dlg-lhtwc-1982-273, en: "None of the sources we have names this centre's staff, its hours or its services in December 1982.", zh: "我哋手上嘅資料，冇一份講到一九八二年十二月呢間醫局有乜人做嘢、幾點開、做啲乜。", sl: [SL-LHTWC-059], tier: sourced, lens_note: "So the nurse, the doctor and the patients in this scene are invented composites (tier dramatised).", epoch: 1982-12, note_by: claude, zh_by: claude }
+  lens_signs:
+    marker: plaque_sign_registration
+    lens: true
+    title: { en: "Signs · the record", zh: 指示牌 · 記錄 }
+    lines:
+      - { id: dlg-lhtwc-1982-275, en: "The heritage report calls these signs original, but gives them no date. That they hung here in 1982 is inferred.", zh: "文物報告話呢啲指示牌係原物，但冇講係幾時嘅。一九八二年佢哋已經喺度，係推斷。", sl: [SL-LHTWC-035], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }
+  lens_window_north:
+    marker: hs_window_north
+    lens: true
+    title: { en: "Window · the record", zh: 窗 · 記錄 }
+    lines:
+      - { id: dlg-lhtwc-1982-274, en: "On the aerial photograph of 21 December 1982, nearly every plot across the middle of Long Valley is worked: vegetable beds, wet fields, fish ponds.", zh: "喺一九八二年十二月二十一日嘅航空照片上面，塱原中間一帶差唔多每一塊地都有人耕：菜畦、濕田、魚塘。", sl: [SL-FARM-064], tier: inferred, lens_note: "One reader's reading of the photograph, by eye, not yet checked by a second reader (SL-FARM-064, low confidence).", epoch: 1982-12, note_by: claude, zh_by: claude }
+  # ---- more reads, the author's request of 2026-11-12 ("more objects inside to click and learn about the place").
+  # DRAFT for the author's approval (note_by: claude); claim-check pending. The 1933 fabric is known from the 2016
+  # survey (HIA): its presence in 1982 is by inference, so those lines are tier inferred. Markers: prompt_f_dress_1982.py.
+  hs_dispensary_shelf:
+    title: { en: Medicine shelf, zh: 藥架 }
+    lines:
+      - { id: dlg-lhtwc-1982-213, en: "From 1934 to 1973 this was mainly a maternity and infant centre. Since 1973 it has been a welfare centre for the nearby villages.", zh: "一九三四到一九七三年，呢度主要係產科同嬰兒健康院；一九七三年之後就做咗健康院，幫附近啲村民睇病。", sl: [SL-LHTWC-019], tier: sourced, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_tree_courtyard:   # both eras: this sapling is the star fruit tree after the jump (the author, 2026-11-12, MVI_5511)
+    title: { en: "Young tree · Carambolo", zh: 小樹 · 楊桃 }   # the author, 2026-11-13: named, so the player knows it again in the present, where its plate reads "Carambolo" (dramatised: that this sapling is that tree is the story's)
+    title_when:        # before the tree is planted the spot is bare earth: its own tab (first that holds; else title)
+      - { if: not game.planted_tree, title: { en: "End of the walkway", zh: 走廊盡頭 } }
+    label:             # the prompt's word (first that holds; else Read)
+      - { if: [game.has_stake, game.has_hoe, not game.planted_tree], text: Plant }
+    set: [game.saw_bare_spot]   # the old woman offers the young tree once you've looked here (ch-grandmother spot_offer)
+    # The planting quest (the author, 2026-11-15, after the review: "plant the tree that becomes the next scene"; the
+    # teacher's fetch quest): the old woman gives the young tree (ch-grandmother sapling), the farmer the bamboo and string
+    # (ch-farmer stake), the player plants it here. Optional: the exit door does not wait for it. All dramatised.
+    lines:
+      - { id: dlg-lhtwc-1982-222, if: not game.has_sapling, en: "Bare earth by the paving at the end of the walkway, turned over as if for planting. Nothing grows here yet.", zh: "走廊盡頭石板地側邊，一笪泥地，翻過鬆似係預備種嘢，不過仲乜都未種。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-1982-223, if: [game.has_sapling, not game.has_stake, not game.planted_tree], en: "A good spot for the young tree. But on its own the wind will knock it over. It needs a stake.", zh: "呢度啱種棵樹仔。不過單靠佢自己，風會吹冧佢。佢要有條竹撐住。", sl: [], tier: dramatised, epoch: 1982-12, note_by: author, zh_by: claude }   # the author's wording, 2026-11-16
+      - { id: dlg-lhtwc-1982-294, if: [game.has_stake, not game.has_hoe, not game.planted_tree], en: "The bamboo and string are ready. But you need something to dig with. The farmer's hoe is against the wall.", zh: "竹同繩都齊喇，不過要有嘢掘個窿。耕田阿嬸把鋤頭就挨喺牆邊。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }   # 2026-11-30
+      - { id: dlg-lhtwc-1982-224, if: [game.has_stake, game.has_hoe, not game.planted_tree], en: "You dig a hole with the hoe, set the young tree in it and press the earth down round it.", zh: "你用鋤頭掘個窿，將棵樹仔放落去，再將四周啲泥壓實。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude, cue: { event: { plant: tree } } }
+      - { id: dlg-lhtwc-1982-225, if: [game.has_stake, game.has_hoe, not game.planted_tree], en: "You push the bamboo in beside it and tie the trunk to it with the string, loosely.", zh: "你將條竹插落佢側邊，用繩鬆鬆哋綁住個樹身。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude, cue: { event: { plant: stake } } }
+      - { id: dlg-lhtwc-1982-226, if: [game.has_stake, game.has_hoe, not game.planted_tree], en: "Its trunk is thinner than your wrist. But it stands.", zh: "樹身仲幼過你隻手腕，不過企得穩。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-1982-218, if: game.planted_tree, en: "A young tree by the paving at the end of the walkway, tied to a bamboo stake. Its trunk is thinner than your wrist.", zh: "走廊盡頭石板地側邊有棵小樹，綁住條竹枝。樹幹仲幼過你隻手腕。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }   # the Dec 1982 photo shows only an unclear dark patch here (one reading): the sapling is dramatised; today's tree: SL-LHTWC-065
+  hs_hoe:            # the farmer's hoe against the Bungalow's west wall (items.hoe, plant.hoe; the author, 2026-11-30). On the typed
+                     # place targets.hs_hoe until the marker is exported. Dramatised; Claude's wording
+    title: { en: Hoe, zh: 鋤頭 }
+    range_m: 2.2
+    label:
+      - { if: [game.has_stake, not game.has_hoe], text: Pick up }
+    lines:
+      - { id: dlg-lhtwc-1982-290, if: not game.has_stake, en: "A hoe leans against the wall, dry earth on its blade. Someone came straight from the fields.", zh: "牆邊挨住一把鋤頭，鋤頭口黐住啲乾泥。有人由田度直接嚟。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-1982-291, if: [game.has_stake, not game.has_hoe], en: "The farmer's hoe, where she said. You take it.", zh: "耕田阿嬸把鋤頭，就喺佢講嗰度。你攞起佢。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude, cue: { event: { give_item: hoe } } }
+      - { id: dlg-lhtwc-1982-292, if: [game.has_hoe, not game.planted_tree], en: "A pale mark on the wall where the hoe leaned.", zh: "牆上有條淺色印，係把鋤頭挨過嘅位。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-1982-293, if: game.planted_tree, en: "The hoe leans against the wall again, where you put it back.", zh: "把鋤頭又挨返喺牆邊，係你放返埋去嘅。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_garage_crate:   # the Bungalow's garage, its doors open (the author, 2026-11-16): a crate of empty soy sauce bottles to find and
+    # carry to the soy sauce worker. One read tells the room, then the crate, then takes it (a read's flags are set as
+    # its box opens, so the three lines share one condition). The garage's date and purpose are sourced (SL-LHTWC-007: the
+    # 1932 works, a garage for the ambulance); nothing records what stood in it in 1982: the crate is dramatised, and no
+    # ambulance is drawn or mentioned as being there. DRAFT (note_by: claude); claim-check pending
+    title: { en: Garage, zh: 車房 }
+    lines:
+      - { id: dlg-lhtwc-1982-242, if: not game.has_crate, en: "The garage. It was built with the staff quarters in the 1932 works, for the centre's ambulance.", zh: "車房。一九三二年同員工宿舍一齊起，用嚟泊醫局架救護車。", sl: [SL-LHTWC-007], tier: sourced, epoch: 1982-12, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-1982-243, if: not game.has_crate, en: "By the wall, a wooden crate of empty soy sauce bottles. Someone has left it here to go back to the yards.", zh: "牆邊有個木箱，裝住啲豉油吉樽。有人擺喺度，等送返醬園。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-1982-244, if: not game.has_crate, en: "You lift the crate. The bottles knock against each other.", zh: "你抬起個木箱，啲樽互相碰到叮叮聲。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude, cue: { event: { give_item: crate } } }
+      - { id: dlg-lhtwc-1982-245, if: [game.has_crate, not game.returned_crate], en: "A clean square on the floor where the crate stood. The worker from the yards is in the side room.", zh: "地下留低一個乾淨嘅四方印，係個木箱擺過嘅位。側邊間房有個醬園工人。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }
+      - { id: dlg-lhtwc-1982-246, if: game.returned_crate, en: "A clean square on the floor where the crate stood.", zh: "地下留低一個乾淨嘅四方印，係個木箱擺過嘅位。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_notice_board:   # 2026-11-13 overnight (the author's request): the board by the Dispensary; its header is the lintel's name (SL-LHTWC-032)
+    title: { en: Notice board, zh: 告示板 }
+    lines:
+      - { id: dlg-lhtwc-1982-220, en: "The notice board gives the doctor's days: Monday, Wednesday and Friday. The nurses change dressings and give injections.", zh: "告示板寫住醫生逢星期一、三、五先嚟應診。平時有護士喺度換藥打針。", sl: [SL-LHTWC-061], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }   # SL-LHTWC-061 is a 1974 clipping: its schedule is assumed still to hold in 1982
+  hs_newspaper:   # 2026-11-15 (the author, after the concept art: "the paper from that era is true and we should use that name"): prompt_f_dress_1982.newspaper
+    title: { en: Newspaper, zh: 報紙 }
+    lines:
+      - { id: dlg-lhtwc-1982-240, en: "Someone has left a folded copy of the Wah Kiu Yat Po, 華僑日報, on the bench: today's, Tuesday 21 December 1982.", zh: "有人留低咗份摺埋嘅《華僑日報》喺張櫈度：今日嘅，一九八二年十二月二十一號，星期二。", sl: [SL-LHTWC-073], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }   # the paper's name and run (1925-1995) SL-LHTWC-073; the copy, its place and its date (the scene's chosen day) staged
+      - { id: dlg-lhtwc-1982-241, en: "The print is too small to make out from here.", zh: "啲字太細，企喺度睇唔清。", sl: [], tier: dramatised, epoch: 1982-12, note_by: claude, zh_by: claude }   # the contents are false characters (halves of two real characters joined), too small to read in play: no headline is put in the paper's mouth
+
+# Built but NOT clickable (the author, 2026-11-12: "I still want the objects built but maybe not all are clickable"):
+# 8 reads stay clickable in 1982 (name panel, two portraits, arrow signs, north window, fireplace B, medicine shelf, the
+# young star fruit tree); fireplace B parked 2026-11-16 (the author). The partition was parked 2026-11-12 (the author: its Read prompt was the first thing on
+# entering the building; it could come back on the consultation-room side, by the soy worker). These texts are kept for a later notebook page, "The building"; the game ignores this section.
+reads_parked:
+  plaque_department_sign:   # 2026-11-13 overnight (the author: include it if the fact check holds); parked to keep the clickable count; promote to reads: if wanted
+    title: { en: Government plaque, zh: 政府牌匾 }
+    lines:
+      - { id: dlg-lhtwc-1982-221, en: "Hong Kong Government, Medical and Health Department. This is a government clinic.", zh: "香港政府醫務衞生署。呢間係政府醫局。", sl: [SL-LHTWC-066, SL-LHTWC-061, SL-LHTWC-059, SL-LHTWC-020], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }   # the department's name from SL-LHTWC-066 (secondary; primary row pending, e.g. the HK Annual Report 1982); the plaque itself inferred
+  hs_partition_1948:
+    title: { en: Partition, zh: 間隔板 }
+    lines:
+      - { id: dlg-lhtwc-1982-206, en: "A six-foot fibreboard partition, from the 1948 works that walled off part of the entrance hall as a ward for police.", zh: "六尺高嘅纖維板間隔，係一九四八年工程留低嘅：當年喺入口大堂間出一間警察病房。", sl: [SL-LHTWC-014, SL-LHTWC-015], tier: sourced, epoch: 1982-12, note_by: claude, zh_by: claude }   # 1948 = the schedule and memo year; the works' start is not traced
+  hs_fireplace_b:   # parked 2026-11-16 (the author: no Read label needed on the consultation room's fireplace)
+    title: { en: Fireplace, zh: 壁爐 }
+    lines:
+      - { id: dlg-lhtwc-1982-208, en: "A corner fireplace in olive glazed tiles, with its grate, hearth and mantel shelf. One of the building's three, from 1933.", zh: "牆角一個鋪滿橄欖綠釉磚嘅壁爐，有爐柵、爐床同壁爐架。呢間屋三個壁爐之一，一九三三年起嘅。", sl: [SL-LHTWC-036], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_fireplace_a:
+    title: { en: Fireplace, zh: 壁爐 }
+    lines:
+      - { id: dlg-lhtwc-1982-209, en: "Another of the three original fireplaces: the consultation, treatment and interview rooms each have one.", zh: "另一個原裝壁爐：見診室、治療室同會談室各有一個。", sl: [SL-LHTWC-036], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_dado_tiles:
+    title: { en: Wall tiles, zh: 牆裙瓷磚 }
+    lines:
+      - { id: dlg-lhtwc-1982-210, en: "Glazed dado tiles line the lower walls of the corridor, the waiting room and the treatment room.", zh: "走廊、候診室同治療室下半截牆，都貼住上釉嘅牆裙瓷磚。", sl: [SL-LHTWC-036], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_ceiling_trusses:
+    title: { en: Ceiling, zh: 天花 }
+    lines:
+      - { id: dlg-lhtwc-1982-211, en: "Four metres to the ceiling. Above it, five timber trusses carry the roof; their south ends rest on the verandah's concrete beams.", zh: "樓底四米。天花上面有五榀木屋架托住屋頂，南邊嗰頭擱喺遊廊嘅混凝土樑上面。", sl: [SL-LHTWC-039, SL-LHTWC-040], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_bench_waiting:
+    title: { en: Bench, zh: 長櫈 }
+    lines:
+      - { id: dlg-lhtwc-1982-212, en: "Some of the old patients have come here for a long time. A few of them were born here.", zh: "有啲老病人喺度睇咗好耐醫生，有幾個仲係喺呢度出世㗎。", sl: [SL-LHTWC-026], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }   # living memory, undated (HIA)
+  hs_latrine_1957:
+    title: { en: Latrine, zh: 廁所 }
+    lines:
+      - { id: dlg-lhtwc-1982-214, en: "This latrine was added between 1957 and 1961.", zh: "呢間廁所係一九五七至一九六一年之間加建嘅。", sl: [SL-LHTWC-017], tier: sourced, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_side_door_verandah:
+    title: { en: Door to the verandah, zh: 通遊廊嘅門 }
+    lines:
+      - { id: dlg-lhtwc-1982-215, en: "Doors from the waiting hall, the treatment room and the interview room open onto the colonnaded verandah, joining inside and out.", zh: "候診大堂、治療室同會談室都有門通出柱廊，裏外連埋一齊。", sl: [SL-LHTWC-028, SL-LHTWC-029], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_verandah_column:
+    title: { en: Verandah, zh: 柱廊 }
+    lines:
+      - { id: dlg-lhtwc-1982-216, en: "Square concrete columns, four metres high, carry the verandah. Granite edge stones finish its paving.", zh: "四米高嘅四方混凝土柱撐住柱廊，地台邊鑲住花崗石。", sl: [SL-LHTWC-034, SL-LHTWC-040], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_window_head:
+    title: { en: Window, zh: 窗 }
+    lines:
+      - { id: dlg-lhtwc-1982-217, en: "Red brick and quarry tile trim the windows and the chimney stacks.", zh: "窗邊同煙囱都用紅磚同缸瓦磚做邊。", sl: [SL-LHTWC-031], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }
+  hs_door_front:   # both eras pair, parked (keeps the clickable count down)
+    title: { en: Front door, zh: 正門 }
+    lines:
+      - { id: dlg-lhtwc-1982-219, en: "Cool stone around the doorway, a stone step underfoot. Voices from inside.", zh: "門框係石嘅，摸落凍冰冰；腳下一級石階。裏面傳出人聲。", sl: [SL-LHTWC-032], tier: inferred, epoch: 1982-12, note_by: claude, zh_by: claude }

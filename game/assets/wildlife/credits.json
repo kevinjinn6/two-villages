@@ -1,0 +1,44 @@
+[
+ {
+  "file": "bird_tree_sparrow.glb",
+  "title": "スズメ Tree sparrow",
+  "author": "Tit_birdy",
+  "url": "https://sketchfab.com/3d-models/tree-sparrow-c50de81196d54c19acc7ede12e7d66d6",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "turned, scaled to life size, decimated, textures reduced, its stump and base cut away and re-posed"
+ },
+ {
+  "file": "bird_house_sparrow_takeoff.glb",
+  "title": "Pardal Doméstico / House Sparrow",
+  "author": "Arribada Club",
+  "url": "https://sketchfab.com/3d-models/pardal-domestico-house-sparrow-bb7cbf097231481788b06a2a062e32b0",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "turned, scaled to life size, decimated, textures reduced"
+ },
+ {
+  "file": "bird_rock_dove_glide.glb",
+  "title": "Pombo Comum / Rock Dove",
+  "author": "Arribada Club",
+  "url": "https://sketchfab.com/3d-models/pombo-comum-rock-dove-ce371f5cfed844de816f178b0577a7f6",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "turned, scaled to life size, decimated, textures reduced"
+ },
+ {
+  "file": "stl_dog.glb",
+  "also": [
+   "stl_dog_black.webp"
+  ],
+  "title": "Labrador Dog",
+  "author": "kenchoo (Sketchfab), after \"Dog\" by all of life",
+  "url": "https://sketchfab.com/3d-models/labrador-dog-1f56cfbab07e4fe49b5d9e521c82073a",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "recoloured, reduced and animated for this project",
+  "epoch": "present",
+  "tier": "analogue",
+  "scene": "sc-stl-present"
+ }
+]

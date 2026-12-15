@@ -1,0 +1,967 @@
+# ui_style.yaml -- every colour, font, size, text speed and volume of the text box, the choices,
+# the "Talk" prompt and the notebook. Edit, save, reload the page: no code to touch.
+#
+# - Put colours in quotes: "#efe4cc" or "rgba(30, 24, 17, 0.70)" (the last number is opacity, 0-1).
+#   Without quotes a "#" starts a comment and the colour is lost.
+# - Sizes take px (pixels) or em.
+# - Each variant has two eras: "1982-12" (warm, slightly aged paper) and "present" (cool, crisp).
+#   The game switches between them at the time jump.
+# - Compare the variants on game/test/text_box_styles.html, then set active_variant below.
+# - Place names and people's names are coloured (place_colour, name_colour); the words are listed in
+#   story/glossary.yaml.
+
+active_variant: S   # S = film subtitles in 1982, Quiet glass in the present (the author, 2026-11-17); A = Quiet glass in both
+
+fonts:                       # names used by font_body / font_name below; files in game/vendor/fonts
+  sans: "'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif"
+  serif: "'Noto Serif TC', 'Songti TC', 'PMingLiU', serif"
+
+text:
+  chars_per_second_en: 45    # English letters typed per second
+  chars_per_second_zh: 16    # Chinese characters per second (each carries more meaning)
+  pause_after_punctuation_ms: 110   # short breath after . , ? ! 。 ， ？ ！
+  blip_every: 2              # one blip every N letters; spaces and punctuation are silent
+  choice_guard_ms: 250       # choices ignore confirm presses for this long, so a fast skip can't pick one
+  warn_over_chars: 160       # the checker warns when an English line is longer than this
+
+sound:
+  master: 0.8                # 0 = silent, 1 = full
+  time_shift_style: swell_field   # the time jump's sound (the author, 2026-11-11): swell_field | doyle (the
+                            #   background freezes into a stutter) | swell | swell_answer | swell_slow | swell_voice
+  time_shift_bed:            # swell_field: which seconds of the recording play under the swell
+    from_s: 0
+    to_s: 4                  # it stops here (was ~7 s; the author asked for it to end sooner)
+    fade_out_s: 1.2          # fading out over the last this-many seconds
+    answer_from_s: 0         # swell_answer: where in the recording the bird's answer starts
+    answer_s: 4              # and how long it plays
+  notebook_add_style: chime  # the notebook page sound: chime | motif (the theme's first two notes)
+                             # (hear them all on game/test/text_box_styles.html)
+  crate_clink:               # a thing carried that knocks as the player walks (a scene's items.<key>.carry; 1982's crate of
+                             # empties: the author, 2026-11-28, "glass clinking when walking with the soy sauce crate until we
+                             # give it to the soy sauce worker"). ONE PLACE for how loud and how often
+    gain: 0.069              # on the carried thing's own sound (bottle_clink): one clink about 5 dB under the player's footstep
+                             # on the hall's floor, 8 under on paving, 1.5 under on grass (measured, work/guide_pass/audition_immersion)
+    every: [2, 3]            # a clink on every 2nd or 3rd footfall, at random; never on every one
+    run_every: [2, 2]        # running: every 2nd
+    run_gain: 1.25           # and a touch more
+  volumes:                   # one per sound slot (list of slots: media/manifest.json, game/README.md)
+    talk_prompt: 0.45
+    text_next: 0.55
+    choice_move: 0.45
+    choice_confirm: 0.6
+    blip: 0.32               # all villager blips
+    notebook_open: 0.5
+    notebook_add: 0.55
+    door_locked: 0.7
+    door_open: 0.7
+    time_shift: 0.8
+    time_shift_bed: 1.0      # the village recording under swell_field (1 = as recorded)
+    memory_start: 0.6
+    room: 0.13               # the clinic's murmur and coughs, indoors in 1982 (music.js _room); 0 = off. The author, 2026-11-13: barely audible, a few people talking (was 0.5; tried 0.16, back to 0.1; 2026-11-16 "turn up slightly, I can't hear it": 0.14, then 0.16, now that the recording really plays; heard at last, down to 0.12, then 0.05, then 0.06; 2026-11-30 "raise the crowd murmur in 1982 slightly to almost match the cutscene video": 0.1. Measured: cs-lhtwc-entrance hands over at ~-30 LUFS of murmur, the game's bed at 0.06 ~-50 (file -24.3 LUFS x gain x master 0.8); a full match would be ~0.6; 2026-12-10 "increase the chinese background chatter in 1982 waiting room slightly": 0.1 -> 0.13, +2.3 dB)
+    cue: 0.7                 # sounds a script plays with a cue (e.g. test_bell)
+    footsteps: 0.35          # the player's and villagers' footsteps
+    music: 0.35              # the background music
+    birds: 0.4               # the birdsong under it (MVI_5287, looped)
+    cicadas: 1.0             # the present's cicadas (cicada_bed, MVI_8981), relative to the birds' bus (2026-11-24)
+    sparrow_chirp: 0.32      # the flocks' chirps, cut from the author's MVI_5226 (wildlife.js; 2026-11-24), times nearness
+    sparrow_flush: 0.42      # their calls as they go up (the same recording)
+    wing_whirr: 0.22         # the wings under them (generated)
+    # guidance and the paper puzzle (guide pass, 2026-11-27; sound.js; measured, docs/ending_sound_plan.md section 2;
+    # nobody has listened yet). All under the discovery jingle (cue: 0.7) and under a villager's blips
+    objective_new: 0.3       # a new "Next:" step: a pencil line and its dot; the quietest sound in the game's interface
+    step_tick: 0.55          # a step done that is not one of a scene's tasks: the pencil's tick only (missions.yaml jingle: tick; 2026-11-28)
+    puzzle_pick: 0.4         # a card lifted
+    puzzle_place: 0.36       # a card laid on the table (its peak at a blip's)
+    puzzle_right: 0.45       # a pencil tick and one muted bell note
+    puzzle_wrong: 0.4        # the card slid back: no buzzer (a wrong try costs nothing)
+    puzzle_solved: 0.5       # two knocks, a pencil line, the bell's open fifth
+    bellcue: 0.7             # Shek Tsai Leng's bell cues (sound.js bellcue_c_*, the author's choice of 2026-11-28; a, b, d for the record): at the plain jingles' level (cue: 0.7)
+    # immersion, not cues (2026-11-28; sound.js; measured, work/guide_pass/audition_immersion): quiet on purpose
+    brush: 0.11              # brushing through tall ground cover, all three sounds (brush_dry, brush_leaf, brush_blade): THE ONE NUMBER for their level. The level of the audition page's round 1, which the author chose ("grass keep round 1"): the brush alone about 3 dB under the grass footstep it follows
+    dog_sniff: 0.138         # one sniff of a dog's nose, at the dog (scene file dog.sniff): a burst of them about 6 dB under the player's own footsteps from 1 m
+    dog_huff: 0.209          # her dog's huff as it stops to wait (dog.her_dog.lead.huff): about 6 dB under the footsteps from 4 m
+    # people, vehicles and the crates (2026-11-28; the author, after the audition page's parts 3 and 4: "good for the new sounds.
+    # use generated idle for taxi"): the page's levels, measured there against the player's own footsteps and the beds
+    walker_step: 0.75        # another person's footstep (sound.js walker_step), placed: a passer-by at 1.5 m about 8 dB under your own steps on paving
+    bike_roll: 0.183         # the walked bicycle's tick and tyres, placed: passing at 1.5 m about 6 dB under your steps
+    taxi_idle: 0.04          # the waiting taxi's idle (held, placed at the cab): within 3 m its loudest about 1 dB under your footsteps on paving (the most the rule allows; the page's 0.022 was masked by the stuck music: work/guide_pass/audition_immersion/built_levels2.json)
+    crate_pots: 0.4          # her crate's pots and lid at Shek Tsai Leng, 1.3 s after the "given" cue: about 11 dB under the cue's loudest
+    bench_creak: 0.0502      # 1982: the bench as the two men's exchange begins, once: about 6 dB under your step on the hall's terrazzo (the page's level)
+    crate_set_glass: 0.4     # 1982: the crate of empties set down for the soy sauce worker, once: about 3 dB under the lift's clink
+    stl_wind: 0.0134         # the emptied village's wind (gusts; state b): a gust's loudest about 8.5 dB over floor b's usual level and 3 dB under your footsteps on paving; nothing between gusts (the audition page's round 3, try C)
+  switches:                  # a sound's page switch: ?<parameter>=0 leaves that slot out (sound.js Sound.off; 2026-11-28)
+    walker_step: steps       # other people's footsteps (and the walking villagers' go back to the player's own step's sound)
+    bike_roll: biketick
+    taxi_idle: taxiidle
+    crate_pots: cratepots    # (the scene file's on_flag switch: cratepots also puts the box-lift and the van's old timing back)
+    crate_set_glass: crateset
+    bench_creak: benchcreak
+    stl_wind: stlwind
+  walker_step:               # another person's step, placed (scenesound.js playRecipe's law): full within ref_m, 1 / distance beyond,
+    ref_m: 2                 # faded out over the last quarter of max_m. The routes' people at Shek Tsai Leng take theirs from the
+    max_m: 9                 # scene file (sound.emitters.steps); this is for the walking villagers (test_scene.js villagerStep)
+    gain_by: { ch-ecologist: 1.4 }   # she walks ahead of you for most of the gardens: the audition page's 1.4 (part 3, item 35)
+    dove_wings: 0.05         # the rock doves crossing over the present gardens, times nearness (Freesound CC0 takes, manifest dove_wings; 2026-11-28); was 0.5, the author 2026-11-29: "too loud ... cut the sound by at least half"; 2026-11-30 "turn down the sound of the overflying pigeon again": 0.2 -> 0.1; 2026-12-10 "lower the pigeon flyover sound again": 0.1 -> 0.05
+
+footsteps:
+  steps_per_second: 2.8      # walking (the player covers ground faster than real walking, so these
+  run_steps_per_second: 4.2  #   set the rhythm, not one step per real stride)
+  villager_step_m: 0.75      # villagers: one step every this many metres walked
+  villager_hearing_m: 14     # villagers' steps fade out by this distance
+
+motif:                       # the game's theme: the bird phrase in MVI_5287, 0-4 s (the author's pick, 2026-11-11)
+  source: MVI_5287, 0-4 s, Fanling Wai, July 2026 (bird probably an Oriental Magpie-Robin; unconfirmed)
+  bird_hz: [2625, 4656, 3750, 2812]      # measured main pitches; for reference, not used
+  steps: [0, 9, 7, 2]       # semitones above the first note: the bird's leaps (0, +9.9, +6.2, +1.2)
+                            #   rounded onto a five-note scale; [0, 10, 6, 1] keeps them closer to the bird
+  base_hz: 440              # the first note (A4), three octaves below the bird: A, F#, E, B
+  onsets_s: [0, 0.53, 1.76, 2.47]        # the bird's own timing
+  tempo: 0.8                # 1 = the bird's speed; smaller is quicker
+
+music:                       # the background: the birds, and a song built on the theme (kept for flashbacks)
+  mode: faint                # faint = the song very quietly under the birds (the author's choice, 2026-11-11)
+                             #   | ambience = the birds only | full = the song (for flashbacks or other uses)
+  faint_volume: 0.08         # the song's level in faint mode
+  swell_gain: 1.5            # the time jump's swell, louder than elsewhere so it stands out from the birds
+  tempo_bpm: 64
+  theme_every_cycles: 2      # the theme plays once every this many times round the four bars
+  bars:                      # one chord per bar: bass note + chord notes (note names: A2, C#4, Bb3 ...)
+    - { bass: A2, chord: [E3, G#3, B3, C#4] }    # A major 9
+    - { bass: F#2, chord: [A3, C#4, E4, G#4] }   # F# minor 9
+    - { bass: D2, chord: [F#3, A3, C#4, E4] }    # D major 9
+    - { bass: E2, chord: [A3, B3, D4, F#4] }     # E 9 sus 4
+
+time_skip:                   # the time-jump picture: step-printed smear, colour push, flash
+  picture: true              # false = a plain fade to white instead
+  duration_s: 4.6
+  peak_s: 2.3                # the flash; the era changes here and the music comes back
+  hold_fps: 8                # step-printing: the picture updates this many times a second at the deepest point
+  smear: 0.82                # how much each new frame trails into the last (0-0.95)
+  grade: 0.7                 # how strongly the colours are pushed (0-1)
+  saturation: 1.25
+  flash: 0.9
+  grain: 0.08
+  drift_deg: 12              # the slow, hand-held sway of the view while it plays
+  look_back: true            # true: the view turns back through the doorway to the place you've left (scene target
+                             # look_back); false: it keeps facing on, out over the gardens (the author, 2026-11-12: false;
+                             # 2026-11-26: true, "yes I want that in": a last look at 1982, the present opening on the same doorway, shut)
+  look_back_s: 1.4           # how long that turn takes
+  grade_from: { shadow: "#2b5a46", high: "#ffc98a" }   # leaving: green shadows, amber highlights
+  grade_to: { shadow: "#163f4a", high: "#ffe2b8" }     # arriving: teal shadows, pale warm highlights
+
+blips:                       # what "pitch" and "timbre" in a villager's file mean
+  pitch: { low: 196, mid: 294, high: 440 }     # Hz
+  timbre: { wood: triangle, soft: sine, bright: square }
+
+variants:
+
+  A:
+    label: Quiet glass
+    about: Dark see-through glass with a soft blur and a hairline border; the name sits in a small pill above the box. Sans-serif throughout.
+    "1982-12":
+      name_style: pill        # pill | label | folder
+      arrow: triangle         # triangle | chevron | diamond
+      choice_style: cursor    # cursor | bar
+      font_body: sans
+      font_name: sans
+      name_weight: 500
+      size_en: 19px
+      size_zh: 21px
+      size_name: 14px
+      line_height: 1.55
+      letter_spacing: 0.01em
+      panel_width: 880px
+      panel_min_height: 92px
+      panel_padding: 20px 30px 24px
+      panel_bg: "rgba(30, 24, 17, 0.70)"
+      panel_blur: 8px
+      panel_border: "1px solid rgba(236, 220, 188, 0.32)"
+      panel_inner_border: none
+      panel_radius: 14px
+      panel_shadow: "0 10px 32px rgba(0, 0, 0, 0.35)"
+      grain: 0                # paper grain over the panel, 0-1
+      text_en: "#efe4cc"
+      text_zh: "#f6eddb"
+      name_bg: "rgba(30, 24, 17, 0.82)"
+      name_text: "#e8d6ae"
+      name_border: "1px solid rgba(236, 220, 188, 0.32)"
+      name_radius: 999px
+      name_shadow: none
+      accent: "#e2c48a"       # arrow, cursor, highlighted choice
+      place_colour: "#8fc3ef"   # place names in the text (story/glossary.yaml), as in Ocarina of Time
+      name_colour: "#f2a65a"    # names of people, families and clans
+      choice_text: "#e9dec6"
+      choice_on_bg: "rgba(236, 220, 188, 0.10)"
+      prompt_bg: "rgba(30, 24, 17, 0.78)"
+      prompt_text: "#efe4cc"
+      notebook_bg: "rgba(34, 27, 19, 0.94)"
+      notebook_text: "#efe4cc"
+      notebook_rule: "rgba(236, 220, 188, 0.18)"
+    present:
+      name_style: pill
+      arrow: triangle
+      choice_style: cursor
+      font_body: sans
+      font_name: sans
+      name_weight: 500
+      size_en: 19px
+      size_zh: 21px
+      size_name: 14px
+      line_height: 1.55
+      letter_spacing: 0.01em
+      panel_width: 880px
+      panel_min_height: 92px
+      panel_padding: 20px 30px 24px
+      panel_bg: "rgba(17, 23, 29, 0.66)"
+      panel_blur: 8px
+      panel_border: "1px solid rgba(220, 232, 240, 0.30)"
+      panel_inner_border: none
+      panel_radius: 14px
+      panel_shadow: "0 10px 32px rgba(0, 0, 0, 0.30)"
+      grain: 0
+      text_en: "#f2f5f7"
+      text_zh: "#ffffff"
+      name_bg: "rgba(17, 23, 29, 0.80)"
+      name_text: "#cfe0ea"
+      name_border: "1px solid rgba(220, 232, 240, 0.30)"
+      name_radius: 999px
+      name_shadow: none
+      accent: "#9cc8de"
+      place_colour: "#7fc4f2"   # place names in the text (story/glossary.yaml), as in Ocarina of Time
+      name_colour: "#ffb26b"    # names of people, families and clans
+      choice_text: "#e6edf1"
+      choice_on_bg: "rgba(220, 232, 240, 0.10)"
+      prompt_bg: "rgba(17, 23, 29, 0.78)"
+      prompt_text: "#f2f5f7"
+      notebook_bg: "rgba(20, 26, 32, 0.94)"
+      notebook_text: "#f2f5f7"
+      notebook_rule: "rgba(220, 232, 240, 0.16)"
+
+  S:
+    label: Film subtitles (1982), quiet glass (present)
+    about: 1982 (the author, 2026-11-17, from work/mockup/ui_frontend/ row 4) as the bilingual subtitles burned into Hong Kong film prints of the early 1980s, Chinese over English, white with a dark edge, no box, a faint darkening at the foot of the picture; the present keeps Quiet glass.
+    "1982-12":
+      panel_style: subtitle   # box | subtitle: no panel; the words over the picture, centred
+      font_en: serif          # subtitle: the English line in the serif (font_body stays for the Chinese)
+      subtitle_band: "rgba(0, 0, 0, 0.42)"   # the darkening at the foot of the picture, under the words
+      subtitle_edge: "0 0 2px #000, 0 0 2px #000, 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.5)"
+      name_style: pill        # pill | label | folder
+      arrow: triangle         # triangle | chevron | diamond
+      choice_style: cursor    # cursor | bar
+      font_body: sans
+      font_name: sans
+      name_weight: 500
+      size_en: 23px
+      size_zh: 30px
+      size_name: 15px
+      line_height: 1.4
+      letter_spacing: 0.01em
+      panel_width: 1100px
+      panel_min_height: 92px
+      panel_padding: 20px 30px 24px
+      panel_bg: "rgba(30, 24, 17, 0.70)"
+      panel_blur: 8px
+      panel_border: "1px solid rgba(236, 220, 188, 0.32)"
+      panel_inner_border: none
+      panel_radius: 14px
+      panel_shadow: "0 10px 32px rgba(0, 0, 0, 0.35)"
+      grain: 0                # paper grain over the panel, 0-1
+      text_en: "#fbfaf6"
+      text_zh: "#fbfaf6"
+      name_bg: "rgba(30, 24, 17, 0.82)"
+      name_text: "#f2c58c"
+      name_border: "1px solid rgba(236, 220, 188, 0.32)"
+      name_radius: 999px
+      name_shadow: none
+      accent: "#f2c58c"
+      place_colour: "#8fc3ef"   # place names in the text (story/glossary.yaml), as in Ocarina of Time
+      name_colour: "#f2a65a"    # names of people, families and clans
+      choice_text: "#fbfaf6"
+      choice_on_bg: "transparent"
+      prompt_bg: "rgba(30, 24, 17, 0.78)"
+      prompt_text: "#efe4cc"
+      notebook_bg: "rgba(34, 27, 19, 0.94)"
+      notebook_text: "#efe4cc"
+      notebook_rule: "rgba(236, 220, 188, 0.18)"
+    present:
+      panel_style: box
+      name_style: pill
+      arrow: triangle
+      choice_style: cursor
+      font_body: sans
+      font_name: sans
+      name_weight: 500
+      size_en: 19px
+      size_zh: 21px
+      size_name: 14px
+      line_height: 1.55
+      letter_spacing: 0.01em
+      panel_width: 880px
+      panel_min_height: 92px
+      panel_padding: 20px 30px 24px
+      panel_bg: "rgba(17, 23, 29, 0.66)"
+      panel_blur: 8px
+      panel_border: "1px solid rgba(220, 232, 240, 0.30)"
+      panel_inner_border: none
+      panel_radius: 14px
+      panel_shadow: "0 10px 32px rgba(0, 0, 0, 0.30)"
+      grain: 0
+      text_en: "#f2f5f7"
+      text_zh: "#ffffff"
+      name_bg: "rgba(17, 23, 29, 0.80)"
+      name_text: "#cfe0ea"
+      name_border: "1px solid rgba(220, 232, 240, 0.30)"
+      name_radius: 999px
+      name_shadow: none
+      accent: "#9cc8de"
+      place_colour: "#7fc4f2"   # place names in the text (story/glossary.yaml), as in Ocarina of Time
+      name_colour: "#ffb26b"    # names of people, families and clans
+      choice_text: "#e6edf1"
+      choice_on_bg: "rgba(220, 232, 240, 0.10)"
+      prompt_bg: "rgba(17, 23, 29, 0.78)"
+      prompt_text: "#f2f5f7"
+      notebook_bg: "rgba(20, 26, 32, 0.94)"
+      notebook_text: "#f2f5f7"
+      notebook_rule: "rgba(220, 232, 240, 0.16)"
+
+  B:
+    label: Paper label
+    about: A darker, firmer panel with a faint paper grain; the name is on a paper label pinned over the top edge. Serif text for a printed feel.
+    "1982-12":
+      name_style: label
+      arrow: chevron
+      choice_style: cursor
+      font_body: serif
+      font_name: sans
+      name_weight: 500
+      size_en: 20px
+      size_zh: 21px
+      size_name: 13px
+      line_height: 1.6
+      letter_spacing: 0
+      panel_width: 860px
+      panel_min_height: 96px
+      panel_padding: 26px 32px 24px
+      panel_bg: "rgba(24, 19, 14, 0.82)"
+      panel_blur: 2px
+      panel_border: "1px solid rgba(233, 220, 192, 0.22)"
+      panel_inner_border: none
+      panel_radius: 6px
+      panel_shadow: "0 8px 24px rgba(0, 0, 0, 0.40)"
+      grain: 0.35
+      text_en: "#ece0c6"
+      text_zh: "#f1e6ce"
+      name_bg: "#e3d2ae"
+      name_text: "#3b2c1a"
+      name_border: "1px solid rgba(80, 60, 30, 0.35)"
+      name_radius: 2px
+      name_shadow: "0 2px 6px rgba(0, 0, 0, 0.35)"
+      accent: "#d9b878"
+      place_colour: "#8fc3ef"   # place names in the text (story/glossary.yaml), as in Ocarina of Time
+      name_colour: "#eea45c"    # names of people, families and clans
+      choice_text: "#e6d9bd"
+      choice_on_bg: "rgba(233, 220, 192, 0.08)"
+      prompt_bg: "#e3d2ae"
+      prompt_text: "#3b2c1a"
+      notebook_bg: "#e8dbbd"
+      notebook_text: "#33261a"
+      notebook_rule: "rgba(80, 60, 30, 0.22)"
+    present:
+      name_style: label
+      arrow: chevron
+      choice_style: cursor
+      font_body: serif
+      font_name: sans
+      name_weight: 500
+      size_en: 20px
+      size_zh: 21px
+      size_name: 13px
+      line_height: 1.6
+      letter_spacing: 0
+      panel_width: 860px
+      panel_min_height: 96px
+      panel_padding: 26px 32px 24px
+      panel_bg: "rgba(15, 19, 23, 0.80)"
+      panel_blur: 2px
+      panel_border: "1px solid rgba(230, 236, 240, 0.22)"
+      panel_inner_border: none
+      panel_radius: 6px
+      panel_shadow: "0 8px 24px rgba(0, 0, 0, 0.35)"
+      grain: 0.10
+      text_en: "#eef2f4"
+      text_zh: "#ffffff"
+      name_bg: "#f3f5f6"
+      name_text: "#1d2a33"
+      name_border: "1px solid rgba(20, 35, 45, 0.25)"
+      name_radius: 2px
+      name_shadow: "0 2px 6px rgba(0, 0, 0, 0.30)"
+      accent: "#a9c6d6"
+      place_colour: "#86c6ee"   # place names in the text (story/glossary.yaml), as in Ocarina of Time
+      name_colour: "#ffb26b"    # names of people, families and clans
+      choice_text: "#e3e9ed"
+      choice_on_bg: "rgba(230, 236, 240, 0.08)"
+      prompt_bg: "#f3f5f6"
+      prompt_text: "#1d2a33"
+      notebook_bg: "#f1f3f4"
+      notebook_text: "#1d2a33"
+      notebook_rule: "rgba(20, 35, 45, 0.15)"
+
+  C:
+    label: Index tab
+    about: A lighter, more see-through card with a fine inner line; the name is a folder tab growing out of the card. Larger, airier text; the chosen answer gets a bar.
+    "1982-12":
+      name_style: folder
+      arrow: diamond
+      choice_style: bar
+      font_body: sans
+      font_name: sans
+      name_weight: 500
+      size_en: 20px
+      size_zh: 22px
+      size_name: 13px
+      line_height: 1.6
+      letter_spacing: 0.015em
+      panel_width: 900px
+      panel_min_height: 100px
+      panel_padding: 22px 32px 26px
+      panel_bg: "rgba(36, 29, 21, 0.62)"
+      panel_blur: 10px
+      panel_border: "1px solid rgba(240, 226, 198, 0.28)"
+      panel_inner_border: "1px solid rgba(240, 226, 198, 0.13)"
+      panel_radius: 8px
+      panel_shadow: "0 6px 24px rgba(0, 0, 0, 0.25)"
+      grain: 0.12
+      text_en: "#f2e8d3"
+      text_zh: "#f8f0de"
+      name_bg: "rgba(36, 29, 21, 0.62)"
+      name_text: "#ead8b2"
+      name_border: "1px solid rgba(240, 226, 198, 0.28)"
+      name_radius: 7px
+      name_shadow: none
+      accent: "#e7cf9c"
+      place_colour: "#8fc3ef"   # place names in the text (story/glossary.yaml), as in Ocarina of Time
+      name_colour: "#f2a65a"    # names of people, families and clans
+      choice_text: "#ece2cc"
+      choice_on_bg: "rgba(240, 226, 198, 0.07)"
+      prompt_bg: "rgba(36, 29, 21, 0.72)"
+      prompt_text: "#f2e8d3"
+      notebook_bg: "rgba(38, 31, 23, 0.95)"
+      notebook_text: "#f2e8d3"
+      notebook_rule: "rgba(240, 226, 198, 0.16)"
+    present:
+      name_style: folder
+      arrow: diamond
+      choice_style: bar
+      font_body: sans
+      font_name: sans
+      name_weight: 500
+      size_en: 20px
+      size_zh: 22px
+      size_name: 13px
+      line_height: 1.6
+      letter_spacing: 0.015em
+      panel_width: 900px
+      panel_min_height: 100px
+      panel_padding: 22px 32px 26px
+      panel_bg: "rgba(21, 27, 32, 0.56)"
+      panel_blur: 10px
+      panel_border: "1px solid rgba(226, 236, 242, 0.30)"
+      panel_inner_border: "1px solid rgba(226, 236, 242, 0.13)"
+      panel_radius: 8px
+      panel_shadow: "0 6px 24px rgba(0, 0, 0, 0.22)"
+      grain: 0
+      text_en: "#f5f8fa"
+      text_zh: "#ffffff"
+      name_bg: "rgba(21, 27, 32, 0.56)"
+      name_text: "#d3e5ee"
+      name_border: "1px solid rgba(226, 236, 242, 0.30)"
+      name_radius: 7px
+      name_shadow: none
+      accent: "#a7d0e3"
+      place_colour: "#7fc4f2"   # place names in the text (story/glossary.yaml), as in Ocarina of Time
+      name_colour: "#ffb26b"    # names of people, families and clans
+      choice_text: "#e8eff3"
+      choice_on_bg: "rgba(226, 236, 242, 0.07)"
+      prompt_bg: "rgba(21, 27, 32, 0.72)"
+      prompt_text: "#f5f8fa"
+      notebook_bg: "rgba(22, 28, 33, 0.95)"
+      notebook_text: "#f5f8fa"
+      notebook_rule: "rgba(226, 236, 242, 0.15)"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# keymap -- the key map (game/src/keymap.js; the author, 2026-11-16: "key map small is in the game, and opening notebook
+# there's a tab for big version"). Ported from the mockup work/mockup/keymap/index_v3.html (v3, 2026-11-15) with its
+# look unchanged: 1982 a warm, hand-drawn map (serif labels); the present a modern survey map (sans labels).
+# Two kinds of setting:
+# - under "base:" the colours of the map itself. They are BAKED into the images in game/assets/keymap/: after changing
+#   one, run  python3 tools/keymap/bake.py  (needs tools/serve_game.py on 8765). The land cover's greens and the water
+#   of the present come from the mockup's rasters (work/mockup/keymap/tools/prep_v3.py), not from here.
+# - everything else is drawn live: edit, save, reload.
+notebook:                    # the notebook as a Hong Kong school exercise book (練習簿) (the author, 2026-11-17: approved from
+                             # work/mockup/ui_frontend/, made with the frontend-design skill): one book in both eras, whatever the
+                             # text box variant. Every line of text sits on a rule (30 px apart, in ui.css)
+  paper: "#e8eadf"           # grey-green exercise-book paper (not cream)
+  rule: "#b3c3d3"            # the printed blue rules
+  margin: "#c4473b"          # the red margin line, 1 px, used nowhere else
+  ink: "#1f2b45"             # blue-black fountain-pen ink: the text
+  pencil: "#6c7075"          # the margin's section names, sources, people not met yet
+  tick: "#2f5f57"            # the clinic's window green: the ticks against people met, the Chinese title
+  tab_off: "#cfd5c8"         # the tab of the page not shown
+  font_head: serif           # Notebook 筆記簿, the margin's names
+  font_body: sans
+
+keymap:
+  key: k                     # shows / hides the small map while playing (N / Tab open the notebook; its Map tab is the big map)
+  font_serif: "'Noto Serif TC', Georgia, serif"
+  font_sans: "'Noto Sans TC', 'PingFang HK', sans-serif"
+
+  siteplan:                  # the small key map drawn as a site plan (the author, 2026-11-17: option A of
+                             # work/mockup/keymap_siteplan/, "keep north up so we can have the arrow turn on the map"):
+                             # game/src/siteplan.js, data game/assets/keymap/siteplan.json (tools/keymap/siteplan_prep.py).
+                             # Fonts: "<style size> serif|sans" (the families above). Door swings are inferred (no source).
+    coverage_m: 70           # drawn within this of the site centre; beyond it the plain key map
+    north_up: false          # false since 2026-11-28 (the author: "key map should actually have our arrow always pointed up, like grand theft
+                             # auto 6 keymap, even if north isnt up"): the plan turns under your arrow, the N on the rim goes round, the names stay
+                             # upright. true: the plan holds still, north up, and your arrow turns on it (2026-11-17 to 11-28; ?maprot=north)
+    "1982-12":
+      paper: "#ece8d6"
+      rough: "#e3e3c6"
+      rough_dot: "rgba(120, 128, 82, 0.30)"
+      lawn: "#b5cf8c"
+      lawn_edge: "rgba(100, 135, 70, 0.6)"
+      hard: "#eee8da"
+      hard_dot: "rgba(120, 104, 80, 0.30)"
+      hard_edge: "#c4b8a3"
+      road: "#d0c5af"
+      road_edge: "#b3a68d"
+      path: "#e6d8bb"
+      fields: "#e4e8c9"
+      shrub: "#7fa665"
+      shrub_edge: "#5a7f45"
+      canopy: "#9cc283"
+      canopy_edge: "#6f955a"
+      canopy_alpha: 0.80
+      shadow_rgba: "rgba(70, 82, 50, 0.22)"
+      trunk: "#5c4a32"
+      other: "#c8bba4"
+      other_edge: "#8f826d"
+      village: "#d4c9b5"
+      village_edge: "#a99c87"
+      floor: "#fbf7ee"
+      verandah: "#e3d4b8"
+      plinth: "#a3937a"
+      poche: "#43382c"
+      glass: "#43382c"
+      swing: "#8a7a63"
+      eave: "rgba(110, 95, 75, 0.55)"
+      label: "#4a3d2e"
+      label2: "#6f6352"
+      halo: "rgba(251, 248, 240, 0.92)"
+      area_font: "italic 10.5px serif"
+      room_font: "500 9.5px sans"
+    present:
+      paper: "#e9ece8"
+      lawn: "#cde6c2"
+      lawn_edge: null
+      mown: "#dcefd3"
+      bed: "#9fcb8e"
+      bed_edge: "#6aa463"
+      bed_dot: "rgba(40, 100, 50, 0.35)"
+      drift: "rgba(214, 226, 140, 0.85)"
+      hedge: "#5c9a63"
+      brick: "#ead6c9"
+      brick_line: "rgba(150, 95, 70, 0.30)"
+      brick_edge: "#c9a796"
+      gravel: "#ece8df"
+      gravel_dot: "rgba(100, 92, 80, 0.45)"
+      gravel_edge: "#c9c2b4"
+      water: "#bde1fa"
+      water_edge: "#4f95cc"
+      kerb: "#b9bec4"
+      # trees (the author, 2026-11-18: option D of work/mockup/keymap_trees/, "yes D"; was one pale mass at 0.42 with a dot on
+      # every LandsD disc, "they dont appear like trees with the dots"): the canopy mass from every disc, the trees on it as
+      # crowns lit by the 16:00 sun, a trunk only for a tree (siteplan.json present.trees k 1)
+      canopy: "#9fd2a5"          # the mass (closed canopy, LandsD's fill discs included)
+      canopy_edge: "#3a7f4c"
+      canopy_edge_px: 1.4
+      canopy_alpha: 0.80         # the whole planting layer over the ground (was 0.42)
+      crown: "#86c490"           # a tree's crown on the mass
+      crown_edge: "#3a7f4c"
+      crown_edge_px: 1.1
+      crown_hi: "rgba(255, 255, 255, 0.34)"   # the sun's side
+      crown_lo: "rgba(22, 78, 40, 0.36)"      # the rim away from it
+      shadow_rgba: "rgba(30, 70, 40, 0.18)"
+      trunk: "#1f3d26"
+      trunk_px: 1.6
+      trunk_ring: "rgba(255, 255, 255, 0.8)"
+      trunk_ring_px: 0.9
+      column: "#b4b9be"          # the covered walkway's columns (the author, 2026-11-18: the dark squares "read too much as trunks")
+      other: "#c9ced4"
+      other_edge: "#80868c"
+      roof_line: "rgba(100, 106, 112, 0.8)"
+      floor: "#f6f7f8"
+      verandah: "#e6e2dc"
+      poche: "#3c4043"
+      eave: "rgba(95, 99, 104, 0.5)"
+      label: "#3c4043"
+      label2: "#5f6368"
+      area: "#1e6e3a"
+      water_label: "#2f6fb5"
+      halo: "rgba(255, 255, 255, 0.92)"
+      area_font: "500 10px sans"
+      room_font: "500 9.5px sans"
+  stlplan:                   # Shek Tsai Leng's key map as a site plan (the author, 2026-11-25: "use A important to be able to see
+                             # where to go for this epoch"; option A of work/mockup/stl_keymap_2026-11-25/, the site-plan designer):
+                             # game/src/stlplan.js, data game/assets/keymap/stl_plan.json (tools/keymap/stl_plan_prep.py). The WALK
+                             # GROUND IS DRAWN, the lightest fill: for the present's Shek Tsai Leng this partly reverses the 2026-11-17
+                             # rule "the walk area is not drawn" (minimap.frame_bounds below); the welfare-centre scenes are unchanged
+    coverage_m: 110          # drawn within this of the walk ground's centre (the small map and the Map tab's "where next" inset)
+    north_up: false          # false since 2026-11-28 (the author: "key map should actually have our arrow always pointed up, like grand theft
+                             # auto 6 keymap, even if north isnt up"): the plan turns under your arrow, the N on the rim goes round, the names stay
+                             # upright. true: the plan holds still, north up, and your arrow turns on it (2026-11-17 to 11-28; ?maprot=north)
+    out: "#cfd5cb"           # the ground out of reach, one tone down
+    out_dot: "rgba(70, 85, 60, 0.22)"
+    walk: "#fbfaf6"          # the walk ground's paving: the lightest, stippled
+    walk_dot: "rgba(95, 90, 80, 0.30)"
+    walk_earth: "#f4eddd"    # the walk ground's earth: warm off-white
+    edge: "rgba(90, 80, 65, 0.75)"   # a hairline where the walk ground ends
+    edge_px: 1.0
+    bldg: "#6d7276"          # buildings poured dark grey (the scene's own roofs)
+    bldg_edge: "#34383b"
+    bldg_px: 1.1
+    canopy: "rgba(120, 186, 128, 0.55)"   # one merged canopy, see-through
+    canopy_edge: "rgba(46, 110, 64, 0.8)"
+    over_way: 0.15           # the canopy over the walk ground: only a veil (the way under the trees still reads)
+    trunk: "#1f3d26"
+    vat: "#b9ab94"
+    vat_edge: "#6f6352"
+    edge_fill: "#5b5145"     # the edge stops: small dark masses
+  route:                     # the way to the goal (the author, 2026-11-27, after presenting: "it was difficult to find out what to
+                             # do ... maybe a more obvious path where to go like gta on the keymap? for non gamers?"): while a goal is
+                             # shown, a line from your arrow to it along where you can walk (game/src/navroute.js: the scene's own
+                             # collision, through the doorways, round the houses), on the small map and in the Map tab's inset. The
+                             # part walked is gone; past the rim it ends in the rim pointer with the walking distance left. A game
+                             # aid, not evidence. Three line styles for the author to choose from (?routestyle=a|b|c); colours checked
+                             # against the plans' fills in normal, protan, deutan and grey (tools/keymap/route_colour_check.py)
+    on: true
+    # THE GOAL'S COLOUR (2026-11-28, note_by: claude; the author, with a second screenshot of a driving game's minimap: "is
+    # the current colour the best choice for the direction arrow?"). There the band takes the DESTINATION's colour (teal, pink),
+    # never the player's arrow's (white). Here the band was your arrow's red: the two ran into one shape, and a see-through
+    # red over the plans' greens turns brown. One colour for the band, the goal's ring, the rim pointer and the cues in the
+    # world (game/src/guidecue.js reads this value). ON TRIAL: ?routecolour=red|blue|violet|magenta (red = your arrow's)
+    # The author, 2026-11-28, on seeing red, blue, violet and magenta: "i think teal or magenta?". Magenta for now (Claude's pick
+    # of the two: teal sits close to the plans' greens, tools/keymap/route_colour_check.py); ?routecolour=teal to compare
+    goal_colour: "#d0207e"
+    colours: { red: arrow, blue: "#1a66e0", violet: "#7a3fe0", magenta: "#d0207e", teal: "#00a896" }
+    goal_mark: dot           # the circle where the band ends, and the blip on the heading strip (game/src/goalmark.js): dot | halo |
+                             # target (the first one). The author, 2026-11-28: "maybe the circle could be better designed"; ?routegoal= to compare
+    rim_mark: none           # where the band leaves the disc: none = the distance alone (the author, 2026-11-28: "try no direction
+                             # arrow"), blip = the goal's ring pinned to the rim, arrow = the pointer (as before); ?routerim=
+    style: d                 # a | b | c | d (below). d since 2026-11-28 (the author, on seeing A, B, C, with a screenshot of a driving game's
+                             # minimap: "A bit more fill line like grand theft auto 6 directional arrow when you are driving"); was a
+    off_m: 2.5               # the way is asked again when you are this far off the line
+    recheck_m: 15            # ... and when you have walked this far along it (each answer is walked on the game's own collision for its first 25 m)
+    retry_s: 6               # no way found: asked again after this long, then twice as long each time (to 8 x)
+    gap_px: 10               # the line starts this far from your arrow's centre (x the arrow's scale)
+    rim_in_px: 0             # where the line stops short of the disc's rim: 0, the disc's edge (was 16 until 2026-11-30, the author: it
+                             # "cuts off before the edge right now, and is confusing that way"; the rim pointer is off, rim_mark none)
+    rim_out_px: 9            # ... and on across the rim's ring this far (to just past its outer line), where rim_out allows
+    rim_out: none            # none = the edge only, everywhere (the author, 2026-11-30, on seeing it cross the rim at the bottom: "keep edge
+                             # only everywhere") | bottom (within rim_out_deg of straight down) | all; ?routerimout= to compare
+    rim_out_deg: 70
+    rim_label: distance      # beside the rim pointer: distance = "48 m" (the walking distance left); name = "the nurse 48 m"
+    inset_scale: 1.1         # the line's weights in the Map tab's inset
+    debug:                   # ?route=1, a check: what the route finder knows of the ground, over the plan on the Map tab
+      room: ["rgba(20, 80, 200, 0.30)", "rgba(20, 80, 200, 0.38)", "rgba(20, 80, 200, 0.6)", "rgba(20, 80, 200, 0.85)"]   # not yet asked, beside a wall, one off, open
+      out: "rgba(230, 120, 0, 0.85)"       # outside the walk area (inwards only)
+      refused: "rgba(210, 0, 40, 0.8)"     # the collision said no
+      frame: "#1450c8"
+    styles:
+      a:                     # "the red line": your arrow's colour, solid, cased white (reads first, GTA's way, as a plan's red pencil)
+        colour: arrow        # arrow = the era's "you are here" colour
+        casing: "rgba(255, 255, 255, 0.92)"
+        width_px: 2.6        # between a building's outline (1.2) and a cut wall (3 px at 20 m across)
+        casing_px: 1.4       # the casing shows this much each side
+        goal_px: 5           # the ring where the line ends
+        goal_line_px: 2
+      d:                     # "the band" (the author, 2026-11-28, twice: "A bit more fill line like grand theft auto 6 directional arrow
+                             # when you are driving", then "the fill has some transparency, and an outline stroke"): A's red as a band
+                             # about a path wide, its fill see-through over the plan, a solid outline of the same red, a thin pale halo
+        colour: goal         # route.goal_colour (was arrow, your arrow's red, until 2026-11-28)
+        fade_px: 26          # its beginning fades in over this far from your arrow (0 = no fade; ?routefade=0)
+        width_px: 8.5        # the whole band, outline included: about 0.8 m of ground at 20 m across, a path's width
+        outline: none        # DECIDED (the author, 2026-11-28: "magenta non like 1982 hall default fix is good"): magenta, no outline. white | none | same (the band's own colour, as first built). The author, 2026-11-28: "no outline
+                             # stroke, or try white for the outline stroke rather than dark. that is what the screenshots show";
+                             # ?routeoutline= to compare
+        outline_white: "rgba(255, 255, 255, 0.95)"
+        outline_px: 1.5      # the outline, each side (its presence chooses the band's drawing, keymap.js _routeBand)
+        fill_alpha: 0.42     # the fill inside a coloured outline (outline: same)
+        fill_alpha_open: 0.62   # the fill with a white outline or none: it carries the band alone
+        casing: "rgba(255, 255, 255, 0.75)"
+        casing_px: 0.8       # the pale halo outside the outline (it keeps the red off dark roofs and brick)
+        goal_px: 6.5
+        goal_line_px: 2.4
+      b:                     # "ink dashes": the plan's own ink, dashed, on a pale ribbon (a circulation diagram's line)
+        colour: { "1982-12": "#43382c", present: "#3c4043" }
+        casing: "rgba(255, 255, 255, 0.85)"
+        width_px: 2.2
+        casing_px: 1.7
+        dash: [6, 4]
+        goal_px: 5
+        goal_line_px: 2
+      c:                     # "gold dots": stepping stones in the "where next" gold, each edged in ink (covers least of the plan)
+        colour: "#e6ad1c"
+        casing: { "1982-12": "#43382c", present: "#3c4043" }
+        width_px: 4.4        # a dot's diameter
+        casing_px: 1.0
+        dots: true
+        dots_gap_px: 8.5
+        goal_px: 5
+        goal_line_px: 2.2
+        goal_fill: "rgba(255, 248, 230, 0.95)"
+  minimap:                   # the small map, bottom right, while playing
+    radius_px: 105            # 150 -> 105 (the author, 2026-11-17: too large; zoom in more)
+    across_m: 20             # metres across the disc (190 -> 90 -> 30 -> 20: the author, 2026-11-17, "zoom even more": the rooms of the Main Block readable)
+    right_px: 34             # from the window's right edge to the disc
+    bottom_px: 70            # from the window's bottom edge to the disc (the caption sits in this gap)
+    rotate: true             # true: your heading always up, a small N on the rim (the mockup's choice); false: north up
+    ahead: 0.45              # heading up, you stand this part of the radius below the disc's middle (nearly a quarter of its height; at 0.5 your
+                             # arrow crowds the scale bar), so more of what
+                             # is ahead shows (the author, 2026-11-28: "the arrow is maybe 25 % south of the centre ... do that"); 0: the middle; ?mapahead=
+    redraw_hz: 15            # at most this often, and only when you moved or turned
+    lang: en                 # labels: en | zh | both
+    label_scale: 0.85
+    arrow_scale: 1.1
+    scale_bar_m: 20
+    stop_ring_px: 1.6
+    rooms:                   # the Main Block's rooms in 1982 (game/assets/keymap/rooms_1982.json; HIA Fig 15 via the archive model)
+      fill: "rgba(252, 249, 241, 0.96)"
+      wall: "#7b6b55"
+      outline_px: 1.6
+      label: "#5b4d3c"
+      label_px: 9.5
+      label_weight: 500
+      label_overflow: 2.1    # a name may be this much wider than its room (never over another name)
+      first: [Waiting hall, Side room, Corridor, Treatment room, Dispensary]   # named first when space is short (the rooms the player goes into)
+      other_fill: "#d9d1c2"   # the site's other buildings (bungalow, latrine, walkway, long block): seen, not entered
+      village_fill: "#e3ddd1" # the neighbours' footprints (1982 tracings), unnamed
+      other_wall: "#9b8e79"
+      other_px: 1.2
+      other_label: "#6f6352"
+    edge_marker: false       # a pointer on the disc's rim to the entrance or the "where next" goal when it's beyond the disc (2026-11-17, shown to the author: ?edge=1)
+    frame_bounds: false      # (2026-11-17: superseded the same day by the 30 m following map; true frames the walk area)
+                             # the author, 2026-11-17: the disc frames the scene's walk area (not drawn), north up, at the scale that fits it, so the
+                             # (for the present's Shek Tsai Leng the walk ground is drawn as the lightest fill (the author, 2026-11-25: 'use A
+                             # important to be able to see where to go for this epoch'); was: not drawn. keymap.stlplan above)
+                             # main buildings stay in view and large; your arrow moves inside. false: the disc follows you (across_m, rotate)
+    frame_margin: 1.12       # the frame = the walk area's longer side x this (1982 lawn ~67 m across, the gardens ~94 m)
+    caption_size_px: 15      # the place name under the disc (serif); the era line above it is 11 px sans, uppercase
+    caption_colour: "#f4f0e6"
+    caption_shadow: "0 1px 3px rgba(0, 0, 0, 0.8)"
+    credit_pointer:          # one line while the small map is on screen (the author, 2026-11-17); the full CSDI / OSM / PlanD
+                             # credit stays on the Map tab and the credits page. Remove these two lines for the full text here
+      1982: "Map data: Lands Department, CEDD via CSDI · full credit: N → Map"
+      present: "Map data: Lands Department, CEDD, PlanD via CSDI; river © OpenStreetMap contributors · full credit: N → Map"
+    credit_size_px: 10       # the CSDI credit, bottom left, while the small map is on screen
+    credit_width_px: 900
+    credit_colour: "rgba(255, 255, 255, 0.72)"
+    credit_shadow: "0 1px 2px rgba(0, 0, 0, 0.9)"
+    place_reach_m: 60        # the caption names a stop while you are within its circle plus this many metres
+
+  full_map:                  # the big map, on the notebook's Map tab (laid out at 1528 x 792 px, shrunk to fit smaller windows)
+    lang: both               # en | zh | both (English + 中文 where a Chinese name is known)
+    scale_px_per_m: 0.655
+    centre_m: [780, 638]     # the view's centre, in metres east and south of the map extent's corner (E 827 950, N 841 500)
+    width_px: 996
+    height_px: 740
+    legend_width_px: 452
+    scale_bar_m: 200
+    arrow_scale: { "1982-12": 1.15, present: 1.3 }
+
+  bake:                      # how tools/keymap/bake.py draws the images
+    dpr: 2                   # drawn at twice the screen's pixel size, sharp on a Retina screen
+    tile_half_m: 280         # the small map's sharp tiles reach this far around each stop; beyond, the big map's image
+
+  shared:                    # both eras, drawn live
+    arrow_cone: "rgba(212, 81, 46, 0.30)"   # the view cone under the "you are here" arrow
+    arrow_edge: "#ffffff"
+    poi_disc: "#8d8a80"      # the hall / temple badge
+    poi_mark: "#ffffff"
+    tree_disc: "#2f5d3a"     # the tall tree's badge
+    rim: "rgba(47, 93, 58, 0.6)"            # the thin line round the small map, and the north badge's ring on the big map
+    stop_casing: "rgba(255, 255, 255, 0.9)"
+    badge_text: "#ffffff"
+    scale_line: "#55554d"
+    scale_text: "#44443e"
+    scale_back: "rgba(255, 255, 255, 0.85)"
+    north_back: "rgba(255, 255, 255, 0.85)"
+    legend_stop: "#2f5d3a"   # the numbered badges in the big map's key (both eras, as the mockup)
+    legend_here: "#d4512e"
+
+  "1982-12":
+    font: serif              # labels: serif | sans
+    label: "#3b3b37"
+    label2: "#5d5d55"        # roads, buildings
+    water_label: "#4d7e9b"
+    area: "#69705e"
+    halo: "rgba(255, 255, 255, 0.92)"
+    green: "#2f5d3a"         # stops, the north badge
+    arrow: "#d4512e"         # you are here
+    stop_label: "#3b3b37"
+    poi_label: "#5d5d55"
+    change_label: "#5a4a2a"
+    view_label: "#9a4f12"
+    not_traced_label: "#7d776b"
+    journey: "rgba(47, 93, 58, 0.6)"        # the dotted map-jump line between stops
+    journey_width: 2.4
+    stop_ring_glow: "rgba(47, 93, 58, 0.10)"
+    labels:                  # size px, style (e.g. italic, 500), letter spacing in em
+      village: { size: 19, style: "", track: 0.06 }
+      stop: { size: 15, style: "", track: 0.02 }
+      road: { size: 11, style: "", track: 0.02 }
+      water: { size: 12, style: italic, track: 0.06 }
+      poi: { size: 11.5, style: "", track: 0 }
+      change: { size: 11.5, style: italic, track: 0.02 }
+      view: { size: 12, style: italic, track: 0.02 }
+      area: { size: 11.5, style: italic, track: 0.08 }
+    base:                    # BAKED (re-run tools/keymap/bake.py)
+      bg: "#f4f0e6"          # also the small map's rim, drawn live
+      not_traced: "#e9e5dc"
+      hatch: "rgba(150, 143, 128, 0.30)"
+      rect_edge: "rgba(140, 132, 118, 0.55)"
+      wood: "#b9d3a3"
+      wood_edge: "rgba(120, 160, 105, 0.55)"
+      scrub: "#cfe0b9"
+      fields: "#e7ebd1"
+      fields_edge: "rgba(170, 180, 130, 0.45)"
+      yards: "#ede8de"
+      water: "#aed0e3"
+      water_edge: "#93bdd6"
+      stream: "#9cc5dd"
+      contour: "rgba(120, 138, 108, 0.40)"
+      contour_index: "rgba(110, 128, 98, 0.62)"
+      road_casing: "#cdc7bc"
+      road: "#ffffff"
+      path: "#b6ab96"
+      building: "#e0d9ce"
+      building_edge: "#c9c0b2"
+      building_temporary: "#e6e0d5"
+
+  present:
+    font: sans
+    label: "#3c4043"
+    label2: "#5f6368"
+    water_label: "#3b7cc4"
+    area: "#1e7e3e"
+    halo: "rgba(255, 255, 255, 0.95)"
+    green: "#1b6b38"
+    arrow: "#d93025"
+    stop_label: "#202124"
+    poi_label: "#5f6368"
+    change_label: "#a63a22"
+    view_label: "#b45309"
+    not_traced_label: "#7d776b"
+    journey: "rgba(27, 107, 56, 0.85)"
+    journey_width: 3
+    stop_ring_glow: null     # the present's stop rings have a white casing instead (stop_casing)
+    labels:
+      village: { size: 16, style: "500", track: 0.01 }
+      stop: { size: 15, style: "500", track: 0 }
+      road: { size: 11, style: "", track: 0 }
+      water: { size: 12, style: "", track: 0.02 }
+      poi: { size: 11.5, style: "", track: 0 }
+      change: { size: 11.5, style: "500", track: 0 }
+      view: { size: 12, style: "500", track: 0 }
+      area: { size: 11.5, style: "", track: 0 }
+    legend:                  # key swatches for colours that come from the rasters (prep_v3.py)
+      woodland: "#b2dbba"
+      grass: "#d2ecd5"
+      farmland: "#e2efd6"
+    base:                    # BAKED (re-run tools/keymap/bake.py)
+      bg: "#f1f3f4"
+      water: "#aadaff"
+      road_casing: "#d3d6da"
+      road: "#ffffff"
+      highway: "#fde293"
+      highway_casing: "#e6b94a"
+      minor_casing: "#e0e3e6"
+      building: "#e3e5e8"
+      building_edge: "#cdd0d4"
+      building_due: "#cfd2d7"         # inside the Remaining Phase, due for clearance (a shade darker)
+      building_due_edge: "#aeb3b9"
+      hillshade: 0.45                 # the faint hillshade on the hills, 0-1
+
+  change:                    # the present's "what changed" layers: BAKED, except view (the closing-view arrow, live)
+    ghost: "#9a6a3a"         # December 1982's huts and ponds, gone: dashed outlines
+    remain: "#a63a22"        # the Remaining Phase line
+    remain_casing: "rgba(255, 255, 255, 0.85)"
+    remain_tint: "rgba(166, 58, 34, 0.045)"
+    construction: "rgba(95, 99, 104, 0.30)"
+    lot: "#80868b"
+    tower: "#b9bdc2"
+    tower_edge: "#80868b"
+    view: "#e8710a"
+
+# ---- CUES (in-world guidance, 2026-11-28) ---- AN EXPERIMENT, note_by: claude (game/src/guidecue.js; the scene runner's block
+# CUES; the study and the record: docs/guide_cues.md). The author, 2026-11-28: "i retract the earlier decision and would allow
+# cues in game to make it obvious where players should go. experiment with this using grand theft auto 6 as reference ... even
+# simple text that say "Talk to the nurse" or "go through the west side door" can appear briefly as a hint". The mechanics are
+# a driving game's; the look is this game's own. ONE COLOUR for the word in the line, the marks in the world and the band on
+# the key map: keymap.route.goal_colour above (nothing here names a colour). Words: story/missions.yaml only. T (hints off)
+# and ?guide=0 switch all of it off
+cues:
+  set: c                   # 0 | a | b | c | d, the default; ?cue= chooses another to compare
+  xr_set: b                # the headset pages (?xr, 2026-11-29): the line on the headset's own panel and the marks drawn into its frame; the strip and the turn box are page elements a headset can't show (xr.js XRObjective, XRWrist: the key map on the left wrist)
+                           #   0  none of this (the branch as it was: the small line "Next: ...", the key map's band)
+                           #   a  the step said large for a few seconds
+                           #   b  a + the marks in the world (at the goal; where the way there passes out of sight)
+                           #   c  b + the heading strip, top centre: the goal's blip at the bearing to walk, the metres left
+                           #   d  b + the turn box over the key map: the next turn and the metres to it (instead of the strip)
+  line:
+    zh: false              # the large line in English only (the author, 2026-11-28: "remove the chinese text, only english"); true adds the Cantonese under it
+    key: f                 # says the step again
+    place: bottom          # bottom | top (bottom centre: under the overheard captions' place, where a talk's box stands)
+    show_s: 7              # how long the large line stays before it folds away to the small line
+    wait_s: 0.6            # of quiet (no talk, toast, film, fade, card, notebook, act) before a new step's line is said
+    oh_wait_s: 6           # people talking among themselves are waited for too, this long at most (the key never waits for them)
+    remind_s: [75, 150, 300]   # said again after this long with nothing done and no nearer; each wait once, then no more for this step
+    remind_beyond_m: 5     # never a reminder while you stand this near the goal
+    stray_m: 25            # said again when you are this much further from the goal than you have been (twice a step at most)
+  marker:
+    person_ring: false     # no ring on the ground round a person, only the pointer over their head (the author, 2026-11-28: "no ring
+                           # around teh ground of characters. only the arrow on the top of the character"); a door, a notice, a way out keep theirs
+    line: false            # and no thin line above the pointer from far off ("not the linle coming down from heaven"); true: line_from_m etc. below
+    through: 0             # a mark behind a wall is not shown (the author, 2026-11-28, on leaving the goal unseen through walls: "agree")
+    optional: asked        # asked | none: an optional step is marked once the scene offers it as a goal (the player was asked
+                           # for it: Shek Tsai Leng's vat lid); none: optional steps are never marked in the world
+    near_m: [3, 4.6]       # the goal's mark fades out from 4.6 m and is gone at 3 m (the Talk prompt's range is 4 m): never over a face, a door or a notice being read
+    way_mark: false        # no way mark (2026-12-03, the author: "the directional circle should only appear over the task object or person,
+                           # not jump to different spots how it is now. the keymap is guide enough to show direction"): only the goal is marked
+    way_near_m: [1.2, 2.4] # the way mark fades later: it stands in a doorway you are about to walk through
+    body_m: 0.2            # round a person, the ring is left out where it would cross their legs (half a body's width)
+    ring_m: { person: 0.5, thing: 0.65, way: 0.42 }   # the ring's radius on the ground
+    ring_far_m: [26, 38]   # the ring fades out over this distance (the pointer and its line remain)
+    band_m: 0.07           # the ring's outline
+    fill: 0.16             # the see-through fill inside the goal's ring (the key map's band, style d)
+    lift_m: 0.04           # above the ground
+    pointer_m: 0.3         # the pointer's width; kept between pointer_px on screen
+    pointer_px: [18, 40]
+    over_head_m: 0.42      # the pointer's tip above a person's head
+    over_thing_m: 2.05     # and above the ground at a door, a notice, a way out
+    line_from_m: 9         # from this far, a thin line stands above the pointer, line_m_per_m higher each metre, to line_max_m
+    line_m_per_m: 0.22
+    line_max_m: 6.5
+    line_px: 3.5           # its width on screen at least
+    stake_m: 1.9           # the way mark's stake, a small hollow pointer on it
+    way_reach_m: 45        # how far along the way a way mark is looked for
+    through_trial: 0.3     # ?cuewalls=1, to compare
+  strip:
+    width_px: 340
+    span_deg: 70           # the strip's half width in degrees; past it the blip waits at the end with an arrowhead
+    aim_m: 8               # the blip stands at the bearing to the point of the way this far ahead (not the crow's line to the goal)
+  turn:
+    turn_deg: 32           # a change of the way's heading past this is a turn
+    drift_deg: 9           # a run's heading follows changes under this (a lane that bends slowly is not a turn)
+    now_deg: 50            # facing this far off the way: "Turn left / right" at once
+    back_deg: 120          # and past this: "Turn around"
+# ---- /CUES ----

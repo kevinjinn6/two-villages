@@ -1,0 +1,300 @@
+# The STL-Y1 sauce worker at the yard's opening, the present (1 Aug 2024; present-day scenes set c. 2024, built from 2026
+# fieldwork). A DRAFT for the author (the y1 agent, day run 2026-11-25): every line Claude's wording (note_by: claude), the
+# Cantonese Claude's draft (zh_by: claude). A dramatised composite: no maker, no name; the yard's maker is unconfirmed
+# (SL-SOY-047, SL-SOY-052). Every fact inside a line cites its SL-id.
+#
+# THE ERRAND (the author, 2026-11-25: "it should be open to see the soy sauce vats but something prevents us to go in, like
+# we're told by a worker to help get something so we cant actually go in. and when we do get it and go its too late"). Still
+# "the loss: life seen, never reached" (CLAUDE.md s. 1), now told through play:
+# 1. The yard's wall and gate are gone from the lane (scene file parts: stl_y1_wall_gate, hidden in state a): the vats and
+#    the two workers are seen across open ground. This worker stands in the opening (spot_stl_y1_gate). Walking in
+#    (zone_y1_opening) or Talk: box stop. He is shifting vats today; first, would the player fetch a lid? The wind broke one.
+# 2. The lid: one of the lids lying by the old vats at the square's far end (the square is STL-Y2, a yard whose vats were
+#    gone by 2025, SL-SOY-049; the vats at its edge are the scene's dramatised rows). Read hs_006 gives it (scene items
+#    stl_y1_lid, game.has_stl_y1_lid). While it is open, walking into the opening has him say box waiting (no wall unexplained).
+# 3. While the player is away (the scene's layer state y1_late: has the lid AND farther than 30 m from hs_001), the yard
+#    changes unseen: the half of its vats nearest the lane go, the two workers go, the rings, lid stacks and the fallen vat
+#    come. Back at the opening: box too_late. The lid is set down at his feet (items stl_y1_lid returned). He stays in the
+#    opening until the village empties (state b: everyone goes, the wall and gate stand again, the yard shut).
+# Not a fourth task: the three tasks and their "any order" are unchanged, and the errand neither starts nor waits for the
+# emptying. A player who never asks, or leaves by taxi, sees Y1 only full (and learns of the clearance later, as before).
+#
+# Why a lid: it is the one object of the yards the sources describe in use (conical bamboo lids weighted against the wind at
+# Tiu Yuen in 2025, SL-SOY-026; glazed lids at Kwong Tak Loong, SL-SOY-036, SL-SOY-037), it is already in the scene (the
+# shared vat model's conical lid; 59 lie off their jars at the square's edge), and taking it from a yard that has stopped to
+# keep a working one going sets up the turn: by the time it comes back, this yard is going the same way.
+#
+# Ids: dlg-stl-present-140..159 and 160-161 (2026-11-25, the play agent) (the resident 010-049, 120-139; the neighbours 050-099; the reads 100-119; the item and the
+# lid read in the scene file, 158-159).
+# 2026-11-28: the English of the lines changed in commit 4d65ddc is the AUTHOR'S own (their edits of 27 Nov 2026); in the review after
+# it only spelling was touched there, and the Cantonese under those lines was re-matched by Claude (zh_by: claude, to be checked).
+
+character:
+  id: ch-stl-y1-worker
+  name: { en: Sauce worker, zh: 醬園工人 }
+  epoch: present
+  tier: dramatised
+  basis: composite; the clearance of businesses (SL-STL-051, SL-STL-047, SL-STL-034) and the lids against the wind (SL-SOY-026) cited per line
+  scene: sc-stl-present
+  spot: spot_stl_y1_gate
+  model: game/assets/characters/ch-stl-y1-worker.glb   # (wired 2026-12-01; v8, author-approved: good enough) clips: idle, talk, nod, point, block (his raised hand, dlg-140), rest (wipes his brow while the player is far), walk, lid_lift, lid_carry, lid_carry_walk, bend_over, stir (not played by the page yet); note_by: claude
+  idle: standing in the yard's opening, a rag over one shoulder, facing the lane
+  blip: { pitch: low, timbre: wood }
+  note_by: claude
+  zh_by: claude
+
+start:
+  - { if: [game.has_stl_bamboo_lid, not game.stl_bamboo_lid_given], go: lid_gift }   # the 1982 crate's lid, found by the bamboo (2026-11-30): the move begins at once
+  - { if: game.stl_y1_done, go: after }          # the lid brought back
+  - { if: game.has_stl_y1_lid, go: too_late }    # back with the lid (the yard changed while the player was away: layer y1_late)
+  # THE EMPTYING STARTS WITH HIM (the author, 2026-12-03: "the trigger scene should play after we talk to the vat yard man. if we do
+  # the vat task first, and then the lady handing crate task second, the trigger to empty should only appear once we talk to the
+  # vat man again"): once the three tasks are done, any talk with him ends with game.stl_y1_closed (scene file talk_sets), and the
+  # village empties after it (states.b.when). The errand's own endings above (after, too_late) are that last talk when they come
+  # last; for a player who never fetched the lid, this box is
+  - { if: [game.stl_task_talk, game.stl_task_box, game.stl_task_trace], go: closing }
+  - { if: game.stl_y1_asked, go: waiting }       # the errand open: turned back kindly, with the way to go
+  - { go: stop }
+
+boxes:
+
+  stop:               # the first time at the opening (walked in, or Talk): stopped kindly, then the errand
+    lines:
+      - id: dlg-stl-present-140
+        zh: "喂喂，咪住先！入面地滑，啲缸又重。"
+        en: "Whoa, hold on there! It's slippery in there, and those vats are heavy."
+        sl: []
+        tier: dramatised
+        cue: { anim: block }   # (2026-12-01) his raised hand, the kind stop
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-141
+        zh: "想睇醬缸？企喺度睇啦，成個曬場一眼睇晒。"
+        en: "Come to see the vats? Look from here. You can see the whole drying yard."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-142   # (review 2026-11-28: the row says 207, SL-STL-051; "two hundred" is the author's round figure of 27 Nov,
+                                  # the Cantonese keeps "two hundred-odd")
+        zh: "呢季有二百幾間舖頭工場要搬走。我哋遲早都要搬。"
+        en: "Two hundred businesses have to move out this quarter. Ours will go too, sooner or later."
+        sl: [SL-STL-051, SL-STL-047, SL-STL-034]
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+        lens_note: "207 business undertakings were expected to move out of the Remaining Phase in Q3 2024 (SL-STL-051), the rest in batches to the second half of 2025 (SL-STL-047). This yard lies in its works area, most of it on land resumed in January 2024 (SL-STL-034); when it was to go is not recorded. The worker is invented."
+      - id: dlg-stl-present-175   # lens beat, 2026-11-28 (the author: "a and b, A in higher tier where both can work"): B, the record
+        lens: true
+        answers: dlg-stl-present-142
+        speaker: record
+        kind: backs
+        tier: sourced
+        zh: "二〇二四年第三季約有二百零七個業務要遷出，其餘到二〇二五年下半年。呢個醬園幾時走，冇紀錄講；呢位工人係虛構嘅。"
+        en: "About 207 businesses were to move out in the third quarter of 2024, the rest by late 2025. No record says when this yard goes; the worker is invented."
+        sl: [SL-STL-051, SL-STL-047, SL-STL-034]
+        src: "LegCo papers 2024; NDA project FAQ"
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-143
+        zh: "你幫我一個忙先，好唔好？琴晚起風，吹咗個缸蓋落地，爛咗。"
+        en: "Do me a favour first, would you? The wind got up last night and knocked a lid off. Smashed it."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-144
+        zh: "喺呢度，缸蓋要壓實，唔係一陣風就吹走。"
+        en: "Out here a lid has to be weighted down, or the first gust of wind blows it away."
+        sl: [SL-SOY-026]
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+        lens_note: "At Tiu Yuen's yard in Kwu Tung, in 2025, a solid wooden frame sat on each conical bamboo lid so the wind couldn't blow it away (SL-SOY-026). This yard's maker and its lids are not recorded; the broken lid is invented."
+      - id: dlg-stl-present-145
+        zh: "空地最尾有啲舊缸，嗰個醬園已經冇做。"
+        en: "At the far end of the square there are old vats. That yard's finished."
+        sl: [SL-SOY-049]
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+        lens_note: "The square is the yard STL-Y2: vats on the 1963 and December 1982 photos, none on the 2025 photo (SL-SOY-049). The vats left at its edge are dramatised, placed as on the 1982 photo."
+      - id: dlg-stl-present-146
+        zh: "幫我拎多個缸蓋返嚟，我就帶你入去行一圈。"
+        en: "Bring me an extra vat lid, and I'll walk you round inside."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-160   # (the author, 2026-11-25: "the man who blocks the gate should mention that we can come in afterwards"):
+                                  # the promise said plainly, the one line 155 can't keep
+        zh: "應承你，攞到個蓋返嚟，你就入得嚟。"
+        en: "That's a promise: bring a lid back and you can come in."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    set: [met_before, game.stl_y1_asked]
+    choices:
+      - { text: "I'll fetch one.", zh: "我去拎。", go: off }
+      - { text: "Why can't I come in now?", zh: "點解而家唔入得？", go: why }
+
+  why:
+    lines:
+      - id: dlg-stl-present-147
+        zh: "今日搬緊缸，有啲危險。成地都係水喉同繩。"
+        en: "We're shifting vats today and it's a little dangerous. Hoses and rope all over the ground."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+        lens_note: "Invented: no source describes this yard's vats being moved in 2024. STL-Y1 still had its vats on the 2025 photo (SL-SOY-049)."
+      - id: dlg-stl-present-148
+        zh: "攞個蓋返嚟先，我就畀你入嚟。"
+        en: "Fetch the lid first, and I'll let you in."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    go: off
+
+  off:
+    lines:
+      - id: dlg-stl-present-149
+        zh: "好！我喺度等你。"
+        en: "Good! I'll be right here."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    end: true
+
+  waiting:            # the errand open: what he says each time the player walks into the opening (zone_y1_opening) or talks
+    lines:
+      - id: dlg-stl-present-150
+        zh: "缸蓋喺空地最尾，啲舊缸旁邊。快去快返！"
+        en: "The lids are at the far end of the square, by the old vats. Off you go!"
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-161   # (the author, 2026-11-25): the promise again, each time the player is turned back
+        zh: "拎到蓋返嚟，我就畀你入嚟。"
+        en: "Bring the lid back, and I'll let you in."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    end: true
+
+  too_late:           # back with the lid: the yard emptied while the player was away (scene layer y1_late)
+    lines:
+      - id: dlg-stl-present-151
+        zh: "你搵到個蓋……"
+        en: "You found one..."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-152
+        zh: "你行開咗嗰陣，架貨車嚟咗，將我哋啲嘢搬走晒。"
+        en: "While you were gone, the lorry came and took what we had."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+        lens_note: "Invented: STL-Y1 still had its vats on the 2025 photo (SL-SOY-049, SL-STL-034). Half of them gone is dramatised, an in-between before the clearance."
+      - id: dlg-stl-present-153
+        zh: "另外兩個伙計都走咗。以後都唔使返嚟喇。"
+        en: "The other two have gone as well. No need to come back now."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-154
+        zh: "個蓋放低喺度啦。佢要冚嗰個缸，已經跟車走咗。"
+        en: "Set it down there. The vat it was for went on the lorry already."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-155
+        zh: "我應承過帶你入去行一圈……下次啦。"
+        en: "I promised you a walk round inside... Another time, eh."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-156
+        zh: "多謝你，真係。咁多年，而家都完喇。"
+        en: "Thank you, really. All those years and now it's over."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    set: [game.stl_y1_done]   # the lid set down at his feet (scene items stl_y1_lid returned)
+    end: true
+
+  lid_gift:           # the bamboo lid brought (2026-11-30, the author): he takes it and the village goes at once (scene states.b.when)
+    lines:
+      - id: dlg-stl-present-179
+        zh: "咦，呢個蓋……你喺邊度搵到㗎？"
+        en: "Hey, that lid... where did you find it?"
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-180
+        zh: "算啦，唔使講。我認得，係我哋舊時嗰款。"
+        en: "Never mind, don't tell me. I know it. That's the kind we used to make."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-181
+        zh: "有咗佢，個缸冚得實。收工喇，而家就走。"
+        en: "With this the vat can be covered. That's it, we go now."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-182
+        zh: "多謝你。咁多年，終於可以放低。你睇住啦。"
+        en: "Thank you. All these years, and I can finally put it down. Watch."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    set: [game.stl_bamboo_lid_given, game.stl_y1_done, game.stl_y1_closed]   # the lid at his feet (scene items stl_y1_lid returned); the village empties
+    end: true
+
+  closing:            # the three tasks done, the lid never brought (never asked, or asked and not fetched): the last talk before the
+                      # village empties (2026-12-03; see start). Claude's wording, no facts: dramatised
+    lines:
+      - id: dlg-stl-present-183
+        zh: "佢哋今日嚟清場，個醬園要收喇。我哋都完喇。"
+        en: "They've come to clear the yard today. That's it for us."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+      - id: dlg-stl-present-184
+        zh: "想睇就留低一陣，睇住佢走啦。"
+        en: "Stay a moment, if you like. Watch it go."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    set: [game.stl_y1_closed]
+    end: true
+
+  after:              # after the lid: he stays in the opening until the village empties
+    lines:
+      - id: dlg-stl-present-157
+        zh: "多謝你嚟送我哋。去啦。"
+        en: "Appreciate you being here to see us off. Go on now."
+        sl: []
+        tier: dramatised
+        note_by: claude
+        zh_by: claude
+    end: true
